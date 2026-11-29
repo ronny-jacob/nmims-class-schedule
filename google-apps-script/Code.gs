@@ -126,6 +126,12 @@ function doGet(e) {
     return ContentService.createTextOutput('ok');
   }
 
+  // Portal clicks: Attendance and FMS Portal
+  if (evt === 'attendance_click' || evt === 'fms_click') {
+    logPortalClick_(sid, did, ts, evt, name, roll, extra, ua, ref);
+    return ContentService.createTextOutput('ok');
+  }
+
   // Custom events (e.g. fac_week) keep their real type instead of collapsing into 'select'
   if (evt && evt !== 'select') {
     logActivity_(sid, did, ts, evt, name, roll, extra, ua, ref);
@@ -165,6 +171,17 @@ function logExam_(sid, did, ts, evt, extra, ua, ref) {
 function logSuggestion_(sid, ts, name, roll, text, ua, ref) {
   var sheet = ensureSheet_('Suggestions', ['Session ID', 'Timestamp', 'Name', 'Roll', 'Suggestion', 'User Agent', 'Referrer']);
   prepend_(sheet, [sid, ts, name, roll, text, ua, ref]);
+}
+
+function logPortalClick_(sid, did, ts, evt, name, roll, extra, ua, ref) {
+  var portalName = (evt === 'fms_click' ? 'FMS Portal' : 'Attendance');
+  var sheet = ensureSheet_('Portal Clicks', ['Session ID', 'Timestamp', 'Portal', 'Source', 'Name', 'Roll', 'Device']);
+  prepend_(sheet, [sid, ts, portalName, extra, name, roll, did]);
+  logActivity_(sid, did, ts, evt, name, roll, extra, ua, ref);
+}
+
+function doPost(e) {
+  return doGet(e);
 }
 
 function repairActivityLog_() {
