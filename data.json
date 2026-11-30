@@ -2269,15 +2269,6 @@
     },
     {
       "day": "Mon",
-      "time": "3:40-5:10",
-      "subject": "GS",
-      "raw_text": "GOS\nRescheduled class\nDr Srividya Raghavan\nLR06, 2nd floor",
-      "professor": "Dr Srividya Raghavan",
-      "room": "LR06, 2nd floor",
-      "div": ""
-    },
-    {
-      "day": "Mon",
       "time": "5:40 to 7:10",
       "subject": "WM",
       "raw_text": "WM\nDr Showkat Ahmad\nL06, 2nd floor\n(5:40 to 7:10 pm)",
@@ -2326,6 +2317,15 @@
       "time": "3:40-5:10",
       "subject": "GS",
       "raw_text": "GOS\nRescheduled class\nDr Srividya Raghavan\nLR06, 2nd floor",
+      "professor": "Dr Srividya Raghavan",
+      "room": "LR06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Tue",
+      "time": "6:00 to 7:30",
+      "subject": "GS",
+      "raw_text": "GOS\nRescheduled class\n6:00pm to 7:30 pm\nDr Srividya Raghavan\nLR06, 2nd floor",
       "professor": "Dr Srividya Raghavan",
       "room": "LR06, 2nd floor",
       "div": ""
@@ -2391,15 +2391,6 @@
       "raw_text": "CT-A\nDr Dileep Kumar\nL06,2nd floor",
       "professor": "Dr Dileep Kumar",
       "room": "L06,2nd floor",
-      "div": "Div A"
-    },
-    {
-      "day": "Thu",
-      "time": "2:00-3:30",
-      "subject": "IB_A",
-      "raw_text": "IBDiv A\nDr Narender Vunyale\nL07, 2nd floor",
-      "professor": "Dr Narender Vunyale",
-      "room": "L07, 2nd floor",
       "div": "Div A"
     },
     {
@@ -4613,8 +4604,8 @@
   "mx": 69,
   "last_updated": {
     "sender": "Sadashiv Bhimanna <sadashiv.bhimanna@nmims.edu>",
-    "received_at": "4:39 PM IST on 28 Nov 2026",
-    "subject": "Next week time table",
-    "updated_at": "2026-11-29T20:45:57.858259+00:00"
+    "received_at": "1:53 PM IST on 30 Nov 2026",
+    "subject": "Revised: Next week time table",
+    "updated_at": "2026-11-30T12:05:41.641670+00:00"
   }
 }
