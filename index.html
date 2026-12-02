@@ -1313,6 +1313,84 @@ function formatWeekRangeShort(weekStart) {
 }
 
 var FULL_DAY_NAMES = {Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+var INLINE_TIME_RE = /(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(am|pm)?\s*(?:to|-|\u2013)\s*(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(am|pm)?/i;
+
+function parseInlineTimeRange(text) {
+  if (!text) return null;
+  var m = INLINE_TIME_RE.exec(text);
+  if (!m) return null;
+  var h1 = parseInt(m[1], 10), m1 = parseInt(m[2], 10), ap1 = (m[3] || '').toLowerCase();
+  var h2 = parseInt(m[4], 10), m2 = parseInt(m[5], 10), ap2 = (m[6] || '').toLowerCase();
+  if (isNaN(h1) || isNaN(m1) || isNaN(h2) || isNaN(m2)) return null;
+  var pad2 = function(n) { return n < 10 ? '0' + n : '' + n; };
+  return {
+    label: h1 + ':' + pad2(m1) + '\u2013' + h2 + ':' + pad2(m2),
+    h1: h1, m1: m1, h2: h2, m2: m2, ap1: ap1, ap2: ap2
+  };
+}
+
+function formatSlotTime(slotStr) {
+  var parsed = parseInlineTimeRange(slotStr);
+  if (parsed) return parsed.label;
+  return (slotStr || '').replace(/\s*(?:to|-)\s*/i, '\u2013');
+}
+
+function slotStartMinutes(timeInfoOrStr) {
+  var p = (timeInfoOrStr && typeof timeInfoOrStr === 'object') ? timeInfoOrStr : parseInlineTimeRange(timeInfoOrStr);
+  if (!p) return 9999;
+  var h = p.h1;
+  if (p.ap1 === 'pm' && h < 12) h += 12;
+  else if (p.ap1 === 'am' && h === 12) h = 0;
+  else if (!p.ap1) {
+    if (h >= 1 && h <= 7) h += 12;
+    else if (p.ap2 === 'pm' && h >= 8 && h < 12 && p.h2 >= h && p.h2 < 12) h += 12;
+  }
+  return h * 60 + p.m1;
+}
+
+function slotWindowMinutes(timeInfoOrStr) {
+  var p = (timeInfoOrStr && typeof timeInfoOrStr === 'object') ? timeInfoOrStr : parseInlineTimeRange(timeInfoOrStr);
+  if (!p) return null;
+  var s = slotStartMinutes(p);
+  var h2 = p.h2;
+  if (p.ap2 === 'pm' && h2 < 12) h2 += 12;
+  else if (p.ap2 === 'am' && h2 === 12) h2 = 0;
+  else if (!p.ap2 && h2 >= 1 && h2 <= 9) {
+    if (h2 * 60 + p.m2 <= s) h2 += 12;
+  }
+  var e = h2 * 60 + p.m2;
+  if (e <= s) e += 720;
+  return [s, e];
+}
+
+function getEffectiveEntryTime(entry, fallbackSlot) {
+  var inline = entry && entry.raw_text ? parseInlineTimeRange(entry.raw_text) : null;
+  var fbLabel = formatSlotTime(fallbackSlot);
+  if (inline) {
+    return { label: inline.label, startMin: slotStartMinutes(inline), isAlt: inline.label !== fbLabel };
+  }
+  var fb = parseInlineTimeRange(fallbackSlot);
+  return { label: fbLabel, startMin: slotStartMinutes(fb || fallbackSlot), isAlt: false };
+}
+
+function extractEntryExtraNotes(entry) {
+  if (!entry || !entry.raw_text) return [];
+  var lines = entry.raw_text.split('\n');
+  var prof = (entry.professor || '').toLowerCase().trim();
+  var room = (entry.room || '').toLowerCase().trim();
+  var notes = [];
+  for (var i = 1; i < lines.length; i++) {
+    var ln = lines[i].replace(/\(.*?\)/g, function(seg) {
+      return INLINE_TIME_RE.test(seg) ? '' : seg;
+    }).trim();
+    if (!ln || INLINE_TIME_RE.test(ln)) continue;
+    var low = ln.toLowerCase();
+    if (prof && (low === prof || prof.indexOf(low) !== -1 || low.indexOf(prof) !== -1)) continue;
+    if (room && (low === room || room.indexOf(low) !== -1 || low.indexOf(room) !== -1)) continue;
+    notes.push(ln);
+  }
+  return notes;
+}
 
 function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, subjectSet, bsDiv, isPreview) {
   var agendaEl = document.getElementById('ttAgenda');
@@ -1328,20 +1406,29 @@ function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, su
     }
     var myItems = [];
     var otherCodes = {};
+    var seq = 0;
     for (var t = 0; t < timeOrder.length; t++) {
       var time = timeOrder[t];
       var entries = (gridMap[day] && gridMap[day][time]) ? gridMap[day][time] : [];
       for (var e = 0; e < entries.length; e++) {
         var en = entries[e];
         if (isPreview) {
-          myItems.push({ time: time, entry: en });
+          var effP = getEffectiveEntryTime(en, time);
+          myItems.push({ time: effP.label, startMin: effP.startMin, seq: seq++, entry: en });
         } else {
           var mine = subjectSet[en.subject] && (en.subject !== 'BS' || en.div === bsDiv);
-          if (mine) myItems.push({ time: time, entry: en });
-          else otherCodes[en.subject] = true;
+          if (mine) {
+            var effM = getEffectiveEntryTime(en, time);
+            myItems.push({ time: effM.label, startMin: effM.startMin, seq: seq++, entry: en });
+          } else {
+            otherCodes[en.subject] = true;
+          }
         }
       }
     }
+    myItems.sort(function(a, b) {
+      return (a.startMin - b.startMin) || (a.seq - b.seq);
+    });
     html += '<div class="tt-ag-day"><div class="tt-ag-hdr"><span class="tt-ag-day-title">' + he(dayLabel) + '</span>' +
             '<span class="tt-ag-day-count">' + myItems.length + ' class' + (myItems.length !== 1 ? 'es' : '') + '</span></div>';
     if (!myItems.length) {
@@ -1356,12 +1443,10 @@ function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, su
         var metaParts = [];
         if (en2.professor) metaParts.push(en2.professor);
         if (en2.room) metaParts.push(en2.room);
-        if (!metaParts.length && en2.raw_text) {
-          var lines = en2.raw_text.split('\n').slice(1);
-          if (lines.length) metaParts.push(lines.join(' \u00b7 '));
-        }
+        var extraNotes = extractEntryExtraNotes(en2);
+        for (var ni = 0; ni < extraNotes.length; ni++) metaParts.push(extraNotes[ni]);
         html += '<div class="tt-ag-card' + (isPreview ? ' preview' : '') + '" style="border-left-color:hsl(' + h + ',58%,42%);background:hsl(' + h + ',78%,96%)">' +
-                '<div class="tt-ag-time">' + he(it.time.replace('-', '\u2013')) + '</div>' +
+                '<div class="tt-ag-time">' + he(it.time) + '</div>' +
                 '<div class="tt-ag-main">' +
                   '<div class="tt-ag-top">' +
                     '<span class="tt-ag-code" style="background:hsl(' + h + ',75%,85%);color:hsl(' + h + ',62%,20%)">' + he(en2.subject) + '</span>' +
@@ -1768,7 +1853,16 @@ function getFreeWeek() {
   return { data: DATA.timetable, slots: DATA.time_slots || [], range: DATA.date_range, weekStart: DATA.week_start };
 }
 
-function personBusySlots(student, ttData) {
+function entryMatchesSlot(entry, slotLabel) {
+  var inline = entry && entry.raw_text ? parseInlineTimeRange(entry.raw_text) : null;
+  if (!inline) return entry.time === slotLabel;
+  var wEntry = slotWindowMinutes(inline);
+  var wSlot = slotWindowMinutes(slotLabel);
+  if (!wEntry || !wSlot) return entry.time === slotLabel;
+  return Math.min(wEntry[1], wSlot[1]) - Math.max(wEntry[0], wSlot[0]) >= 10;
+}
+
+function personBusySlots(student, ttData, timeSlots) {
   var busy = {};
   if (!student || !student.subjects) return busy;
   var subjectSet = {};
@@ -1778,7 +1872,18 @@ function personBusySlots(student, ttData) {
     var entry = ttData[e];
     if (subjectSet[entry.subject] && (entry.subject !== 'BS' || entry.div === bsDiv)) {
       if (!busy[entry.day]) busy[entry.day] = {};
-      busy[entry.day][entry.time] = true;
+      if (timeSlots && timeSlots.length) {
+        var matchedAny = false;
+        for (var s = 0; s < timeSlots.length; s++) {
+          if (entryMatchesSlot(entry, timeSlots[s])) {
+            busy[entry.day][timeSlots[s]] = true;
+            matchedAny = true;
+          }
+        }
+        if (!matchedAny) busy[entry.day][entry.time] = true;
+      } else {
+        busy[entry.day][entry.time] = true;
+      }
     }
   }
   return busy;
@@ -1792,7 +1897,7 @@ function personClassesAt(student, ttData, day, time) {
   var bsDiv = student.bs_div || '';
   for (var e = 0; e < ttData.length; e++) {
     var entry = ttData[e];
-    if (entry.day === day && entry.time === time &&
+    if (entry.day === day && entryMatchesSlot(entry, time) &&
         subjectSet[entry.subject] && (entry.subject !== 'BS' || entry.div === bsDiv)) {
       out.push(entry);
     }
@@ -1810,6 +1915,8 @@ function freeBusyTooltipHtml(det) {
       var subj = DATA.subjects && DATA.subjects[e.subject] ? DATA.subjects[e.subject].name : '';
       h += '<div class="free-tip-cls">' + he(e.subject) + (subj ? ' &middot; ' + he(subj) : '') + '</div>';
       var meta = [];
+      var eff = getEffectiveEntryTime(e, e.time);
+      if (eff.isAlt) meta.push(he(eff.label));
       if (e.professor) meta.push(he(e.professor));
       if (e.room) meta.push(he(e.room));
       if (meta.length) h += '<div class="free-tip-meta">' + meta.join(' &middot; ') + '</div>';
@@ -1831,6 +1938,8 @@ function freeBusyDialogHtml(det) {
       var subj = DATA.subjects && DATA.subjects[e.subject] ? DATA.subjects[e.subject].name : '';
       h += '<div class="free-bd-cls">' + he(e.subject) + (subj ? ' &middot; ' + he(subj) : '') + '</div>';
       var meta = [];
+      var eff = getEffectiveEntryTime(e, e.time);
+      if (eff.isAlt) meta.push(he(eff.label));
       if (e.professor) meta.push(he(e.professor));
       if (e.room) meta.push(he(e.room));
       if (meta.length) h += '<div class="free-bd-meta">' + meta.join(' &middot; ') + '</div>';
@@ -1987,7 +2096,7 @@ function renderFreeTogether() {
   gridEl.style.minWidth = (54 + numTimes * 72) + 'px';
 
   var busyMaps = [];
-  for (var p2 = 0; p2 < people.length; p2++) busyMaps.push(personBusySlots(people[p2].data, ttData));
+  for (var p2 = 0; p2 < people.length; p2++) busyMaps.push(personBusySlots(people[p2].data, ttData, TIME_ORDER));
 
   var freeSlots = {};
   var allFreeCount = 0;
