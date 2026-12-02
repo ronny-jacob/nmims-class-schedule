@@ -554,11 +554,11 @@ body.modal-open{overflow:hidden;overscroll-behavior:none;-webkit-overflow-scroll
         <button class="pill sm" data-range="next" onclick="setTimeRange('next',this)">Next Week</button>
       </div>
       <div class="tt-view-toggle" id="ttViewToggle" role="group" aria-label="Timetable view mode">
-        <button type="button" class="tt-vt-btn" data-view="cards" onclick="setTtViewMode('cards')" aria-pressed="false" title="Agenda card view">
+        <button type="button" class="tt-vt-btn active" data-view="cards" onclick="setTtViewMode('cards')" aria-pressed="true" title="Agenda card view">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
           <span>Cards</span>
         </button>
-        <button type="button" class="tt-vt-btn active" data-view="grid" onclick="setTtViewMode('grid')" aria-pressed="true" title="Weekly grid view">
+        <button type="button" class="tt-vt-btn" data-view="grid" onclick="setTtViewMode('grid')" aria-pressed="false" title="Weekly grid view">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <span>Grid</span>
         </button>
@@ -887,18 +887,32 @@ function initStudentSelect() {
   } catch(e) {}
 }
 
-var ttViewMode = (function() {
+var ttViewPref = { day: null, week: null };
+
+function isDayTtRange(range) {
+  return range === 'today' || range === 'tomorrow';
+}
+
+function getTtViewMode(range) {
+  var isDay = isDayTtRange(range || ttRange);
+  var slot = isDay ? 'day' : 'week';
+  if (ttViewPref[slot] === 'cards' || ttViewPref[slot] === 'grid') return ttViewPref[slot];
+  var key = isDay ? 'tt_view_day' : 'tt_view_week';
   try {
-    var saved = localStorage.getItem('tt_view_mode');
-    if (saved === 'cards' || saved === 'grid') return saved;
+    var saved = localStorage.getItem(key);
+    if (saved === 'cards' || saved === 'grid') {
+      ttViewPref[slot] = saved;
+      return saved;
+    }
   } catch(e) {}
-  return window.innerWidth <= 640 ? 'cards' : 'grid';
-})();
+  return isDay ? 'cards' : 'grid';
+}
 
 function syncTtViewButtons() {
+  var mode = getTtViewMode();
   var btns = document.querySelectorAll('#ttViewToggle .tt-vt-btn');
   for (var i = 0; i < btns.length; i++) {
-    var active = btns[i].getAttribute('data-view') === ttViewMode;
+    var active = btns[i].getAttribute('data-view') === mode;
     btns[i].classList.toggle('active', active);
     btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
   }
@@ -906,8 +920,10 @@ function syncTtViewButtons() {
 
 function setTtViewMode(mode) {
   if (mode !== 'cards' && mode !== 'grid') return;
-  ttViewMode = mode;
-  try { localStorage.setItem('tt_view_mode', mode); } catch(e) {}
+  var isDay = isDayTtRange(ttRange);
+  ttViewPref[isDay ? 'day' : 'week'] = mode;
+  var key = isDay ? 'tt_view_day' : 'tt_view_week';
+  try { localStorage.setItem(key, mode); } catch(e) {}
   syncTtViewButtons();
   renderTimetable();
 }
@@ -1421,7 +1437,7 @@ function renderTimetable() {
         if (gridWarn[enW.day] && gridWarn[enW.day][enW.time] !== undefined) gridWarn[enW.day][enW.time].push(enW);
       }
     }
-    if (ttViewMode === 'cards' && agendaEl) {
+    if (getTtViewMode() === 'cards' && agendaEl) {
       if (gridWrap) gridWrap.style.display = 'none';
       agendaEl.classList.add('show');
       renderTimetableAgenda(daysWithDataW, dayNumsW, gridW, gridWarn, holidayMapW, {}, '', true);
@@ -1541,7 +1557,7 @@ function renderTimetable() {
       grid[entry.day][entry.time].push(entry);
     }
   }
-  if (ttViewMode === 'cards' && agendaEl) {
+  if (getTtViewMode() === 'cards' && agendaEl) {
     if (gridWrap) gridWrap.style.display = 'none';
     agendaEl.classList.add('show');
     renderTimetableAgenda(daysWithData, dayNums, TIME_ORDER, grid, holidayName, subjectSet, bsDiv, false);
