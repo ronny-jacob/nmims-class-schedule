@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -482,6 +482,178 @@ body.modal-open{overflow:hidden;overscroll-behavior:none;-webkit-overflow-scroll
   .fm-grid{min-width:720px}
   .sd{max-height:320px}
 }
+/* ── Redesign layer (Dec 2026): tokens, hierarchy, navigation, Up next ── */
+:root{--bg:#f3f0ea;--surface:#fffdf9;--surface-2:#f7f4ee;--border:#e6e1d8;--border-light:#eeeae3;--ink:#2d2722;--accent-bg:#ece8e1;--accent-active:#ddd8cf;--shadow-sm:0 1px 2px rgba(74,58,44,.06);--shadow:0 1px 2px rgba(74,58,44,.05),0 6px 18px -6px rgba(74,58,44,.10);--shadow-md:0 2px 6px rgba(74,58,44,.06),0 16px 36px -10px rgba(74,58,44,.16);--ease:cubic-bezier(.2,.8,.2,1);--tabbar-h:66px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;background:var(--bg) radial-gradient(1200px 500px at 50% -200px,#fbf8f2 0%,transparent 70%) no-repeat;text-rendering:optimizeLegibility}
+button,input,textarea{font-family:var(--font)}
+.wrap{gap:14px;padding-top:max(16px,env(safe-area-inset-top))}
+::selection{background:#e4d9c8}
+
+/* Identity: one compact card */
+.id-bar{border:none;box-shadow:var(--shadow);padding:12px;border-radius:18px}
+.id-row{gap:8px 12px}
+.id-greeting{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.id-row>div[style*="position:relative"]{flex:1 1 260px!important;max-width:420px}
+.id-select{height:44px;padding:0 12px 0 38px;font-size:15px;font-weight:600;color:var(--ink);border-radius:12px;border:1px solid transparent;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23857c72' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px 50%;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.id-select::placeholder{color:#8f877e;font-weight:500}
+@media(hover:hover){.id-select:hover{border-color:var(--border)}}
+.id-select:focus{outline:none;background-color:var(--surface);border-color:var(--accent);box-shadow:0 0 0 4px rgba(89,76,64,.12)}
+.id-info{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.id-info:empty{display:none}
+.id-sum{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;font-size:13px;color:var(--text);font-weight:500}
+.id-sum-roll{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.id-sum-dot{color:#b7aea3}
+.id-sum-l{color:var(--text-muted);font-weight:400}
+.id-chip{border-radius:7px;padding:3px 9px;font-size:11.5px;box-shadow:none}
+.id-chip-ppo,.id-chip-final{box-shadow:none}
+.id-chips{gap:6px}
+.id-chips:empty{display:none}
+.id-chips .id-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.id-actions{gap:6px}
+.id-att-btn{min-height:34px;padding:6px 11px;border-radius:999px;border-color:transparent;background:var(--surface-2);box-shadow:none;font-size:12px;font-weight:600;color:var(--text)}
+@media(hover:hover){.id-att-btn:hover{background:var(--accent-bg);border-color:transparent}}
+
+/* Up next hero */
+.upnext{display:grid;grid-template-columns:1fr;gap:10px}
+.upnext:empty{display:none}
+.un-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;margin:0;padding:16px 16px 15px 18px;border:none;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);text-align:left;font:inherit;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+@media(hover:hover){.un-tile:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}}
+.un-tile:active{transform:scale(.985)}
+.un-class{--h:28;background:linear-gradient(140deg,hsl(var(--h),70%,95%) 0%,var(--surface) 62%)}
+.un-class::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:hsl(var(--h),50%,44%)}
+.un-free::before,.un-pick::before{background:var(--accent)}
+.un-free{background:var(--surface)}
+.un-eyebrow{display:flex;align-items:center;gap:8px;width:100%;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
+.un-live{display:inline-flex;align-items:center;gap:6px;color:#2f6b4f}
+.un-live::before{content:'';width:7px;height:7px;border-radius:50%;background:#3d9a6d;box-shadow:0 0 0 0 rgba(61,154,109,.5);animation:unPulse 2s ease-out infinite}
+@keyframes unPulse{0%{box-shadow:0 0 0 0 rgba(61,154,109,.45)}70%,100%{box-shadow:0 0 0 7px rgba(61,154,109,0)}}
+.un-count{margin-left:auto;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(74,58,44,.08);color:var(--ink);font-size:11.5px;font-weight:700;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.un-title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.un-code{padding:2px 7px;border-radius:6px;background:hsl(var(--h),60%,86%);color:hsl(var(--h),55%,22%);font-size:12px;font-weight:700;letter-spacing:.02em}
+.un-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:13.5px;line-height:1.45;color:var(--text-muted);text-wrap:pretty}
+.un-meta b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.un-sep{color:#b9b0a5}
+.un-progress{display:block;width:100%;height:4px;margin-top:4px;border-radius:4px;background:rgba(74,58,44,.08);overflow:hidden}
+.un-progress span{display:block;height:100%;border-radius:4px;background:hsl(var(--h),50%,44%);transition:width .6s var(--ease)}
+.un-later{width:100%;margin-top:4px;padding-top:9px;border-top:1px dashed rgba(74,58,44,.14);font-size:12.5px;color:var(--text-muted)}
+.un-later b{color:var(--text);font-variant-numeric:tabular-nums}
+.un-cta{margin-top:4px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:650}
+.un-meal{background:linear-gradient(140deg,rgba(var(--fm-bg,250,241,225),.95) 0%,var(--surface) 70%)}
+.un-meal::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:rgb(var(--fm-tint,232,176,92))}
+.un-meal .un-title{font-size:16px}
+.un-emoji{font-size:16px}
+.un-time{font-size:12.5px;font-weight:500;color:var(--text-muted);letter-spacing:0;font-variant-numeric:tabular-nums}
+.un-menu{font-size:13px;line-height:1.5;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:720px){.upnext{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.un-title{font-size:22px}}
+
+/* Navigation */
+.nav-ic{display:inline-grid;place-items:center;flex-shrink:0}
+.nav-ic svg{width:17px;height:17px;display:block}
+.nl-short{display:none}
+#mainNav{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:40;border:none;border-radius:16px;padding:4px;gap:2px;background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.6)}
+#mainNav::after{display:none}
+#mainNav .pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 0 auto;border-radius:12px;font-weight:600;transition:background .18s var(--ease),color .18s var(--ease),transform .12s}
+#mainNav .pill:active{transform:scale(.97)}
+main{scroll-margin-top:84px}
+
+/* Secondary controls: soft segmented style */
+.pill-group:not(#mainNav){border:none;box-shadow:none;background:rgba(89,76,64,.07);border-radius:12px;padding:3px}
+.pill-group:not(#mainNav)::after{display:none}
+.pill-group:not(#mainNav) .pill{border-radius:9px;color:var(--text-muted);font-weight:600}
+.pill-group:not(#mainNav) .pill.active,.fac-range .pill.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(74,58,44,.12),0 2px 8px -2px rgba(74,58,44,.10)}
+@media(hover:hover){.pill-group:not(#mainNav) .pill.active:hover{background:var(--surface)}.pill-group:not(#mainNav) .pill:not(.active):hover{background:rgba(255,255,255,.5)}}
+.tt-controls{flex-wrap:nowrap;gap:8px}
+.tt-controls .pill-group{min-width:0}
+.tt-view-toggle{border:none;box-shadow:none;background:rgba(89,76,64,.07);border-radius:12px}
+.tt-vt-btn{border-radius:9px}
+.tt-vt-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(74,58,44,.12),0 2px 8px -2px rgba(74,58,44,.10)}
+
+/* Surfaces & hierarchy */
+.card,.fm-single,.tt-ag-day,.fac-item,.exam-card,.free-card{border:none;box-shadow:var(--shadow);border-radius:18px}
+.tt-count{align-items:flex-end;margin:4px 2px 2px}
+.cal-hdr-dates{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.025em}
+.cal-hdr-sub{font-size:12px;margin-top:2px}
+.cal-sessions{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(89,76,64,.07);color:var(--text)}
+.tt-mail-note{display:flex;align-items:center;gap:6px;text-align:left;font-size:11.5px;color:var(--text-muted);margin:0 2px 2px}
+.tt-mail-note:empty{display:none}
+.upd-dot{width:6px;height:6px;border-radius:50%;background:#7fae8f;flex-shrink:0}
+.tt-ag-day{padding:16px}
+.tt-ag-hdr{border-bottom:none;padding-bottom:0;margin-bottom:12px}
+.tt-ag-day-title{font-size:16px;font-weight:700;color:var(--ink)}
+.tt-ag-day-count{padding:2px 8px;border-radius:999px;background:rgba(89,76,64,.07);font-weight:600}
+.tt-ag-card{border-left-width:3px;border-radius:12px;padding:12px 14px;gap:14px}
+.tt-ag-time{font-size:12.5px;min-width:78px}
+.tt-ag-subj{font-size:14px;color:var(--ink)}
+.tt-ag-meta{font-size:12.5px;margin-top:1px}
+.tt-grid{border:none;box-shadow:var(--shadow);border-radius:14px}
+.fm-single{padding:16px}
+.fm-single-hdr{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.fm-meal{border-radius:12px;padding:12px 14px;transition:opacity .2s}
+.fm-meal-label{font-size:13px}
+.fm-meal-text{font-size:13.5px}
+.fm-meal.is-past{opacity:.55}
+.fm-meal.is-now{box-shadow:inset 0 0 0 1.5px rgb(var(--fm-tint))}
+.fm-now{margin-left:auto;padding:2px 8px;border-radius:999px;background:#fff;color:var(--fm-ink);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 1px 2px rgba(74,58,44,.1)}
+.exam-hd{background:var(--surface)!important;padding:14px 16px}
+.exam-badge{animation:none;letter-spacing:.05em}
+.fac-head{padding:13px 14px;font-size:13.5px}
+.si,.sf-field,.sf-name{border-radius:12px}
+.si:focus,.sf-field:focus,.sf-name:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(89,76,64,.10)}
+
+.tt-agenda>.tt-ag-day:only-child .tt-ag-hdr{display:none}
+.tc{white-space:nowrap}
+/* Footer: quiet secondary actions */
+.app-footer{border-top:none;margin-top:6px;padding-top:6px}
+.sf-btn{background:var(--surface);color:var(--suggest);box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--suggest-line)}
+.sf-mail{color:var(--suggest)}
+@media(hover:hover){.sf-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}}
+.id-metric{margin-top:2px}
+
+/* Motion */
+.panel.active{animation:panelIn .3s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.upnext .un-tile{animation:panelIn .35s var(--ease) both}
+.upnext .un-tile+.un-tile{animation-delay:.05s}
+.upnext.ready .un-tile{animation:none}
+@media (prefers-reduced-motion:reduce){.panel.active,.upnext .un-tile{animation:none}.un-live::before{animation:none}.un-tile,.un-progress span{transition:none}}
+
+/* Mobile: bottom tab bar + compact layout */
+@media (max-width:639px){
+  .wrap{padding:max(12px,env(safe-area-inset-top)) 12px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom));gap:12px}
+  #mainNav{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:60;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:0;border-radius:0;overflow:visible;background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 -1px 0 rgba(74,58,44,.08),0 -10px 30px -12px rgba(74,58,44,.18)}
+  #mainNav .pill{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:4px 2px;min-height:54px;border-radius:12px;background:transparent!important;box-shadow:none!important;color:var(--text-muted);font-size:10.5px;font-weight:600;letter-spacing:.01em}
+  #mainNav .pill .nav-ic{width:46px;height:28px;border-radius:999px;transition:background .2s var(--ease),color .2s var(--ease)}
+  #mainNav .pill .nav-ic svg{width:20px;height:20px}
+  #mainNav .pill.active{color:var(--ink)}
+  #mainNav .pill.active .nav-ic{background:var(--accent);color:#fff}
+  .nl-full{display:none}
+  .nl-short{display:inline}
+  main{scroll-margin-top:12px}
+  .id-bar{padding:10px}
+  .id-row>div[style*="position:relative"]{flex-basis:100%!important;max-width:none}
+  .id-actions{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -10px;padding:0 10px;width:calc(100% + 20px)}
+  .id-actions::-webkit-scrollbar{display:none}
+  .id-att-btn{flex:0 0 auto;min-height:34px;justify-content:center}
+  .id-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -10px 0;padding:0 10px}
+  .id-chips::-webkit-scrollbar{display:none}
+  .id-chips .id-chip{flex:0 0 auto;max-width:220px}
+  .un-tile{padding:14px 14px 13px 16px}
+  .un-title{font-size:19px}
+  .tt-controls{gap:6px}
+  .tt-controls .pill-group .pill.sm{flex:1 1 auto;padding:8px 6px;font-size:11.5px;min-height:38px}
+  .tt-vt-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .tt-vt-btn{padding:8px 10px;min-height:38px}
+  .tt-vt-btn svg{width:15px;height:15px}
+  #foodRangeNav .pill.sm{flex:1 1 auto}
+  .inst-btn{bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom))}
+  .dntc-toast{bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom))}
+  .cal-hdr-dates{font-size:20px}
+}
+@media (min-width:640px){
+  #mainNav .pill{padding:10px 16px}
+  .id-actions{margin-left:auto}
+}
 </style>
 </head>
 <body>
@@ -534,12 +706,13 @@ body.modal-open{overflow:hidden;overscroll-behavior:none;-webkit-overflow-scroll
     </div>
     <div id="enrolledSubjects" class="id-chips"></div>
   </div>
+  <section id="upNext" class="upnext" aria-label="Up next" aria-live="polite"></section>
   <nav class="pill-group" id="mainNav" aria-label="Main navigation">
-    <button class="pill active" onclick="showMainTab('food',this)">Food Menu</button>
-    <button class="pill" onclick="showMainTab('tt',this)">Timetable</button>
-    <button class="pill" onclick="showMainTab('faculty',this)">Faculty Timetable</button>
-    <button class="pill" onclick="showMainTab('students',this)">Classmates</button>
-    <button class="pill" onclick="showMainTab('subjects',this)">All Subjects</button>
+    <button class="pill active" onclick="showMainTab('food',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8"/><path d="M11 3v8a2 2 0 0 1-2 2"/><path d="M17 21V3c-2.2 0-4 2.7-4 6v4h4"/></svg></span><span class="nl-full">Food Menu</span><span class="nl-short" aria-hidden="true">Food</span></button>
+    <button class="pill" onclick="showMainTab('tt',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17h6"/></svg></span><span class="nl-full">Timetable</span><span class="nl-short" aria-hidden="true">Classes</span></button>
+    <button class="pill" onclick="showMainTab('faculty',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><span class="nl-full">Faculty Timetable</span><span class="nl-short" aria-hidden="true">Faculty</span></button>
+    <button class="pill" onclick="showMainTab('students',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.6 1.2 5 4.4"/></svg></span><span class="nl-full">Classmates</span><span class="nl-short" aria-hidden="true">Classmates</span></button>
+    <button class="pill" onclick="showMainTab('subjects',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg></span><span class="nl-full">All Subjects</span><span class="nl-short" aria-hidden="true">Subjects</span></button>
   </nav>
   <main>
   <div id="panel-food" class="panel active">
@@ -708,7 +881,7 @@ body.modal-open{overflow:hidden;overscroll-behavior:none;-webkit-overflow-scroll
   <footer class="app-footer" aria-label="Utilities">
     <button type="button" class="sf-btn" onclick="openSuggestion()" aria-label="Open suggestion box">
       <span class="sf-mail">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
           <path d="m17 3 4 4L8 20l-5 1 1-5Z"/>
           <path d="m15 5 4 4"/>
         </svg>
@@ -820,6 +993,7 @@ var DEVICE_ID = (function() {
 
 function trackAnalytics(name, roll, extra, evt) {
   if (!ANALYTICS_URL) return;
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   try {
     var ts = new Date().toLocaleString('sv-SE', {timeZone:'Asia/Kolkata'}).replace(' ','T') + '+05:30';
     if (window.fetch && evt === 'suggest') {
@@ -965,6 +1139,7 @@ function clearStudent() {
   renderTimetable();
   renderFreeTogether();
   updateStudentClear();
+  renderUpNext();
   input.focus();
 }
 function onStudentInput() {
@@ -1124,6 +1299,10 @@ function buildStudentResults(val) {
   return { recents: recOut, rest: rest };
 }
 
+function studentSummaryHtml(s, placed) {
+  var minorTxt = s.minor ? s.minor.replace(/;+\s*$/,'').replace(/;/g,', ') : '';
+  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'');
+}
 function applySelectedStudent(s, autoSwitchTab) {
   if (!s) return;
   selectedStudent = s;
@@ -1132,7 +1311,7 @@ function applySelectedStudent(s, autoSwitchTab) {
   } catch(e) {}
   document.getElementById('studentSelect').value = s.name;
   var placed = placedMatch(s.name);
-  document.getElementById('studentInfo').innerHTML = '<div class="id-r"><span class="id-l">Roll</span><span class="id-v">'+he(s.roll)+'</span></div><div class="id-r"><span class="id-l">Major</span><span class="id-v">'+he(s.major)+'</span></div>'+(s.minor?'<div class="id-r"><span class="id-l">Minor</span><span class="id-v">'+he(s.minor.replace(/;/g,''))+'</span></div>':'')+(placed?'<div class="id-r" style="margin-top:2px"><span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span></div>':'');
+  document.getElementById('studentInfo').innerHTML = studentSummaryHtml(s, placed);
   renderTimetable();
   renderEnrolled();
   document.getElementById('studentDropdown').classList.remove('open');
@@ -1148,6 +1327,7 @@ function applySelectedStudent(s, autoSwitchTab) {
   }
   sel={};so=[];ci=0;tog(s.name);
   updateStudentClear();
+  renderUpNext();
 }
 
 function selectStudentAuto(el) {
@@ -1306,6 +1486,18 @@ function formatCalHeader(weekStart) {
   var dates = smn + ' ' + sd + ' \u2013 ' + (end.getMonth() !== start.getMonth() ? emn + ' ' : '') + ed;
   var yr = start.getFullYear();
   return '<div class="cal-hdr"><div class="cal-hdr-dates">' + dates + '</div><div class="cal-hdr-sub">' + yr + '</div></div>';
+}
+function formatDayHeader(offset) {
+  var d = getISTDate(offset || 0);
+  var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var dn = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return '<div class="cal-hdr"><div class="cal-hdr-dates">' + dn[d.getDay()] + ', ' + d.getDate() + ' ' + mo[d.getMonth()] + '</div><div class="cal-hdr-sub">' + (offset ? 'Tomorrow' : 'Today') + '</div></div>';
+}
+function updatedNoteHtml() {
+  var lu = DATA.last_updated;
+  if (!lu || lu.sender === 'manual update' || !lu.received_at) return '';
+  var who = String(lu.sender || '').replace(/\s*<[^>]*>\s*/g, '').trim();
+  return '<span class="upd-dot" aria-hidden="true"></span>Updated ' + he(lu.received_at) + (who ? ' &middot; ' + he(who) : '');
 }
 function formatWeekRangeShort(weekStart) {
   if (!weekStart) return '';
@@ -1630,13 +1822,9 @@ function renderTimetable() {
       }
     }
   }
-  countEl.innerHTML = formatCalHeader(wkStart) + '<span class="cal-sessions">' + myCount + ' session' + (myCount !== 1 ? 's' : '') + '</span>';
+  countEl.innerHTML = ((ttRange === 'today' || ttRange === 'tomorrow') ? formatDayHeader(ttRange === 'tomorrow' ? 1 : 0) : formatCalHeader(wkStart)) + '<span class="cal-sessions">' + myCount + ' session' + (myCount !== 1 ? 's' : '') + '</span>';
   var mailNote = document.getElementById('ttMailNote');
-  if (DATA.last_updated && DATA.last_updated.sender !== 'manual update' && DATA.last_updated.received_at) {
-    mailNote.innerHTML = 'Updated from <strong>' + he(DATA.last_updated.sender) + '</strong> on ' + he(DATA.last_updated.received_at);
-  } else {
-    mailNote.innerHTML = '';
-  }
+  mailNote.innerHTML = updatedNoteHtml();
   var grid = {};
   for (var d = 0; d < numDays; d++) {
     grid[daysWithData[d]] = {};
@@ -2356,13 +2544,14 @@ function selectFreeYou(name) {
   if (input) input.value = s.name;
   updateStudentClear();
   var placed = placedMatch(s.name);
-  document.getElementById('studentInfo').innerHTML = '<div class="id-r"><span class="id-l">Roll</span><span class="id-v">'+he(s.roll)+'</span></div><div class="id-r"><span class="id-l">Major</span><span class="id-v">'+he(s.major)+'</span></div>'+(s.minor?'<div class="id-r"><span class="id-l">Minor</span><span class="id-v">'+he(s.minor.replace(/;/g,''))+'</span></div>':'')+(placed?'<div class="id-r" style="margin-top:2px"><span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span></div>':'');
+  document.getElementById('studentInfo').innerHTML = studentSummaryHtml(s, placed);
   document.getElementById('studentDropdown').classList.remove('open');
   renderTimetable();
   renderEnrolled();
   sel={};so=[];ci=0;tog(s.name);
   document.getElementById('freeYouDropdown').classList.remove('open');
   renderFreeTogether();
+  renderUpNext();
 }
 
 var facRange = 'week';
@@ -2416,11 +2605,7 @@ function renderFacultyTimetable() {
     if (!q || names[i2].toLowerCase().indexOf(q) !== -1) matched.push(names[i2]);
   }
   countEl.innerHTML = '<span class="cal-sessions">' + matched.length + ' faculty</span>';
-  if (DATA.last_updated && DATA.last_updated.sender !== 'manual update' && DATA.last_updated.received_at) {
-    noteEl.innerHTML = 'Updated from <strong>' + he(DATA.last_updated.sender) + '</strong> on ' + he(DATA.last_updated.received_at);
-  } else {
-    noteEl.innerHTML = '';
-  }
+  noteEl.innerHTML = updatedNoteHtml();
   if (!matched.length) {
     listEl.innerHTML = '<div class="empty">No faculty found.</div>';
     return;
@@ -2908,6 +3093,160 @@ function rSu(){
     o.push('</div></td></tr>');}
   o.push('</table>');p.innerHTML=o.join('');}
 function tR(id){var e=document.getElementById(id);if(e)e.classList.toggle('open');}
+/* ── Up next hero ─────────────────────────────── */
+function istNowMinutes() { var d = getISTDate(0); return d.getHours() * 60 + d.getMinutes(); }
+function isoForOffset(offset) {
+  var d = getISTDate(offset || 0);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function mealWindow(meal) {
+  var m = /(\d{1,2})[:.](\d{2})\s*(?:to|-|–)\s*(\d{1,2})[:.](\d{2})/i.exec(meal.time || '');
+  if (!m) return null;
+  var h1 = +m[1], h2 = +m[3];
+  if (meal.key !== 'breakfast') { if (h1 < 12) h1 += 12; if (h2 < 12) h2 += 12; }
+  return [h1 * 60 + (+m[2]), h2 * 60 + (+m[4])];
+}
+function mealState(meal) {
+  var w = mealWindow(meal);
+  if (!w) return '';
+  var now = istNowMinutes();
+  return now < w[0] ? 'upcoming' : now < w[1] ? 'now' : 'past';
+}
+function fmtMinutes(min) {
+  var h = Math.floor(min / 60) % 24, m = min % 60, ap = h >= 12 ? 'pm' : 'am';
+  var h12 = h % 12 || 12;
+  return h12 + ':' + String(m).padStart(2, '0') + ' ' + ap;
+}
+function fmtDuration(min) {
+  if (min < 1) return 'now';
+  if (min < 60) return min + ' min';
+  var h = Math.floor(min / 60), m = min % 60;
+  return h + 'h' + (m ? ' ' + m + 'm' : '');
+}
+function myClassesForOffset(offset) {
+  if (!selectedStudent) return null;
+  var iso = isoForOffset(offset);
+  if (DATA.holidays && DATA.holidays[iso]) return { holiday: DATA.holidays[iso], items: [] };
+  var resolved = getWeekForDate(iso);
+  if (!resolved || !isoIsInWeek(iso, resolved.weekStart)) return { items: [], unknown: true };
+  var dayKey = DAY_NAMES[(getISTDate(offset || 0).getDay() + 6) % 7];
+  var subj = {};
+  for (var i = 0; i < selectedStudent.subjects.length; i++) subj[selectedStudent.subjects[i]] = true;
+  var bsDiv = selectedStudent.bs_div || '';
+  var items = [];
+  for (var e = 0; e < resolved.data.length; e++) {
+    var en = resolved.data[e];
+    if (en.day !== dayKey || !subj[en.subject]) continue;
+    if (en.subject === 'BS' && en.div !== bsDiv) continue;
+    var eff = getEffectiveEntryTime(en, en.time);
+    var win = slotWindowMinutes(parseInlineTimeRange(en.raw_text || '') || en.time);
+    items.push({ entry: en, label: eff.label, start: win ? win[0] : eff.startMin, end: win ? win[1] : eff.startMin + 90 });
+  }
+  items.sort(function(a, b) { return a.start - b.start; });
+  return { items: items };
+}
+function upNextClassHtml() {
+  if (!selectedStudent) {
+    return '<button type="button" class="un-tile un-pick" onclick="focusStudentSearch()">' +
+      '<span class="un-eyebrow">Up next</span>' +
+      '<span class="un-title">Find your name to see your next class</span>' +
+      '<span class="un-meta">Your classes, rooms and free slots appear here once you pick your name.</span>' +
+      '<span class="un-cta">Search your name</span></button>';
+  }
+  var today = myClassesForOffset(0);
+  var now = istNowMinutes();
+  var cur = null, next = null, later = [];
+  if (today && today.items.length) {
+    for (var i = 0; i < today.items.length; i++) {
+      var it = today.items[i];
+      if (it.start <= now && now < it.end && !cur) cur = it;
+      else if (it.start > now) { if (!next) next = it; else later.push(it); }
+    }
+  }
+  var focus = cur || next;
+  var eyebrow, status = '', dayNote = '';
+  if (!focus) {
+    var tmr = myClassesForOffset(1);
+    var first = tmr && tmr.items.length ? tmr.items[0] : null;
+    var head = today && today.holiday ? he(today.holiday) : (today && today.items.length ? 'Done for today' : 'No classes today');
+    var sub = first ? 'Tomorrow starts at <b>' + he(first.label) + '</b> with ' + he(subjectName(first.entry.subject)) + (first.entry.room ? ' &middot; ' + he(first.entry.room) : '')
+                    : (tmr && tmr.holiday ? 'Tomorrow: ' + he(tmr.holiday) : 'Nothing on the schedule for tomorrow yet.');
+    return '<button type="button" class="un-tile un-class un-free" onclick="goMainTab(\'tt\')">' +
+      '<span class="un-eyebrow">' + (today && today.holiday ? 'Holiday' : 'Your classes') + '</span>' +
+      '<span class="un-title">' + head + '</span>' +
+      '<span class="un-meta">' + sub + '</span></button>';
+  }
+  var en = focus.entry, h = subjectHue(en.subject);
+  if (cur) {
+    var left = cur.end - now, pct = Math.min(100, Math.max(0, Math.round((now - cur.start) / (cur.end - cur.start) * 100)));
+    eyebrow = '<span class="un-live">In class now</span>';
+    status = '<span class="un-count">' + fmtDuration(left) + ' left</span>';
+    dayNote = '<span class="un-progress" aria-hidden="true"><span style="width:' + pct + '%"></span></span>';
+  } else {
+    eyebrow = 'Next class';
+    status = '<span class="un-count">in ' + fmtDuration(focus.start - now) + '</span>';
+  }
+  var meta = [];
+  meta.push('<b>' + he(focus.label) + '</b>');
+  if (en.room) meta.push(he(en.room));
+  if (en.professor) meta.push(he(en.professor));
+  var after = cur ? next : later[0];
+  var laterHtml = after ? '<span class="un-later">Then <b>' + he(after.label) + '</b> &middot; ' + he(subjectName(after.entry.subject)) + (after.entry.room ? ' &middot; ' + he(after.entry.room) : '') + '</span>' : '';
+  return '<button type="button" class="un-tile un-class" style="--h:' + h + '" onclick="goMainTab(\'tt\')">' +
+    '<span class="un-eyebrow">' + eyebrow + status + '</span>' +
+    '<span class="un-title"><span class="un-code">' + he(en.subject) + '</span>' + he(subjectName(en.subject)) + '</span>' +
+    '<span class="un-meta">' + meta.join('<span class="un-sep" aria-hidden="true">&middot;</span>') + '</span>' +
+    dayNote + laterHtml + '</button>';
+}
+function subjectName(code) { return (DATA.subjects && DATA.subjects[code]) ? DATA.subjects[code].name : code; }
+function upNextMealHtml() {
+  var fm = DATA.food_menu || {}, meals = DATA.food_meals || [];
+  if (!fm.week1 || !meals.length) return '';
+  var pick = null, offset = 0;
+  for (var i = 0; i < meals.length; i++) {
+    var st = mealState(meals[i]);
+    if (st === 'now' || st === 'upcoming') { pick = meals[i]; break; }
+  }
+  if (!pick) { pick = meals[0]; offset = 1; }
+  var d = getISTDate(offset);
+  var row = (fm[getMenuWeekForDate(d)] || {})[DAY_NAMES[(d.getDay() + 6) % 7]] || {};
+  var text = row[pick.key] || '';
+  var state = offset ? 'upcoming' : mealState(pick);
+  var w = mealWindow(pick);
+  var when = state === 'now' ? '<span class="un-live">Serving now</span><span class="un-count">till ' + (w ? fmtMinutes(w[1]) : '') + '</span>'
+           : (offset ? 'Tomorrow' : 'Next meal') + (w && !offset ? '<span class="un-count">in ' + fmtDuration(w[0] - istNowMinutes()) + '</span>' : '');
+  var styl = (FM_MEAL_STYLE[pick.key] || {});
+  return '<button type="button" class="un-tile un-meal ' + (styl.label || '') + '" onclick="goMainTab(\'food\')">' +
+    '<span class="un-eyebrow">' + when + '</span>' +
+    '<span class="un-title"><span class="un-emoji" aria-hidden="true">' + (styl.emoji || '') + '</span>' + he(pick.label) + ' <span class="un-time">' + he(pick.time.replace(/\s*to\s*/i, '–')) + '</span></span>' +
+    '<span class="un-menu">' + (text ? he(text) : 'Menu not listed') + '</span></button>';
+}
+function renderUpNext() {
+  var el = document.getElementById('upNext');
+  if (!el || !window.DATA) return;
+  try { el.innerHTML = upNextClassHtml() + upNextMealHtml(); }
+  catch (err) { el.innerHTML = ''; }
+  if (!el.classList.contains('ready')) setTimeout(function(){ el.classList.add('ready'); }, 700);
+}
+function goMainTab(id) {
+  var nav = document.getElementById('mainNav');
+  var btn = nav ? nav.querySelector('[onclick*="\'' + id + '\'"]') : null;
+  if (btn) showMainTab(id, btn);
+  if (id === 'tt' && ttRange !== 'today') {
+    var t = document.querySelector('#ttRangeNav [data-range="today"]');
+    if (t) setTimeRange('today', t);
+  }
+  if (id === 'food' && foodRange !== 'today') {
+    var f = document.querySelector('#foodRangeNav [data-range="today"]');
+    if (f) setFoodRange('today', f);
+  }
+}
+function focusStudentSearch() {
+  var input = document.getElementById('studentSelect');
+  if (!input) return;
+  input.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  input.focus();
+}
 function showMainTab(id, btn) {
   var tabs = document.getElementById('mainNav').children;
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
@@ -2920,6 +3259,10 @@ function showMainTab(id, btn) {
   if (id === 'subjects') rSu();
   if (id === 'tt') renderTimetable();
   if (id === 'faculty') renderFacultyTimetable();
+  var mainEl = document.querySelector('main');
+  if (mainEl && mainEl.getBoundingClientRect().top < 0) {
+    mainEl.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
 }
 function setFoodRange(range, btn) {
   foodRange = range;
@@ -2971,9 +3314,10 @@ function renderFoodMenu() {
         var meal = DATA.food_meals[m];
         var text = row[meal.key] || '';
         var st = FM_MEAL_STYLE[meal.key] || { emoji: '', label: '' };
-        html += '<div class="fm-meal ' + st.label + '"><div class="fm-meal-head"><span class="fm-meal-ico">' + st.emoji +
+        var mState = foodRange === 'today' ? mealState(meal) : '';
+        html += '<div class="fm-meal ' + st.label + (mState === 'now' ? ' is-now' : mState === 'past' ? ' is-past' : '') + '"><div class="fm-meal-head"><span class="fm-meal-ico">' + st.emoji +
                 '</span><span class="fm-meal-label">' + he(meal.label) +
-                '</span><span class="fm-meal-time">' + he(meal.time) + '</span></div>' +
+                '</span><span class="fm-meal-time">' + he(meal.time) + '</span>' + (mState === 'now' ? '<span class="fm-now">Serving now</span>' : '') + '</div>' +
                 '<div class="fm-meal-text">' + (text ? he(text) : '&mdash;') + '</div></div>';
       }
     }
@@ -3286,6 +3630,9 @@ var names = {};
  reshapeClassesForTrim();initStudentSelect();
 rL();rB();rT('iv');rT('v');rT('vi');
 renderFoodMenu();
+renderUpNext();
+setInterval(renderUpNext, 60000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) { renderUpNext(); if (foodRange === 'today') renderFoodMenu(); } });
  renderPlacedMetric();
  buildCelebration();
 /* ── Suggestion box ─────────────────────────────── */
