@@ -447,7 +447,7 @@ body.modal-open{overflow:hidden;overscroll-behavior:none;-webkit-overflow-scroll
 .inst-foot{display:flex;justify-content:flex-end;padding:0 16px 14px}
 @media (max-width:480px){
   .id-actions{margin-left:0;width:100%}
-  .id-att-btn{flex:1;justify-content:center;min-height:40px}
+  .id-att-btn{flex:1 1 auto;justify-content:center;min-height:40px}
   .pill{padding:10px 13px;min-height:42px}
   .pill.sm{padding:8px 12px;min-height:40px}
   .tt-controls{gap:6px}
@@ -521,6 +521,14 @@ body.modal-open{overflow:hidden;overscroll-behavior:none;-webkit-overflow-scroll
             <line x1="10" y1="14" x2="21" y2="3"></line>
           </svg>
           <span>FMS Portal</span>
+        </a>
+        <a href="https://portal.svkm.ac.in/usermgmt/login" target="_blank" rel="noopener noreferrer" class="id-att-btn" onclick="trackPortalClick('student_portal','id_bar')" title="Open NMIMS Student Portal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>NMIMS Student Portal</span>
         </a>
       </div>
     </div>
@@ -851,7 +859,7 @@ function trackPortalClick(portal, source) {
   try {
     var name = (selectedStudent && selectedStudent.name) ? selectedStudent.name : '';
     var roll = (selectedStudent && selectedStudent.roll) ? selectedStudent.roll : '';
-    var evt = (portal === 'fms' ? 'fms_click' : 'attendance_click');
+    var evt = (portal === 'fms' ? 'fms_click' : (portal === 'student_portal' ? 'student_portal_click' : 'attendance_click'));
     var extra = source || '';
     trackAnalytics(name, roll, extra, evt);
   } catch(e) {}

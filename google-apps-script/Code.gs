@@ -126,8 +126,8 @@ function doGet(e) {
     return ContentService.createTextOutput('ok');
   }
 
-  // Portal clicks: Attendance and FMS Portal
-  if (evt === 'attendance_click' || evt === 'fms_click') {
+  // Portal clicks: Attendance, FMS Portal, and NMIMS Student Portal
+  if (evt === 'attendance_click' || evt === 'fms_click' || evt === 'student_portal_click') {
     logPortalClick_(sid, did, ts, evt, name, roll, extra, ua, ref);
     return ContentService.createTextOutput('ok');
   }
@@ -174,7 +174,7 @@ function logSuggestion_(sid, ts, name, roll, text, ua, ref) {
 }
 
 function logPortalClick_(sid, did, ts, evt, name, roll, extra, ua, ref) {
-  var portalName = (evt === 'fms_click' ? 'FMS Portal' : 'Attendance');
+  var portalName = (evt === 'fms_click' ? 'FMS Portal' : (evt === 'student_portal_click' ? 'NMIMS Student Portal' : 'Attendance'));
   var sheet = ensureSheet_('Portal Clicks', ['Session ID', 'Timestamp', 'Portal', 'Source', 'Name', 'Roll', 'Device']);
   prepend_(sheet, [sid, ts, portalName, extra, name, roll, did]);
   logActivity_(sid, did, ts, evt, name, roll, extra, ua, ref);
