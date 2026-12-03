@@ -148,6 +148,9 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .free-sub-hd{font-size:11px;color:var(--text-muted);font-weight:500}
 .free-body{padding:14px 16px 16px}
 .free-card.open .exam-body{max-height:2000px;border-top-color:var(--suggest-line)}
+.free-card .exam-hd{border-radius:18px}
+.free-card.open .exam-hd{border-radius:18px 18px 0 0}
+.free-card.open,.free-card.open>.exam-body{overflow:visible}
 .free-hdr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .free-title-wrap{display:flex;flex-direction:column;min-width:0}
 .free-title{font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
@@ -960,7 +963,7 @@ main{scroll-margin-top:84px}
   </svg>
   <span>Add to Home Screen</span>
 </div>
-<div class="inst-overlay" id="instOverlay" role="dialog" aria-modal="true" aria-labelledby="instTitle" style="display:none">
+<div class="inst-overlay" id="instOverlay" role="dialog" aria-modal="true" aria-labelledby="instTitle" style="display:none" onclick="if(event.target===this)closeInstallGuide()">
   <div class="inst-modal">
     <div class="inst-hd">
       <b id="instTitle">Add to Home Screen</b>
@@ -1245,6 +1248,10 @@ function onStudentInput() {
 function onStudentKeydown(e) {
   var dd = document.getElementById('studentDropdown');
   if (!dd.classList.contains('open')) return;
+  if (e.key === 'Escape') {
+    dd.classList.remove('open');
+    return;
+  }
   var items = dd.querySelectorAll('.sd-item');
   if (!items.length) return;
   var ap = dd.querySelector('.sd-item.active');
@@ -1264,8 +1271,6 @@ function onStudentKeydown(e) {
     e.preventDefault();
     if (ap) { selectStudentAuto(ap); return; }
     if (items[0]) selectStudentAuto(items[0]);
-  } else if (e.key === 'Escape') {
-    dd.classList.remove('open');
   }
 }
 
@@ -1328,6 +1333,11 @@ function sdEmptyHtml(q, hint) {
 function sdFitAll() {
   var vv = window.visualViewport;
   var vh = vv ? vv.height + vv.offsetTop : window.innerHeight;
+  var nav = document.getElementById('mainNav');
+  if (nav && window.matchMedia('(max-width:639px)').matches) {
+    var nr = nav.getBoundingClientRect();
+    if (nr.height > 0 && nr.top < vh) vh = nr.top;
+  }
   var open = document.querySelectorAll('.sd.open');
   for (var i = 0; i < open.length; i++) {
     var top = open[i].getBoundingClientRect().top;
@@ -1526,8 +1536,7 @@ function isoIsInWeek(iso, weekStart) {
 
 function resolveTtData(range) {
   if (range === 'today' || range === 'tomorrow') {
-    var now = new Date();
-    if (range === 'tomorrow') now.setDate(now.getDate() + 1);
+    var now = getISTDate(range === 'tomorrow' ? 1 : 0);
     var iso = now.getFullYear() + '-' +
       String(now.getMonth() + 1).padStart(2, '0') + '-' +
       String(now.getDate()).padStart(2, '0');
@@ -1805,7 +1814,9 @@ function renderTimetable() {
     if (!daysWithDataW.length || !gridW.length) {
       gridEl.style.display = 'none';
       gridEl.innerHTML = '';
+      if (gridWrap) gridWrap.style.display = 'none';
       if (agendaEl) { agendaEl.classList.remove('show'); agendaEl.innerHTML = ''; }
+      noDataEl.innerHTML = '<div class="empty">' + (ttRange === 'next' ? 'Not available yet &mdash; will be updated on Saturday' : 'No classes for this period') + '</div>';
       return;
     }
     var holidayMapW = {};
@@ -2137,8 +2148,7 @@ var freeTipBound = false;
 
 function getFreeWeek() {
   if (freeRange === 'today' || freeRange === 'tomorrow') {
-    var now = new Date();
-    if (freeRange === 'tomorrow') now.setDate(now.getDate() + 1);
+    var now = getISTDate(freeRange === 'tomorrow' ? 1 : 0);
     var iso = now.getFullYear() + '-' +
       String(now.getMonth() + 1).padStart(2, '0') + '-' +
       String(now.getDate()).padStart(2, '0');
@@ -2543,6 +2553,11 @@ function onFreeInput() {
 function onFreeKeydown(e) {
   var dd = document.getElementById('freeDropdown');
   if (!dd.classList.contains('open')) return;
+  if (e.key === 'Escape') {
+    dd.classList.remove('open');
+    freeSearchOpen = false;
+    return;
+  }
   var items = dd.querySelectorAll('.sd-item');
   if (!items.length) return;
   var ap = dd.querySelector('.sd-item.active');
@@ -2560,9 +2575,6 @@ function onFreeKeydown(e) {
     e.preventDefault();
     var pick = ap || items[0];
     if (pick) addFreeFriend(pick.getAttribute('data-fn'));
-  } else if (e.key === 'Escape') {
-    dd.classList.remove('open');
-    freeSearchOpen = false;
   }
 }
 
@@ -2603,6 +2615,10 @@ function onFreeYouInput() {
 function onFreeYouKeydown(e) {
   var dd = document.getElementById('freeYouDropdown');
   if (!dd.classList.contains('open')) return;
+  if (e.key === 'Escape') {
+    dd.classList.remove('open');
+    return;
+  }
   var items = dd.querySelectorAll('.sd-item');
   if (!items.length) return;
   var ap = dd.querySelector('.sd-item.active');
@@ -2620,8 +2636,6 @@ function onFreeYouKeydown(e) {
     e.preventDefault();
     var pick = ap || items[0];
     if (pick) selectFreeYou(pick.getAttribute('data-fn'));
-  } else if (e.key === 'Escape') {
-    dd.classList.remove('open');
   }
 }
 
@@ -3401,8 +3415,7 @@ function renderFoodMenu() {
   }
   var html = '';
   if (foodRange === 'today' || foodRange === 'tomorrow') {
-    var now = new Date();
-    if (foodRange === 'tomorrow') now.setDate(now.getDate() + 1);
+    var now = getISTDate(foodRange === 'tomorrow' ? 1 : 0);
     var weekKey = getMenuWeekForDate(now);
     var week = fm[weekKey] || {};
     var dayKey = DAY_NAMES[(now.getDay() + 6) % 7];
@@ -3867,7 +3880,7 @@ function sendSuggestion(){
   setTimeout(function(){ closeSuggestion(); }, 2000);
 }
 attachSuggestionListeners();
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeSuggestion(); closeFreeBusy(); } });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeSuggestion(); closeFreeBusy(); closeInstallGuide(); } });
 trackAnalytics('__page_view__', '', '', 'pageview');
 
 var installPrompt = null;
