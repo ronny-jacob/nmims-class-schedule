@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://script.google.com; font-src 'self' data:; connect-src 'self' https://script.google.com; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://script.google.com; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'">
 <title>NMIMS Class Companion</title>
 <meta name="description" content="Timetable, food menu, classmates, and placement announcements for the NMIMS class.">
 <link rel="manifest" href="manifest.json">
@@ -716,6 +716,119 @@ main{scroll-margin-top:84px}
 .sd-empty{padding:14px 12px;font-size:13px;line-height:1.5;color:var(--text-muted)}
 .sd-empty b{color:var(--ink);font-weight:650}
 @media (prefers-reduced-motion:reduce){.sd.open{animation:none}}
+
+/* ── Love rating + contribution card ── */
+.love-link{display:block;margin:2px auto 0;padding:8px 12px;min-height:36px;border:none;background:none;color:var(--text-muted);font-size:12.5px;font-weight:500;cursor:pointer;border-radius:999px}
+.love-link span{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(89,76,64,.3)}
+@media(hover:hover){.love-link:hover{background:rgba(89,76,64,.06)}}
+.love{position:fixed;z-index:85;right:20px;bottom:20px;width:min(380px,calc(100vw - 24px));padding:18px 18px 16px;border-radius:20px;background:var(--surface);box-shadow:0 2px 6px rgba(74,58,44,.08),0 24px 60px -12px rgba(74,58,44,.35),0 0 0 1px rgba(74,58,44,.06);animation:loveIn .42s cubic-bezier(.3,1.3,.4,1)}
+.love[hidden]{display:none}
+@keyframes loveIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.love.out{animation:loveOut .22s ease forwards}
+@keyframes loveOut{to{opacity:0;transform:translateY(16px) scale(.97)}}
+.love-step[hidden]{display:none}
+.love-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:none;border-radius:12px;background:none;color:#a99f93;font-size:20px;line-height:1;cursor:pointer}
+@media(hover:hover){.love-x:hover{background:var(--surface-2);color:var(--text)}}
+.love-title{padding-right:34px;font-size:18px;font-weight:750;letter-spacing:-.02em;line-height:1.25;color:var(--ink);text-wrap:balance}
+.love-sub{margin-top:4px;font-size:13px;line-height:1.45;color:var(--text-muted)}
+.love-sub b{color:var(--text);font-weight:650}
+.love-hearts{display:flex;justify-content:space-between;gap:4px;margin-top:14px}
+.love-heart{flex:1;height:52px;border:none;border-radius:14px;background:var(--surface-2);cursor:pointer;position:relative;transition:transform .15s var(--ease),background .15s}
+.love-heart::before{content:'';position:absolute;inset:0;margin:auto;width:26px;height:24px;background:#d9d0c4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .1 6.6.1c2 0 4 1 5.4 2.5C13.4 1.1 15.4.1 17.4.1 21 .1 23.8 2.9 23.8 6.5c0 4.4-4 8-10.1 13.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .1 6.6.1c2 0 4 1 5.4 2.5C13.4 1.1 15.4.1 17.4.1 21 .1 23.8 2.9 23.8 6.5c0 4.4-4 8-10.1 13.5Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:background .15s,transform .25s cubic-bezier(.3,1.6,.4,1)}
+.love-hearts.hov-1 .love-heart:nth-child(-n+1)::before,.love-hearts.hov-2 .love-heart:nth-child(-n+2)::before,.love-hearts.hov-3 .love-heart:nth-child(-n+3)::before,.love-hearts.hov-4 .love-heart:nth-child(-n+4)::before,.love-hearts.hov-5 .love-heart:nth-child(-n+5)::before{background:#e0475b;transform:scale(1.12)}
+.love-heart:active{transform:scale(.92)}
+.love-memes{display:flex;gap:8px;margin-top:14px}
+.love-meme{flex:1;min-height:42px;border:none;border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(74,58,44,.08);transition:transform .12s,background .15s}
+@media(hover:hover){.love-meme:hover{background:var(--accent-bg)}}
+.love-meme:active{transform:scale(.95)}
+.love-meme.wiggle{animation:memeWiggle .45s ease}
+@keyframes memeWiggle{0%,100%{transform:none}25%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+.love-quip{min-height:0;font-size:13px;line-height:1.45;color:var(--text);font-weight:500;transition:opacity .2s}
+.love-quip:not(:empty){margin-top:10px;padding:9px 12px;border-radius:12px;background:#fbf0dc;color:#6d4812}
+.love-amt{display:flex;align-items:center;gap:6px;margin-top:12px;padding:0 14px;height:54px;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);cursor:text;transition:box-shadow .15s,background .15s}
+.love-amt:focus-within{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 4px rgba(89,76,64,.1)}
+.love-amt>span{font-size:22px;font-weight:700;color:var(--text-muted)}
+.love-amt input{flex:1;min-width:0;height:100%;border:none;background:none;outline:none;font-size:22px;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.love-amt input::placeholder{font-size:15px;font-weight:500;color:#a39a8f;letter-spacing:0}
+.love-pay{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.love-pay-row{display:flex;gap:8px}
+.love-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 16px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .12s,opacity .15s}
+.love-btn:active{transform:scale(.98)}
+.love-btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.love-btn.ghost{background:var(--surface-2);color:var(--text)}
+.love-pay-row .love-btn{font-size:13.5px;min-height:46px;padding:0 8px}
+.love-qr{display:flex;gap:14px;align-items:center}
+.love-qr img{width:132px;height:132px;padding:8px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);flex-shrink:0}
+.love-qr p{font-size:13px;line-height:1.45;color:var(--text-muted)}
+.love-qr p b{color:var(--ink)}
+.love-fine{margin-top:12px;font-size:11.5px;color:var(--text-muted);text-align:center}
+.love-copy{border:none;background:none;padding:2px 4px;border-radius:6px;color:var(--text);font-weight:600;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.love-actions{margin-top:14px}
+@media (max-width:639px){
+  .love{left:10px;right:10px;width:auto;bottom:calc(var(--tabbar-h) + 10px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.love,.love.out,.love-meme.wiggle{animation:none}.love-heart::before{transition:none}}
+
+.un-stack{position:relative;display:flex;min-width:0}
+.un-stack>.un-tile{padding-bottom:52px}
+.un-love{position:absolute;left:18px;right:14px;bottom:10px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:34px;padding:8px 0 0;border:none;border-top:1px dashed rgba(74,58,44,.16);background:none;color:var(--text-muted);font-size:12.5px;font-weight:500;text-align:left;cursor:pointer}
+.un-love span{color:#9b2c3c;font-weight:700}
+@media(hover:hover){.un-love:hover span{text-decoration:underline;text-underline-offset:3px}}
+
+/* ── Review step + wall of love ── */
+.love-rev{position:relative;margin-top:12px}
+.love-rev textarea{display:block;width:100%;min-height:84px;padding:12px 14px 22px;border:none;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);font:inherit;font-size:15px;line-height:1.45;color:var(--ink);resize:none;outline:none;font-size:16px}
+.love-rev textarea:focus{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 4px rgba(89,76,64,.1)}
+.love-rev textarea::placeholder{color:#a39a8f}
+.love-rev-n{position:absolute;right:12px;bottom:8px;font-size:11px;color:#a39a8f;font-variant-numeric:tabular-nums}
+.love-by{display:flex;gap:4px;margin-top:10px;padding:3px;border-radius:12px;background:rgba(89,76,64,.07)}
+.love-by-o{flex:1;min-height:38px;border:none;border-radius:9px;background:none;color:var(--text-muted);font-size:13px;font-weight:600;cursor:pointer}
+.love-by-o[hidden]{display:none}
+.love-by-o.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(74,58,44,.12),0 2px 8px -2px rgba(74,58,44,.1)}
+.love-row2{display:flex;gap:8px}
+.love-row2 .love-btn.ghost{flex:0 0 34%}
+.rw:empty{display:none}
+.rw{margin:4px 2px 0}
+.rw-q{display:block;width:100%;margin:0;padding:10px 0 10px 14px;border:none;border-left:2px solid var(--accent-active);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:opacity .45s var(--ease)}
+.rw-q.out{opacity:0}
+.rw-q blockquote{margin:0;font-size:14px;line-height:1.5;color:var(--text);font-style:italic;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rw-q figcaption{margin-top:4px;font-size:12px;color:var(--text-muted)}
+@media (prefers-reduced-motion:reduce){.rw-q{transition:none}}
+/* ── Type scale: 20 display / 16 title / 14 body / 12 small / 11 label ── */
+:root{--fs-display:20px;--fs-title:16px;--fs-body:14px;--fs-small:12px;--fs-label:11px}
+.id-select{font-size:var(--fs-title);font-weight:600}
+.id-sum{font-size:var(--fs-small);font-weight:400;color:var(--text-muted)}
+.id-sum-roll{font-weight:600;color:var(--text)}
+.id-sum-l{font-weight:400}
+.id-chip{font-size:var(--fs-small);font-weight:500}
+.id-chips .id-chip.subj{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);color:var(--text);font-weight:500}
+.id-chips .id-chip.subj::before{content:'';flex:none;width:6px;height:6px;border-radius:2px;background:hsl(var(--h),55%,62%)}
+.id-chips .id-chip.subj .id-chip-n{color:var(--text-muted);font-weight:400}
+.id-att-btn{font-size:var(--fs-small);font-weight:500;color:var(--text-muted)}
+.id-att-btn svg{width:11px;height:11px}
+.un-eyebrow{font-size:var(--fs-label);font-weight:650;letter-spacing:.06em}
+.un-count{font-size:var(--fs-small);font-weight:600}
+.un-title{font-size:var(--fs-display)}
+.un-meal .un-title{font-size:var(--fs-title);font-weight:650}
+.un-emoji{font-size:var(--fs-title)}
+.un-code{font-size:var(--fs-small);font-weight:600}
+.un-meta{font-size:var(--fs-body);color:var(--text-muted)}
+.un-meta b{font-weight:600}
+.un-time{font-size:var(--fs-small);font-weight:400}
+.un-menu{font-size:var(--fs-body);color:var(--text)}
+.rw-q blockquote{font-size:var(--fs-body)}
+.rw-q figcaption{font-size:var(--fs-small)}
+.app-footer .sf-btn,.app-footer .dntc-btn,.sf-btn .sf-ti{font-size:13px;font-weight:600}
+.dntc-btn{background:var(--surface);color:#9a4f3f;box-shadow:var(--shadow-sm),inset 0 0 0 1px #ead3cc}
+.dntc-btn .dntc-dot{background:#c97a66}
+@media(hover:hover){.dntc-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow),inset 0 0 0 1px #ead3cc}}
+.love-link{font-size:var(--fs-small)}
+.love-link span{font-weight:600}
+.id-metric{font-size:var(--fs-small);line-height:1.6;white-space:normal}
+.id-metric .im-lu{font-size:var(--fs-small);margin-bottom:2px}
+.id-metric .im-n,.id-metric .im-pct,.id-metric .im-f{font-weight:500}
+.nl-short{font-size:var(--fs-label)}
+@media(min-width:720px){.un-title{font-size:22px}.un-meal .un-title{font-size:17px}}
 </style>
 </head>
 <body>
@@ -770,14 +883,19 @@ main{scroll-margin-top:84px}
   </div>
   <section id="upNext" class="upnext" aria-label="Up next" aria-live="polite"></section>
   <nav class="pill-group" id="mainNav" aria-label="Main navigation">
-    <button class="pill active" onclick="showMainTab('food',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8"/><path d="M11 3v8a2 2 0 0 1-2 2"/><path d="M17 21V3c-2.2 0-4 2.7-4 6v4h4"/></svg></span><span class="nl-full">Food Menu</span><span class="nl-short" aria-hidden="true">Food</span></button>
+    <button class="pill active" onclick="showMainTab('home',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg></span><span class="nl-full">Home</span><span class="nl-short" aria-hidden="true">Home</span></button>
+    <button class="pill" onclick="showMainTab('food',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8"/><path d="M11 3v8a2 2 0 0 1-2 2"/><path d="M17 21V3c-2.2 0-4 2.7-4 6v4h4"/></svg></span><span class="nl-full">Food Menu</span><span class="nl-short" aria-hidden="true">Food</span></button>
     <button class="pill" onclick="showMainTab('tt',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17h6"/></svg></span><span class="nl-full">Timetable</span><span class="nl-short" aria-hidden="true">Classes</span></button>
     <button class="pill" onclick="showMainTab('faculty',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><span class="nl-full">Faculty Timetable</span><span class="nl-short" aria-hidden="true">Faculty</span></button>
-    <button class="pill" onclick="showMainTab('students',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.6 1.2 5 4.4"/></svg></span><span class="nl-full">Classmates</span><span class="nl-short" aria-hidden="true">Classmates</span></button>
+    <button class="pill" onclick="showMainTab('students',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.6 1.2 5 4.4"/></svg></span><span class="nl-full">Classmates</span><span class="nl-short" aria-hidden="true">People</span></button>
     <button class="pill" onclick="showMainTab('subjects',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg></span><span class="nl-full">All Subjects</span><span class="nl-short" aria-hidden="true">Subjects</span></button>
   </nav>
   <main>
-  <div id="panel-food" class="panel active">
+  <div id="panel-home" class="panel active">
+    <h2 class="sr-only">Home</h2>
+    <section id="reviewWall" class="rw" aria-label="Wall of love"></section>
+  </div>
+  <div id="panel-food" class="panel">
     <h2 class="sr-only">Food Menu</h2>
     <div class="pill-group" id="foodRangeNav">
       <button class="pill sm active" data-range="today" onclick="setFoodRange('today',this)">Today</button>
@@ -953,8 +1071,57 @@ main{scroll-margin-top:84px}
     </button>
     <button class="dntc-btn" id="dontClickBtn" type="button" onclick="onDontClick()" aria-label="Do not click"><span class="dntc-dot"></span>Do not click</button>
   </footer>
+  <button type="button" class="love-link" onclick="openLove('footer')">Love this app? <span>Chip in</span> &#10084;&#65039;</button>
   <div id="placedMetric" class="id-metric" aria-live="polite"></div>
 </div>
+<section class="love" id="love" role="dialog" aria-modal="false" aria-labelledby="loveTitle" hidden>
+  <button type="button" class="love-x" onclick="dismissLove()" aria-label="Close">&#215;</button>
+  <div class="love-step" data-step="rate">
+    <div class="love-title" id="loveTitle"></div>
+    <div class="love-sub">Tap a heart. Takes one second.</div>
+    <div class="love-hearts" role="group" aria-label="Rate the app from 1 to 5">
+      <button type="button" class="love-heart" data-v="1" aria-label="1 of 5"></button><button type="button" class="love-heart" data-v="2" aria-label="2 of 5"></button><button type="button" class="love-heart" data-v="3" aria-label="3 of 5"></button><button type="button" class="love-heart" data-v="4" aria-label="4 of 5"></button><button type="button" class="love-heart" data-v="5" aria-label="5 of 5"></button>
+    </div>
+  </div>
+  <div class="love-step" data-step="meh" hidden>
+    <div class="love-title">Fair. What should be better?</div>
+    <div class="love-sub">Tell us straight. Every note gets read.</div>
+    <div class="love-actions"><button type="button" class="love-btn" onclick="loveToSuggest()">Tell us what to fix</button></div>
+  </div>
+  <div class="love-step" data-step="review" hidden>
+    <div class="love-title" id="loveRevTitle"></div>
+    <div class="love-sub">Ronny approves each one before it shows up on the wall.</div>
+    <div class="love-rev">
+      <textarea id="loveRevText" maxlength="140" rows="3" aria-label="Your review"></textarea>
+      <span class="love-rev-n" id="loveRevN">140</span>
+    </div>
+    <div class="love-by" id="loveBy" role="radiogroup" aria-label="Show it as">
+      <button type="button" class="love-by-o on" data-by="name" role="radio" aria-checked="true"></button><button type="button" class="love-by-o" data-by="anon" role="radio" aria-checked="false">A classmate</button>
+    </div>
+    <div class="love-actions love-row2"><button type="button" class="love-btn ghost" id="loveRevSkip">Skip</button><button type="button" class="love-btn" id="loveRevSend" aria-disabled="true">Post it</button></div>
+  </div>
+  <div class="love-step" data-step="revdone" hidden>
+    <div class="love-title">Sent for approval ✓</div>
+    <div class="love-sub">It&rsquo;ll show up on the wall once it&rsquo;s approved. Thanks for the love.</div>
+    <div class="love-actions"><button type="button" class="love-btn ghost" onclick="closeLoveCard()">Close</button></div>
+  </div>
+  <div class="love-step" data-step="pay" hidden>
+    <div class="love-title" id="lovePayTitle"></div>
+    <div class="love-sub" id="lovePaySub"></div>
+    <div class="love-memes" role="group" aria-label="Joke amounts">
+      <button type="button" class="love-meme" data-m="67">&#8377;67</button><button type="button" class="love-meme" data-m="69">&#8377;69</button><button type="button" class="love-meme" data-m="420">&#8377;420</button>
+    </div>
+    <div class="love-quip" id="loveQuip" aria-live="polite"></div>
+    <label class="love-amt"><span aria-hidden="true">&#8377;</span><input id="loveAmt" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="Amount in rupees"></label>
+    <div class="love-pay" id="lovePay"></div>
+    <div class="love-fine">Goes to Ronny Jacob &middot; <button type="button" class="love-copy" onclick="copyUpi(this)">ronnymj-1@okicici</button></div>
+  </div>
+  <div class="love-step" data-step="thanks" hidden>
+    <div class="love-title" id="loveThanks"></div>
+    <div class="love-sub">If your UPI app didn&rsquo;t open, pay <b>ronnymj-1@okicici</b> from any UPI app.</div>
+    <div class="love-actions"><button type="button" class="love-btn ghost" onclick="dismissLove()">Close</button></div>
+  </div>
+</section>
 <div class="inst-btn" id="instBtn" style="display:none" role="button" tabindex="0" onclick="onInstallClick()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onInstallClick()}">
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
     <path d="M12 3v12"/>
@@ -1058,7 +1225,7 @@ function trackAnalytics(name, roll, extra, evt) {
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   try {
     var ts = new Date().toLocaleString('sv-SE', {timeZone:'Asia/Kolkata'}).replace(' ','T') + '+05:30';
-    if (window.fetch && evt === 'suggest') {
+    if (window.fetch && (evt === 'suggest' || evt === 'review')) {
       var formData = new URLSearchParams();
       formData.append('s', SESSION_ID);
       formData.append('d', DEVICE_ID);
@@ -1069,6 +1236,7 @@ function trackAnalytics(name, roll, extra, evt) {
       formData.append('ref', document.referrer || '');
       formData.append('extra', extra || '');
       formData.append('evt', evt || '');
+      if (evt === 'review') formData.append('by', REVIEW_BY || '');
       fetch(ANALYTICS_URL, {
         method: 'POST',
         mode: 'no-cors',
@@ -1429,15 +1597,6 @@ function applySelectedStudent(s, autoSwitchTab) {
   renderEnrolled();
   document.getElementById('studentDropdown').classList.remove('open');
   if (placed && autoSwitchTab) ceBurst_(document.getElementById('studentInfo'));
-  if (autoSwitchTab) {
-    var nav = document.getElementById('mainNav');
-    for (var ni = 0; ni < nav.children.length; ni++) {
-      if (nav.children[ni].getAttribute('onclick') && nav.children[ni].getAttribute('onclick').indexOf("'tt'") !== -1) {
-        showMainTab('tt', nav.children[ni]);
-        break;
-      }
-    }
-  }
   sel={};so=[];ci=0;tog(s.name);
   updateStudentClear();
   renderUpNext();
@@ -1467,9 +1626,9 @@ function renderEnrolled() {
     var h = subjectHue(code);
     var nm = DATA.subjects[code] ? DATA.subjects[code].name : '';
     var chip = document.createElement('span');
-    chip.className = 'id-chip';
-    chip.style.cssText = 'background:hsl('+h+',82%,87%);color:hsl('+h+',62%,18%)';
-    chip.innerHTML = he(code) + (nm ? ' <span style="font-weight:400;opacity:.7">' + he(nm) + '</span>' : '');
+    chip.className = 'id-chip subj';
+    chip.style.setProperty('--h', h);
+    chip.innerHTML = he(code) + (nm ? ' <span class="id-chip-n">' + he(nm) + '</span>' : '');
     el.appendChild(chip);
   }
 }
@@ -3288,10 +3447,13 @@ function upNextClassHtml() {
     var head = today && today.holiday ? he(today.holiday) : (today && today.items.length ? 'Done for today' : 'No classes today');
     var sub = first ? 'Tomorrow starts at <b>' + he(first.label) + '</b> with ' + he(subjectName(first.entry.subject)) + (first.entry.room ? ' &middot; ' + he(first.entry.room) : '')
                     : (tmr && tmr.holiday ? 'Tomorrow: ' + he(tmr.holiday) : 'Nothing on the schedule for tomorrow yet.');
-    return '<button type="button" class="un-tile un-class un-free" onclick="goMainTab(\'tt\')">' +
+    var tile = '<button type="button" class="un-tile un-class un-free" onclick="goMainTab(\'tt\')">' +
       '<span class="un-eyebrow">' + (today && today.holiday ? 'Holiday' : 'Your classes') + '</span>' +
       '<span class="un-title">' + head + '</span>' +
       '<span class="un-meta">' + sub + '</span></button>';
+    var doneDay = today && !today.holiday && today.items.length;
+    if (!doneDay || loveState().done === 'paid') return tile;
+    return '<div class="un-stack">' + tile + '<button type="button" class="un-love" onclick="openLove(\'done\')">' + he(doneLoveLine()) + ' <span>&middot; &#10084;&#65039; chip in</span></button></div>';
   }
   var en = focus.entry, h = subjectHue(en.subject);
   if (cur) {
@@ -3338,6 +3500,12 @@ function upNextMealHtml() {
     '<span class="un-title"><span class="un-emoji" aria-hidden="true">' + (styl.emoji || '') + '</span>' + he(pick.label) + ' <span class="un-time">' + he(pick.time.replace(/\s*to\s*/i, '–')) + '</span></span>' +
     '<span class="un-menu">' + (text ? he(text) : 'Menu not listed') + '</span></button>';
 }
+var DONE_LOVE_LINES = ['Survived another day \ud83c\udf89', 'Classes: cleared. You: legend.', 'That\u2019s a wrap for today \ud83c\udfac', 'Another day, another attendance \u2705', 'Done before dinner. Respect.', 'Free till tomorrow \ud83d\ude0c'];
+var doneLoveIdx = -1;
+function doneLoveLine() {
+  if (doneLoveIdx < 0) doneLoveIdx = Math.floor(Math.random() * DONE_LOVE_LINES.length);
+  return DONE_LOVE_LINES[doneLoveIdx];
+}
 function renderUpNext() {
   var el = document.getElementById('upNext');
   if (!el || !window.DATA) return;
@@ -3368,7 +3536,7 @@ function showMainTab(id, btn) {
   var tabs = document.getElementById('mainNav').children;
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
   btn.classList.add('active');
-  ['tt','faculty','food','students','subjects'].forEach(function(pid) {
+  ['home','tt','faculty','food','students','subjects'].forEach(function(pid) {
     var el = document.getElementById('panel-'+pid);
     if (el) el.classList.toggle('active', pid === id);
   });
@@ -3955,6 +4123,7 @@ function bindHorizontalSwipe(panelId, navId, ranges, getCurrent, applyFn) {
 
 window.addEventListener('load', function() {
   try { initSegIndicators(); initCountUp(); initSpotlight(); } catch (e) {}
+  try { initLove(); initReviewStep(); renderReviewWall(); fetchReviews(); } catch (e) {}
   updateStudentClear();
   updateOfflineBanner();
   syncTtViewButtons();
@@ -4036,6 +4205,322 @@ function initSpotlight() {
     tile.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     tile.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
+}
+
+/* ── Love rating + contribution ─────────────────────────────── */
+var LOVE_UPI = 'ronnymj-1@okicici';
+var LOVE_NAME = 'Ronny Jacob';
+var LOVE_KEY = 'tt_love';
+var LOVE_DAYS_KEY = 'tt_love_days';
+var LOVE_TEXT = {
+  rate: ['How much do you love this app?', 'Quick vibe check: how much do you love this thing?', 'Be honest. How much do you love this app?', 'Rate your relationship with this app.', 'On a scale of hearts, how is this app treating you?'],
+  payTitle: ['Glad it’s been useful', 'Thanks for using this', 'Hey, it’s Ronny'],
+  paySub: ['I made this so none of us had to ask the group which room we’re in. If you’d like to say thanks, any amount is lovely. Skipping is completely fine too.', 'The app works exactly the same whether you chip in or not. If you’d like to buy me a chai anyway, this is the place.', 'Honestly just happy people use it. If you want to chip in, whatever you pick is perfect.'],
+  placeholder: ['any amount', 'type an amount', 'amount in ₹'],
+  thanks: ['Thank you, this made my day 🙏', 'Thanks a ton. Means a lot ❤️', 'Really appreciate it. Thank you.', 'Thank you. Chai’s on me next time ☕'],
+  '67': ['six-sevennn 🤷 that’s a vibe, not an amount. Type what you actually mean 👇', 'the brainrot tax is not accepted here. Real number below 👇', '6…7… *hand wave*… okay now type a real amount 👇', '67 is a meme, not a contribution. Try again below 👇', 'Your little cousin would be proud. Your accountant, not so much 👇', 'six seven? in this economy? Enter your amount 👇'],
+  '69': ['nice. but we both know this app is worth more 😏', '69? bold of you to assume I didn’t see that coming.', 'classic. now type what you actually mean 👇', 'the people’s choice. still not an amount though 👇', 'nice. now add a zero, I dare you 😏', 'every single one of you tapped this first. Type the real number 👇'],
+  '420': ['chaar sau bees? suspicious. Enter your amount below 👇', 'that number has a criminal record. Type your own 👇', '420 is a lifestyle, not a payment. Real amount below 👇', 'blaze it? no. pay it? yes. Your amount 👇', 'no chaar-sau-beesi allowed. Type an honest number 👇', 'Mr. Natwarlal approves. I don’t. Your amount 👇']
+};
+var loveLastPick = {};
+function lovePick(key) {
+  var arr = LOVE_TEXT[key];
+  if (!arr || !arr.length) return '';
+  var i = Math.floor(Math.random() * arr.length);
+  if (arr.length > 1 && i === loveLastPick[key]) i = (i + 1) % arr.length;
+  loveLastPick[key] = i;
+  return arr[i];
+}
+function loveState() { try { return JSON.parse(localStorage.getItem(LOVE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function saveLoveState(st) { try { localStorage.setItem(LOVE_KEY, JSON.stringify(st)); } catch (e) {} }
+function loveTrack(evt, extra) {
+  var s = selectedStudent;
+  trackAnalytics(s ? s.name : '', s ? s.roll : '', extra || '', evt);
+}
+function loveTriggerDay() {
+  var id = String(DEVICE_ID || ''), h = 0;
+  for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return 2 + (h % 11);
+}
+function recordLoveDay() {
+  var days = [];
+  try { days = JSON.parse(localStorage.getItem(LOVE_DAYS_KEY) || '[]') || []; } catch (e) { days = []; }
+  var today = isoForOffset(0);
+  if (days.indexOf(today) === -1) { days.push(today); if (days.length > 40) days = days.slice(-40); }
+  try { localStorage.setItem(LOVE_DAYS_KEY, JSON.stringify(days)); } catch (e) {}
+  return days.length;
+}
+function loveBusyNow() {
+  if (document.body.classList.contains('modal-open') || document.hidden) return true;
+  var a = document.activeElement;
+  if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return true;
+  var today = myClassesForOffset(0);
+  if (!today || !today.items) return false;
+  var now = istNowMinutes();
+  for (var i = 0; i < today.items.length; i++) {
+    if (now >= today.items[i].start - 10 && now < today.items[i].end) return true;
+  }
+  return false;
+}
+function loveShowStep(step) {
+  var el = document.getElementById('love');
+  var steps = el.querySelectorAll('.love-step');
+  for (var i = 0; i < steps.length; i++) steps[i].hidden = steps[i].getAttribute('data-step') !== step;
+  if (step === 'pay') {
+    document.getElementById('lovePayTitle').textContent = lovePick('payTitle');
+    document.getElementById('lovePaySub').textContent = lovePick('paySub');
+    document.getElementById('loveQuip').textContent = '';
+    var inp = document.getElementById('loveAmt');
+    inp.value = '';
+    inp.placeholder = lovePick('placeholder');
+    renderLovePay();
+  }
+  if (step === 'thanks') document.getElementById('loveThanks').textContent = lovePick('thanks');
+}
+function openLove(source) {
+  var el = document.getElementById('love');
+  if (!el) return;
+  el.classList.remove('out');
+  el.hidden = false;
+  var st = loveState();
+  if (source === 'footer' || source === 'done') { loveShowStep('pay'); loveTrack('love_open', source); return; }
+  document.getElementById('loveTitle').textContent = lovePick('rate');
+  loveShowStep('rate');
+  st.shown = isoForOffset(0);
+  saveLoveState(st);
+  loveTrack('love_open', 'auto');
+}
+function closeLoveCard() {
+  var el = document.getElementById('love');
+  if (!el || el.hidden) return;
+  el.classList.add('out');
+  setTimeout(function() { el.hidden = true; el.classList.remove('out'); }, 230);
+}
+function dismissLove() {
+  var st = loveState();
+  if (!st.done) { st.done = 'dismissed'; saveLoveState(st); }
+  closeLoveCard();
+}
+function rateLove(v) {
+  var st = loveState();
+  st.rating = v; st.done = 'rated';
+  saveLoveState(st);
+  loveTrack('love_rating', 'rating=' + v);
+  setTimeout(function() { if (v >= 4) { if (setupReviewStep('pay')) loveShowStep('review'); else loveShowStep('pay'); } else loveShowStep('meh'); }, 380);
+}
+function loveToSuggest() {
+  closeLoveCard();
+  setTimeout(openSuggestion, 250);
+}
+function loveAmount() {
+  var v = (document.getElementById('loveAmt').value || '').replace(/[^0-9]/g, '');
+  var n = v ? parseInt(v, 10) : 0;
+  return (n >= 1 && n <= 100000) ? n : 0;
+}
+function loveUpiQuery(amt) {
+  return 'pa=' + LOVE_UPI + '&pn=' + encodeURIComponent(LOVE_NAME) +
+    '&am=' + amt.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('NMIMS Class Companion');
+}
+function loveDevice() {
+  var ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) return 'android';
+  if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+  return 'desktop';
+}
+function renderLovePay() {
+  var box = document.getElementById('lovePay');
+  var amt = loveAmount();
+  var dis = amt ? 'false' : 'true';
+  var label = amt ? '₹' + amt.toLocaleString('en-IN') : '';
+  var dev = loveDevice(), q = amt ? loveUpiQuery(amt) : '';
+  if (dev === 'android') {
+    box.innerHTML = '<a class="love-btn" aria-disabled="' + dis + '" href="' + (amt ? 'upi://pay?' + q : '#') + '" onclick="return lovePaid(event,\'upi\')">' + (amt ? 'Pay ' + label + ' via UPI' : 'Enter an amount to pay') + '</a>';
+  } else if (dev === 'ios') {
+    box.innerHTML = (amt ? '' : '<a class="love-btn" aria-disabled="true" href="#">Enter an amount to pay</a>') +
+      (amt ? '<div class="love-pay-row">' +
+        '<a class="love-btn" href="gpay://upi/pay?' + q + '" onclick="return lovePaid(event,\'gpay\')">GPay</a>' +
+        '<a class="love-btn" href="phonepe://pay?' + q + '" onclick="return lovePaid(event,\'phonepe\')">PhonePe</a>' +
+        '<a class="love-btn" href="paytmmp://pay?' + q + '" onclick="return lovePaid(event,\'paytm\')">Paytm</a></div>' : '');
+  } else {
+    box.innerHTML = '<div class="love-qr"><img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="132" height="132"><p>Scan with any UPI app on your phone' + (amt ? ' and enter <b>' + label + '</b>' : '') + '.<br>Or pay to <b>' + LOVE_UPI + '</b>.</p></div>' +
+      '<button type="button" class="love-btn" aria-disabled="' + dis + '" onclick="lovePaid(event,\'qr\')">' + (amt ? 'Done, I paid ' + label : 'Enter an amount') + '</button>';
+  }
+}
+function lovePaid(e, via) {
+  if (!loveAmount()) { if (e) e.preventDefault(); return false; }
+  var st = loveState(); st.done = 'paid'; st.paidVia = via; saveLoveState(st);
+  renderUpNext();
+  loveTrack('love_pay_tap', via);
+  setTimeout(function() { loveShowStep('thanks'); }, via === 'qr' ? 0 : 900);
+  return true;
+}
+function copyUpi(btn) {
+  var done = function() { var t = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(function() { btn.textContent = t; }, 1400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LOVE_UPI).then(done, function(){});
+  else { var ta = document.createElement('textarea'); ta.value = LOVE_UPI; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (er) {} ta.remove(); }
+}
+function initLove() {
+  var el = document.getElementById('love');
+  if (!el) return;
+  var hearts = el.querySelector('.love-hearts');
+  hearts.addEventListener('pointerover', function(e) { var b = e.target.closest('.love-heart'); if (b) hearts.className = 'love-hearts hov-' + b.getAttribute('data-v'); });
+  hearts.addEventListener('pointerleave', function() { hearts.className = 'love-hearts'; });
+  hearts.addEventListener('click', function(e) {
+    var b = e.target.closest('.love-heart'); if (!b) return;
+    var v = +b.getAttribute('data-v');
+    hearts.className = 'love-hearts hov-' + v;
+    rateLove(v);
+  });
+  el.querySelector('.love-memes').addEventListener('click', function(e) {
+    var b = e.target.closest('.love-meme'); if (!b) return;
+    var m = b.getAttribute('data-m');
+    document.getElementById('loveQuip').textContent = lovePick(m);
+    b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
+    loveTrack('love_meme', m);
+    document.getElementById('loveAmt').focus();
+  });
+  var amtIn = document.getElementById('loveAmt');
+  amtIn.addEventListener('input', function() {
+    var clean = amtIn.value.replace(/[^0-9]/g, '').replace(/^0+/, '');
+    if (clean !== amtIn.value) amtIn.value = clean;
+    renderLovePay();
+  });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !el.hidden) dismissLove(); });
+
+  var force = /[?&]love=1\b/.test(location.search);
+  var days = recordLoveDay();
+  var st = loveState();
+  if (!force && (st.done || st.shown || days < loveTriggerDay())) return;
+  var wait = force ? 800 : (15000 + Math.floor(Math.random() * 25000));
+  var tries = 0;
+  (function attempt() {
+    setTimeout(function() {
+      if (!force && loveBusyNow()) { if (++tries < 30) { wait = 60000; attempt(); } return; }
+      if (loveState().done && !force) return;
+      openLove('auto');
+    }, wait);
+  })();
+}
+
+/* ── Reviews: collection + wall of love ─────────────────────────────── */
+var REVIEW_BY = '';
+var REVIEW_MIN = 5;
+var REVIEW_CACHE = 'tt_reviews_cache';
+var REVIEW_TITLES = ['Say one line for the wall?', 'Got a one-liner about this app?', 'Leave a line for the wall of love?', 'Describe this app in one line.'];
+var REVIEW_PH = ['e.g. saved me from walking into the wrong class twice', 'e.g. I check the lunch menu here more than Instagram', 'e.g. the only app that knows my timetable better than me', 'e.g. 10/10 would refresh before every class again'];
+function reviewDisplayName() {
+  if (!selectedStudent) return '';
+  var parts = String(selectedStudent.name).trim().split(/\s+/);
+  return parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1].charAt(0).toUpperCase() + '.' : '');
+}
+function setupReviewStep(after) {
+  var st = loveState();
+  if (st.reviewed) return false;
+  document.getElementById('loveRevTitle').textContent = REVIEW_TITLES[Math.floor(Math.random() * REVIEW_TITLES.length)];
+  var ta = document.getElementById('loveRevText');
+  ta.value = ''; ta.placeholder = REVIEW_PH[Math.floor(Math.random() * REVIEW_PH.length)];
+  document.getElementById('loveRevN').textContent = '140';
+  var nm = reviewDisplayName();
+  var by = document.getElementById('loveBy'), opts = by.querySelectorAll('.love-by-o');
+  opts[0].textContent = nm || 'My name';
+  opts[0].hidden = !nm;
+  setReviewBy(nm ? 'name' : 'anon');
+  document.getElementById('loveRevSend').setAttribute('aria-disabled', 'true');
+  document.getElementById('love').setAttribute('data-after', after || 'pay');
+  return true;
+}
+function setReviewBy(which) {
+  var opts = document.querySelectorAll('#loveBy .love-by-o');
+  for (var i = 0; i < opts.length; i++) {
+    var on = opts[i].getAttribute('data-by') === which;
+    opts[i].classList.toggle('on', on);
+    opts[i].setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+}
+function reviewAfter() {
+  var after = document.getElementById('love').getAttribute('data-after');
+  if (after === 'pay' && loveState().done !== 'paid') loveShowStep('pay'); else loveShowStep('revdone');
+}
+function sendReview() {
+  var text = (document.getElementById('loveRevText').value || '').replace(/\s+/g, ' ').trim();
+  if (text.length < 3) return;
+  var anon = document.querySelector('#loveBy .love-by-o.on').getAttribute('data-by') === 'anon';
+  REVIEW_BY = anon ? 'A classmate' : reviewDisplayName();
+  var s = selectedStudent;
+  trackAnalytics(s ? s.name : '', s ? s.roll : '', text.slice(0, 140), 'review');
+  var st = loveState(); st.reviewed = 1; saveLoveState(st);
+  renderReviewWall();
+  if (document.getElementById('love').getAttribute('data-after') === 'pay' && st.done !== 'paid') {
+    loveShowStep('pay');
+    document.getElementById('lovePayTitle').textContent = 'Sent for approval ✓ One more thing…';
+  } else loveShowStep('revdone');
+}
+function openReview(source) {
+  var el = document.getElementById('love');
+  el.classList.remove('out'); el.hidden = false;
+  if (!setupReviewStep('done')) { loveShowStep('revdone'); return; }
+  loveShowStep('review');
+  loveTrack('love_open', source || 'wall');
+  setTimeout(function() { document.getElementById('loveRevText').focus(); }, 300);
+}
+function initReviewStep() {
+  var ta = document.getElementById('loveRevText'), send = document.getElementById('loveRevSend');
+  ta.addEventListener('input', function() {
+    document.getElementById('loveRevN').textContent = String(140 - ta.value.length);
+    send.setAttribute('aria-disabled', ta.value.trim().length >= 3 ? 'false' : 'true');
+  });
+  send.addEventListener('click', sendReview);
+  document.getElementById('loveRevSkip').addEventListener('click', function() { loveTrack('love_review_skip', ''); reviewAfter(); });
+  document.getElementById('loveBy').addEventListener('click', function(e) {
+    var b = e.target.closest('.love-by-o'); if (b) setReviewBy(b.getAttribute('data-by'));
+  });
+}
+function cachedReviews() {
+  try { var c = JSON.parse(localStorage.getItem(REVIEW_CACHE) || 'null'); return c && c.reviews ? c : null; } catch (e) { return null; }
+}
+function fetchReviews() {
+  if (!ANALYTICS_URL || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || !window.fetch) return;
+  var c = cachedReviews();
+  if (c && c.at && Date.now() - c.at < 30 * 60 * 1000) return;
+  fetch(ANALYTICS_URL + '?action=reviews', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
+    if (!d || !Array.isArray(d.reviews)) return;
+    try { localStorage.setItem(REVIEW_CACHE, JSON.stringify({ at: Date.now(), reviews: d.reviews })); } catch (e) {}
+    renderReviewWall();
+  }).catch(function() {});
+}
+function shuffled(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+var rwTimer = null, rwItems = [], rwIdx = 0;
+function rwShow(i) {
+  var q = document.querySelector('#reviewWall .rw-q');
+  if (!q || !rwItems.length) return;
+  rwIdx = (i + rwItems.length) % rwItems.length;
+  var r = rwItems[rwIdx];
+  q.querySelector('blockquote').textContent = r.text;
+  q.querySelector('figcaption').textContent = '— ' + (r.by || 'A classmate');
+}
+function rwNext() {
+  var q = document.querySelector('#reviewWall .rw-q');
+  if (!q) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { rwShow(rwIdx + 1); return; }
+  q.classList.add('out');
+  setTimeout(function() { rwShow(rwIdx + 1); q.classList.remove('out'); }, 450);
+}
+function renderReviewWall() {
+  var el = document.getElementById('reviewWall');
+  if (!el) return;
+  clearInterval(rwTimer);
+  var c = cachedReviews(), list = c ? c.reviews.filter(function(r) { return r && r.text; }) : [];
+  if (list.length < REVIEW_MIN) { el.innerHTML = ''; return; }
+  rwItems = shuffled(list); rwIdx = 0;
+  el.innerHTML = '<button type="button" class="rw-q" onclick="rwNext()" aria-label="What classmates say about this app. Tap for another."><figure style="margin:0"><blockquote></blockquote><figcaption></figcaption></figure></button>';
+  rwShow(0);
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) rwTimer = setInterval(function() { if (!document.hidden) rwNext(); }, 8000);
 }
 function onInstallClick() {
   if (!installPrompt) {
