@@ -794,17 +794,17 @@ main{scroll-margin-top:84px}
 .rw-q blockquote{margin:0;font-size:14px;line-height:1.5;color:var(--text);font-style:italic;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rw-q figcaption{margin-top:4px;font-size:12px;color:var(--text-muted)}
 @media (prefers-reduced-motion:reduce){.rw-q{transition:none}}
-/* ── Type system (Apple-based): 20 title / 17 headline / 15 subhead / 13 footnote / 12 caption / 11 tab
+/* ── Type system (Google-density): 20 title / 16 headline / 14 body / 12 label / 11 tab
    Two weights (400, 600), three text colours (primary / secondary / tertiary), 4px grid, no manual tracking ── */
-:root{--fs-title:20px;--fs-headline:17px;--fs-sub:15px;--fs-foot:13px;--fs-cap:12px;--fs-tab:11px;
+:root{--fs-title:20px;--fs-headline:16px;--fs-sub:14px;--fs-foot:12px;--fs-cap:12px;--fs-tab:11px;
   --c1:var(--ink);--c2:var(--text-muted);--c3:#9a928a}
 /* identity card */
 .id-select{font-size:var(--fs-headline);line-height:22px;font-weight:600;letter-spacing:normal;color:var(--c1)}
 .id-select::placeholder{color:var(--c3);font-weight:400}
-.id-sum{font-size:var(--fs-foot);line-height:18px;font-weight:400;color:var(--c2)}
+.id-sum{font-size:var(--fs-foot);line-height:16px;font-weight:400;color:var(--c2)}
 .id-sum-roll{font-weight:600;color:var(--c1);letter-spacing:normal}
 .id-sum-l{font-weight:400;color:var(--c2)}
-.id-chip{font-size:var(--fs-foot);line-height:18px;font-weight:600;padding:3px 10px}
+.id-chip{font-size:var(--fs-foot);line-height:16px;font-weight:600;padding:3px 10px}
 .id-chips .id-chip.subj{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);color:var(--c1);font-weight:600}
 .id-chips .id-chip.subj::before{content:'';flex:none;width:6px;height:6px;border-radius:2px;background:hsl(var(--h),55%,62%)}
 .id-chips .id-chip.subj .id-chip-n{color:var(--c2);font-weight:400}
@@ -812,12 +812,12 @@ main{scroll-margin-top:84px}
 .id-att-btn svg{width:12px;height:12px}
 /* up next */
 .un-tile{gap:4px}
-.un-eyebrow{font-size:var(--fs-foot);line-height:18px;font-weight:600;letter-spacing:normal;text-transform:none;color:var(--c2)}
-.un-count{font-size:var(--fs-foot);line-height:18px;font-weight:600;color:var(--c1)}
+.un-eyebrow{font-size:var(--fs-foot);line-height:16px;font-weight:600;letter-spacing:normal;text-transform:none;color:var(--c2)}
+.un-count{font-size:var(--fs-foot);line-height:16px;font-weight:600;color:var(--c1)}
 .un-title{font-size:var(--fs-title);line-height:25px;font-weight:600;letter-spacing:normal;margin:2px 0}
 .un-meal .un-title{font-size:var(--fs-headline);line-height:22px;font-weight:600}
 .un-emoji{font-size:var(--fs-headline)}
-.un-code{font-size:var(--fs-foot);line-height:18px;font-weight:600;letter-spacing:normal}
+.un-code{font-size:var(--fs-foot);line-height:16px;font-weight:600;letter-spacing:normal}
 .un-meta{font-size:var(--fs-sub);line-height:20px;color:var(--c2)}
 .un-meta b{font-weight:600;color:var(--c1)}
 .un-time{font-size:var(--fs-foot);font-weight:400;color:var(--c2)}
@@ -848,6 +848,86 @@ main{scroll-margin-top:84px}
   .un-tile{padding:16px 16px 16px 20px}
   .un-sep-fac{display:none}
   .un-fac{flex-basis:100%}
+}
+/* ── Same type system on every tab ── */
+/* controls: segmented pills 13 semibold */
+.pill.sm,.pill-group:not(#mainNav) .pill,.fac-range .pill{font-size:var(--fs-foot);font-weight:600;letter-spacing:normal}
+/* section and day headers: title 20 */
+.cal-hdr-dates,.fm-single-hdr{font-size:var(--fs-title);line-height:25px;font-weight:600;letter-spacing:normal;color:var(--c1)}
+.cal-hdr-sub,.fm-single-sub{font-size:var(--fs-foot);font-weight:400;color:var(--c2)}
+.cal-sessions{font-size:var(--fs-foot);font-weight:400;color:var(--c2)}
+.tt-mail-note{font-size:var(--fs-cap);color:var(--c2)}
+/* timetable list */
+.tt-ag-day-title{font-size:var(--fs-headline);line-height:22px;font-weight:600;letter-spacing:normal;color:var(--c1)}
+.tt-ag-day-count{font-size:var(--fs-foot);font-weight:400;color:var(--c2)}
+.tt-ag-time{font-size:var(--fs-sub);line-height:20px;font-weight:600;color:var(--c1);min-width:84px}
+.tt-ag-code{font-size:var(--fs-cap);font-weight:600;letter-spacing:normal}
+.tt-ag-subj{font-size:var(--fs-headline);line-height:22px;font-weight:600;color:var(--c1)}
+.tt-ag-meta{font-size:var(--fs-sub);line-height:20px;color:var(--c2)}
+.tt-ag-empty,.tt-ag-notice{font-size:var(--fs-foot);color:var(--c2)}
+.tt-ag-holiday{font-size:var(--fs-foot);font-weight:600;letter-spacing:normal;text-transform:none}
+.tt-ag-others{font-size:var(--fs-foot);line-height:16px;color:var(--c2)}
+/* free together + exam card */
+.exam-title,.free-title{font-size:var(--fs-headline);line-height:22px;font-weight:600;letter-spacing:normal}
+.exam-badge{font-size:var(--fs-cap);font-weight:600;letter-spacing:normal;text-transform:none}
+.free-sub,.free-sub-hd,.free-hint{font-size:var(--fs-foot);font-weight:400;color:var(--c2)}
+.free-you-lbl{font-size:var(--fs-foot);font-weight:400;color:var(--c2)}
+.free-you,.free-chip{font-size:var(--fs-foot);font-weight:600}
+.free-ok .free-state,.free-part .free-state,.free-busy .free-state{font-size:var(--fs-cap);font-weight:600;letter-spacing:normal;text-transform:none}
+.free-gc-tag{font-size:var(--fs-cap);font-weight:400}
+.free-tooltip{font-size:var(--fs-foot)}
+.free-tip-name,.free-bd-name{font-weight:600}
+.free-tip-cls,.free-bd-cls{font-size:var(--fs-foot);font-weight:600}
+.free-tip-meta,.free-bd-meta{font-size:var(--fs-cap);color:var(--c2)}
+.exam-tab{font-size:var(--fs-foot);font-weight:600}
+.exam-table{font-size:var(--fs-cap)}
+.exam-table th{font-size:var(--fs-cap);font-weight:600;letter-spacing:normal;text-transform:none;color:var(--c2)}
+.exam-table td.exam-day{font-weight:600}
+.exam-sub,.exam-you{font-size:var(--fs-cap);font-weight:600}
+.exam-noexam{font-size:var(--fs-cap)}
+.exam-prompt{font-size:var(--fs-foot);font-weight:400}
+.exam-prompt b{font-weight:600}
+/* food */
+.fm-now{font-size:var(--fs-cap);font-weight:600;letter-spacing:normal;text-transform:none}
+.fm-meal-ico{font-size:var(--fs-headline)}
+.fm-meal-label{font-size:var(--fs-headline);line-height:22px;font-weight:600;color:var(--c1)}
+.fm-meal-time{font-size:var(--fs-foot);color:var(--c2)}
+.fm-meal-text{font-size:var(--fs-sub);line-height:20px;color:var(--c1)}
+.fm-meal-none{font-size:var(--fs-sub);color:var(--c2)}
+.fm-fun-txt{font-size:var(--fs-sub);line-height:20px}
+.fm-fun-txt b{font-weight:600}
+.fm-time{font-size:var(--fs-cap);font-weight:600;color:var(--c2)}
+.fm-cell{font-size:var(--fs-cap);line-height:16px}
+/* faculty */
+.fac-head{font-size:var(--fs-headline);line-height:22px;font-weight:400;color:var(--c1)}
+.fac-count{font-size:var(--fs-foot);font-weight:400;color:var(--c2)}
+.fac-range .fac-dates,.fac-hint{font-size:var(--fs-foot);color:var(--c2)}
+/* classmates */
+.si2{font-size:var(--fs-sub);line-height:20px}
+.bdg{font-size:var(--fs-foot);font-weight:600}
+.rm{font-size:var(--fs-headline)}
+/* subjects table */
+.cn{font-size:var(--fs-sub);line-height:20px;font-weight:600;color:var(--c1)}
+.fc{font-size:var(--fs-foot);color:var(--c2)}
+.tb{font-size:var(--fs-cap);font-weight:600}
+.mt,.st{font-size:var(--fs-foot)}
+.mt th,.st th{font-size:var(--fs-cap);font-weight:600;color:var(--c2)}
+.mt strong,.st strong{font-weight:600}
+.cp{font-size:var(--fs-cap);font-weight:600}
+.tc{font-size:var(--fs-cap);font-weight:600}
+.mx,.mx th,.mx td,.mx .rh,.mx .dg{font-size:var(--fs-cap)}
+.mx-exp,.mx-note{font-size:var(--fs-foot);color:var(--c2)}
+.rn{font-size:var(--fs-cap);font-weight:600}
+.tt-vt-btn,.tt-vt-btn span{font-size:var(--fs-foot);font-weight:600}
+.exam-title,.free-title{white-space:nowrap}
+.sb{align-items:center}
+#selLbl{font-size:var(--fs-foot);color:var(--c2)}
+@media (max-width:639px){
+  .cal-hdr-dates{font-size:var(--fs-title)}
+  .tt-controls .pill-group:not(#mainNav) .pill.sm{font-size:var(--fs-cap);padding:8px 4px}
+  .tt-controls .tt-vt-btn{padding:8px}
+  .tt-ag-card{flex-direction:column;align-items:stretch;gap:6px}
+  .tt-ag-time{min-width:0;padding-top:0;font-size:var(--fs-sub)}
 }
 </style>
 </head>
@@ -1038,7 +1118,7 @@ main{scroll-margin-top:84px}
     <h2 class="sr-only">Classmates</h2>
     <div class="card">
       <details id="filterDetails">
-        <summary style="font-size:11px;font-weight:600;color:var(--text-muted);cursor:pointer">Select students to highlight in rosters</summary>
+        <summary style="font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;min-height:36px;display:flex;align-items:center">Select students to highlight in rosters</summary>
         <div style="margin-top:10px">
           <div class="sr">
             <input id="sIn" class="si" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search by name or roll&hellip;" oninput="fL()" onkeydown="if(event.key==='Enter'){var e=document.getElementById('stList').querySelector('.si2');if(e)e.click()}">
@@ -3283,7 +3363,7 @@ function rL(){
       if(sd&&sd.subjects){
         for(var si=0;si<sd.subjects.length;si++){
           var co=sd.subjects[si],h2=subjectHue(co),sn2=DATA.subjects[co]?DATA.subjects[co].name:'';
-          subs+='<span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600;background:hsl('+h2+',82%,87%);color:hsl('+h2+',62%,18%);margin:1px">'+he(co)+'</span>';}}
+          subs+='<span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:600;background:hsl('+h2+',82%,87%);color:hsl('+h2+',62%,18%);margin:1px">'+he(co)+'</span>';}}
       o.push('<div class="si2" onclick="ti('+i+',event)"><div style="font-weight:600;flex-shrink:0">'+he(n)+'</div>'+(subs?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;justify-content:flex-end">'+subs+'</div>':'')+'</div>');}
     else{o.push('<div class="si2" onclick="ti('+i+',event)">'+he(n)+'</div>');}}
   if(!f)o.push('<div class="no-r">No students found.</div>');
@@ -3320,8 +3400,8 @@ function rT(tk){
     var label=dn.replace(/\s*\([^)]*\)/,''),fac=fN(dn);
     html+='<div class="card">';
     html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">';
-    html+='<span style="font-weight:650;font-size:13px;letter-spacing:-.01em">'+he(label)+'</span>';
-    html+='<span style="font-size:11px;color:var(--text-muted)">'+students.length+' classmate'+(students.length!==1?'s':'')+'</span>';
+    html+='<span style="font-weight:600;font-size:14px;line-height:20px;color:var(--ink)">'+he(label)+'</span>';
+    html+='<span style="font-size:12px;color:var(--text-muted)">'+students.length+' classmate'+(students.length!==1?'s':'')+'</span>';
     if(fac){html+='<span style="font-size:11px;color:var(--text-light);margin-left:auto">'+he(fac)+'</span>';}
     html+='</div><div style="display:flex;flex-wrap:wrap;gap:4px">';
     for(var k=0;k<students.length;k++){var sn=students[k],isMe=(name&&sn===name);
@@ -3378,7 +3458,7 @@ function rSu(){
     var bw=Math.round((s.count/MX)*100);
     var bc=s.trim==='iv'?'#b0c4d8':s.trim==='v'?'#a0c8a8':'#c0b4d8';
     var cc=s.trim==='iv'?'civ':s.trim==='v'?'cv':'cvi';
-    o.push('<tr><td><span class="cn" style="font-size:12.5px">'+he(s.short)+'</span><span class="fc">'+he(s.faculty)+'</span></td>');
+    o.push('<tr><td><span class="cn">'+he(s.short)+'</span><span class="fc">'+he(s.faculty)+'</span></td>');
     o.push('<td><span class="tc '+cc+'">'+s.trimLabel+'</span></td>');
     o.push('<td style="text-align:right"><strong>'+s.count+'</strong><div class="bb"><div class="bf" style="width:'+bw+'%;background:'+bc+'"></div></div></td>');
     o.push('<td style="text-align:center"><span class="rt" onclick="tR(\'rp'+i+'\')">&#9660;</span></td></tr>');
