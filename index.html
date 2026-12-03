@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -929,6 +929,57 @@ main{scroll-margin-top:84px}
   .tt-ag-card{flex-direction:column;align-items:stretch;gap:6px}
   .tt-ag-time{min-width:0;padding-top:0;font-size:var(--fs-sub)}
 }
+/* ── Spatial alignment, control sizing, search & table polish ── */
+body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id-metric .im-lu{display:none}
+.si,.free-you-sr .si{height:40px;padding:0 12px 0 36px;font-size:var(--fs-sub);font-weight:400;color:var(--c1);border-radius:12px;border:1px solid transparent;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%23857c72' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px 50%;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.si::placeholder{color:var(--c3);font-weight:400}
+@media(hover:hover){.si:hover{border-color:var(--border)}}
+.si:focus{background-color:var(--surface);border-color:var(--accent);box-shadow:0 0 0 4px rgba(89,76,64,.10)}
+.rt{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-shrink:0;color:var(--c2);transition:transform .22s var(--ease),color .15s}
+.rt svg{width:15px;height:15px;display:block}
+.rt-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font-size:var(--fs-foot);border:none;border-radius:9px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s}
+@media(hover:hover){.rt-btn:hover{background:var(--surface-2)}}
+.exam-hd{font-size:var(--fs-sub)}
+.exam-hd-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.fac-top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 2px 0}
+.fac-top-row .fac-hint{text-align:left;margin:0}
+.fac-top-row #facCount{margin:0}
+.fac-item{border-radius:14px;margin-bottom:8px}
+.fac-head{border-radius:14px}
+.fac-head.open{border-radius:14px 14px 0 0;background:var(--surface-2)}
+.fac-range{gap:4px;padding:10px 12px 8px;align-items:center;background:var(--surface)}
+.fac-range .fac-dates{margin-right:auto}
+.fac-range .pill{border-radius:9px;padding:7px 14px;min-height:34px;color:var(--c2);background:var(--surface-2)}
+.fac-range .pill.active{background:var(--accent);color:#fff;box-shadow:0 1px 3px rgba(44,42,38,.18)}
+.mt,.st{border-collapse:separate;border-spacing:0}
+.mt th,.st th{padding:9px 10px;background:var(--surface-2);border-bottom:none}
+.mt th:first-child,.st th:first-child{border-radius:9px 0 0 9px}
+.mt th:last-child,.st th:last-child{border-radius:0 9px 9px 0}
+.mt td,.st td{padding:10px;border-bottom:1px solid var(--border-light)}
+.tc,.rn,.tb,.exam-sub,.id-chip,.un-code{border-radius:6px}
+@media (max-width:639px){
+  #studentSelect,.si,.free-you-sr .si,.sf-field,.sf-name{font-size:16px}
+  .id-actions{flex-wrap:wrap;overflow:visible;margin:0;padding:0;width:100%;gap:6px}
+  .id-att-btn{flex:1 1 auto;min-height:38px;padding:7px 12px;justify-content:center}
+  .id-chips{flex-wrap:wrap;overflow:visible;margin:8px 0 0;padding:0;gap:6px}
+  .id-chips .id-chip{max-width:100%}
+  .pill-group:not(#mainNav) .pill.sm,.tt-controls .pill-group:not(#mainNav) .pill.sm{flex:1 1 auto;min-height:38px;padding:7px 6px;font-size:var(--fs-cap)}
+  .tt-controls .tt-vt-btn{min-height:38px;padding:8px 10px}
+}
+@media (min-width:640px){
+  .pill-group:not(#mainNav){width:fit-content;max-width:100%;align-self:flex-start}
+  .tt-controls{justify-content:space-between}
+  .tt-controls .pill-group{flex:0 1 auto}
+  .id-actions{margin-left:0}
+}
+@media (min-width:640px) and (max-width:899px){
+  #mainNav .pill{padding:9px 10px;gap:5px;font-size:var(--fs-foot)}
+  #mainNav .nl-full{display:none}
+  #mainNav .nl-short{display:inline;font-size:var(--fs-foot);font-weight:600}
+}
+@media (min-width:1060px){
+  .id-actions{margin-left:auto}
+}
 </style>
 </head>
 <body>
@@ -1034,8 +1085,8 @@ main{scroll-margin-top:84px}
     <div class="exam-card" id="examCard" style="display:none">
       <button class="exam-hd" type="button" onclick="toggleExams(this)" aria-expanded="false">
         <span class="exam-badge">New</span>
-        <span class="exam-title">End Term Exam Timetable</span>
-        <span class="rt">&#9660;</span>
+        <span class="exam-hd-text"><span class="exam-title">End Term Exam Timetable</span></span>
+        <span class="rt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="exam-body"><div class="exam-tabs">
         <button class="exam-tab" type="button" data-ex="all" onclick="setExamTab('all',this)">Full Schedule</button>
@@ -1052,9 +1103,11 @@ main{scroll-margin-top:84px}
     <div class="exam-card free-card" id="freeCard">
       <button class="exam-hd" type="button" onclick="toggleFree(this)" aria-expanded="false">
         <span class="exam-badge">New</span>
-        <span class="exam-title">Free Together</span>
-        <span class="free-sub-hd">When everyone is free at the same time</span>
-        <span class="rt">&#9660;</span>
+        <span class="exam-hd-text">
+          <span class="exam-title">Free Together</span>
+          <span class="free-sub-hd">When everyone is free at the same time</span>
+        </span>
+        <span class="rt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="exam-body">
         <div class="free-body">
@@ -1105,8 +1158,10 @@ main{scroll-margin-top:84px}
   </div>
   <div id="panel-faculty" class="panel">
     <h2 class="sr-only">Faculty Timetable</h2>
-    <div class="fac-hint">Select a faculty member to see when they are occupied.</div>
-    <div id="facCount" class="tt-count"></div>
+    <div class="fac-top-row">
+      <div class="fac-hint">Select a faculty member to see when they are occupied.</div>
+      <div id="facCount" class="tt-count"></div>
+    </div>
     <div id="facMailNote" class="tt-mail-note"></div>
     <div class="sr">
       <input id="facSearch" class="si" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search faculty&hellip;" oninput="renderFacultyTimetable()">
@@ -2340,11 +2395,11 @@ function toggleExams(btn) {
   var card = btn.closest('.exam-card');
   var open = card.classList.toggle('open');
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  btn.querySelector('.rt').innerHTML = open ? '&#9650;' : '&#9660;';
+  btn.querySelector('.rt').classList.toggle('open', open);
   if (open && !selectedStudent) {
     card.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
-    btn.querySelector('.rt').innerHTML = '&#9660;';
+    btn.querySelector('.rt').classList.remove('open');
     promptForName('Select <b>your name</b> in the box above to view the exam timetable.');
     trackAnalytics('', '', '', 'exam_blocked_noname');
     return;
@@ -2386,11 +2441,11 @@ function toggleFree(btn) {
   var card = btn.closest('.exam-card');
   var open = card.classList.toggle('open');
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  btn.querySelector('.rt').innerHTML = open ? '&#9650;' : '&#9660;';
+  btn.querySelector('.rt').classList.toggle('open', open);
   if (open && !selectedStudent) {
     card.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
-    btn.querySelector('.rt').innerHTML = '&#9660;';
+    btn.querySelector('.rt').classList.remove('open');
     promptForName('Select <b>your name</b> in the box above to use Free Together.');
     return;
   }
@@ -2993,7 +3048,7 @@ function renderFacultyTimetable() {
     var cnt = entries.length;
     var facId = 'facItem' + m;
     var isOpen = facOpenId === facId;
-    html += '<div class="fac-item"><button class="fac-head' + (isOpen ? ' open' : '') + '" type="button" onclick="toggleFacItem(\'' + facId + '\')" aria-expanded="' + (isOpen ? 'true' : 'false') + '"><span class="fac-name">' + he(fName) + '</span><span class="fac-count">' + cnt + ' session' + (cnt !== 1 ? 's' : '') + '</span><span class="rt' + (isOpen ? ' open' : '') + '">&#9660;</span></button><div class="fac-body' + (isOpen ? ' open' : '') + '" id="' + facId + '">' + (isOpen ? facDropHtml(fName) : '') + '</div></div>';
+    html += '<div class="fac-item"><button class="fac-head' + (isOpen ? ' open' : '') + '" type="button" onclick="toggleFacItem(\'' + facId + '\')" aria-expanded="' + (isOpen ? 'true' : 'false') + '"><span class="fac-name">' + he(fName) + '</span><span class="fac-count">' + cnt + ' session' + (cnt !== 1 ? 's' : '') + '</span><span class="rt' + (isOpen ? ' open' : '') + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="fac-body' + (isOpen ? ' open' : '') + '" id="' + facId + '">' + (isOpen ? facDropHtml(fName) : '') + '</div></div>';
   }
   listEl.innerHTML = html;
 }
@@ -3461,14 +3516,14 @@ function rSu(){
     o.push('<tr><td><span class="cn">'+he(s.short)+'</span><span class="fc">'+he(s.faculty)+'</span></td>');
     o.push('<td><span class="tc '+cc+'">'+s.trimLabel+'</span></td>');
     o.push('<td style="text-align:right"><strong>'+s.count+'</strong><div class="bb"><div class="bf" style="width:'+bw+'%;background:'+bc+'"></div></div></td>');
-    o.push('<td style="text-align:center"><span class="rt" onclick="tR(\'rp'+i+'\')">&#9660;</span></td></tr>');
+    o.push('<td style="text-align:center"><button type="button" class="rt-btn" aria-label="Toggle roster" onclick="tR(\'rp'+i+'\',this)"><span class="rt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></td></tr>');
     o.push('<tr class="rr"><td colspan="4"><div id="rp'+i+'" class="rp">');
     for(var jj=0;jj<s.students.length;jj++){var sn=s.students[jj];
       if(hs(sn)){var sc2=gc(sn);o.push('<span class="rn" style="background:'+sc2[0]+';color:'+sc2[1]+'">'+he(sn)+'</span>');}
       else{o.push('<span class="rn ru">'+he(sn)+'</span>');}}
     o.push('</div></td></tr>');}
   o.push('</table>');p.innerHTML=o.join('');}
-function tR(id){var e=document.getElementById(id);if(e)e.classList.toggle('open');}
+function tR(id,btn){var e=document.getElementById(id);if(!e)return;var op=e.classList.toggle('open');if(btn){var r=btn.querySelector('.rt');if(r)r.classList.toggle('open',op);}}
 /* ── Up next hero ─────────────────────────────── */
 function istNowMinutes() { var d = getISTDate(0); return d.getHours() * 60 + d.getMinutes(); }
 function isoForOffset(offset) {
@@ -3701,7 +3756,7 @@ function renderFoodMenu() {
         var mState = foodRange === 'today' ? mealState(meal) : '';
         html += '<div class="fm-meal ' + st.label + (mState === 'now' ? ' is-now' : mState === 'past' ? ' is-past' : '') + '"><div class="fm-meal-head"><span class="fm-meal-ico">' + st.emoji +
                 '</span><span class="fm-meal-label">' + he(meal.label) +
-                '</span><span class="fm-meal-time">' + he(meal.time) + '</span>' + (mState === 'now' ? '<span class="fm-now">Serving now</span>' : '') + '</div>' +
+                '</span><span class="fm-meal-time">' + he(meal.time.replace(/\s*to\s*/i, '\u2013')) + '</span>' + (mState === 'now' ? '<span class="fm-now">Serving now</span>' : '') + '</div>' +
                 '<div class="fm-meal-text">' + (text ? he(text) : '&mdash;') + '</div></div>';
       }
     }
@@ -3713,12 +3768,12 @@ function renderFoodMenu() {
     for (var m2 = 0; m2 < DATA.food_meals.length; m2++) {
       var meal2 = DATA.food_meals[m2];
       var st2 = FM_MEAL_STYLE[meal2.key] || { emoji: '', label: '' };
-      html += '<div class="tt-gh fm-hdr ' + st2.label + '">' + he(meal2.label) + '<span class="fm-time">' + st2.emoji + ' ' + he(meal2.time) + '</span></div>';
+      html += '<div class="tt-gh fm-hdr ' + st2.label + '">' + he(meal2.label) + '<span class="fm-time">' + st2.emoji + ' ' + he(meal2.time.replace(/\s*to\s*/i, '\u2013')) + '</span></div>';
     }
     for (var d = 0; d < 7; d++) {
       var day = DAY_NAMES[d];
       var row2 = week[day];
-      html += '<div class="tt-gl fm-day">' + day + '</div>';
+      html += '<div class="tt-gl fm-day"><span class="tt-gl-day">' + day + '</span></div>';
       if (!row2) {
         for (var m3 = 0; m3 < DATA.food_meals.length; m3++) html += '<div class="tt-gc tt-empty"></div>';
         continue;
