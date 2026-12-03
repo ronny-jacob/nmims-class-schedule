@@ -654,6 +654,65 @@ main{scroll-margin-top:84px}
   #mainNav .pill{padding:10px 16px}
   .id-actions{margin-left:auto}
 }
+
+/* ── Motion polish (ideas from GSAP Flip + React Bits, rebuilt dependency-free) ── */
+/* Sliding segmented indicator */
+.tt-view-toggle{position:relative}
+.has-ind>.pill,.has-ind>.tt-vt-btn{position:relative;z-index:1}
+.has-ind>.pill.active,.has-ind>.tt-vt-btn.active{background:transparent!important;box-shadow:none!important}
+.seg-ind{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:9px;background:var(--surface);box-shadow:0 1px 2px rgba(74,58,44,.12),0 2px 8px -2px rgba(74,58,44,.10);opacity:0;transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .42s cubic-bezier(.3,1.25,.4,1),height .3s var(--ease),opacity .2s}
+.seg-ind.on{opacity:1}
+.seg-ind.no-anim{transition:none}
+#mainNav>.seg-ind{border-radius:12px;background:var(--accent);box-shadow:0 2px 8px -2px rgba(74,58,44,.35)}
+#mainNav.has-ind>.pill.active{color:#fff}
+@media (max-width:639px){
+  #mainNav>.seg-ind{border-radius:999px;box-shadow:0 2px 8px -2px rgba(74,58,44,.4)}
+  #mainNav.has-ind>.pill.active .nav-ic{background:transparent}
+  #mainNav.has-ind>.pill.active{color:var(--ink)}
+  #mainNav.has-ind>.pill.active .nav-ic{color:#fff}
+  #mainNav .pill .nav-ic{position:relative;z-index:1}
+}
+/* Staggered entry for lists (AnimatedList) */
+@keyframes itemIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+.tt-ag-card,.fm-meal,.tt-ag-day{animation:itemIn .38s var(--ease) both}
+.tt-ag-list>:nth-child(2),.fm-single>.fm-meal:nth-of-type(2),.tt-agenda>:nth-child(2){animation-delay:.04s}
+.tt-ag-list>:nth-child(3),.fm-single>.fm-meal:nth-of-type(3),.tt-agenda>:nth-child(3){animation-delay:.08s}
+.tt-ag-list>:nth-child(4),.fm-single>.fm-meal:nth-of-type(4),.tt-agenda>:nth-child(4){animation-delay:.12s}
+.tt-ag-list>:nth-child(n+5),.tt-agenda>:nth-child(n+5){animation-delay:.16s}
+/* Cursor spotlight on Up next tiles (SpotlightCard), pointer devices only */
+@media (hover:hover) and (pointer:fine){
+  .un-tile::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.75),transparent 60%);mix-blend-mode:soft-light}
+  .un-tile:hover::after{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .seg-ind{transition:none}
+  .tt-ag-card,.fm-meal,.tt-ag-day{animation:none}
+}
+
+/* ── Name dropdowns (your name, Free Together "You" and "Add a friend") ── */
+.sd{top:calc(100% + 6px);z-index:50;padding:4px;border:none;border-radius:14px;background:var(--surface);box-shadow:var(--shadow-md),0 0 0 1px rgba(74,58,44,.07);max-height:320px;overscroll-behavior:contain;scroll-padding:4px}
+.sd.open{animation:sdIn .18s var(--ease)}
+@keyframes sdIn{from{opacity:0;transform:translateY(-4px) scale(.985)}to{opacity:1;transform:none}}
+.sd-item{min-height:46px;padding:6px 10px;gap:10px;border:none;border-radius:10px;font-size:14px;transition:background .12s}
+.sd-item:last-child{border:none}
+@media(hover:hover){.sd-item:hover{background:var(--surface-2)}}
+.sd-item.active{background:var(--accent-bg)}
+.sd-item:active{background:var(--accent-active)}
+.sd-main{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px}
+.sd-name{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-name mark{background:#f2e3c4;color:inherit;border-radius:3px;padding:0 1px;font-weight:700}
+.sd-sub{font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-roll{flex-shrink:0;margin-left:auto;padding:2px 7px;border-radius:6px;background:var(--surface-2);color:var(--text-muted);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.sd-item.active .sd-roll{background:rgba(255,255,255,.7)}
+.sd-rec{width:18px;text-align:center;color:#a99f93;font-size:13px}
+.sd-hd{padding:8px 10px 4px;border:none;background:none;color:var(--text-muted);font-size:11.5px;font-weight:600;letter-spacing:.01em;text-transform:none}
+.sd-hd-rec .sd-clr{min-height:30px;padding:0 6px;margin:-6px -4px -6px auto;border-radius:8px;font-size:11.5px;font-weight:600}
+@media(hover:hover){.sd-hd-rec .sd-clr:hover{background:var(--surface-2)}}
+.sd-x{min-width:40px;min-height:40px;margin:-6px -8px -6px 0;border-radius:8px;color:#a99f93;font-size:17px}
+@media(hover:hover){.sd-x:hover{background:rgba(74,58,44,.06);color:var(--text)}}
+.sd-empty{padding:14px 12px;font-size:13px;line-height:1.5;color:var(--text-muted)}
+.sd-empty b{color:var(--ink);font-weight:650}
+@media (prefers-reduced-motion:reduce){.sd.open{animation:none}}
 </style>
 </head>
 <body>
@@ -1166,7 +1225,7 @@ function onStudentInput() {
     return;
   }
   var results = buildStudentResults(val);
-  if (!results.recents.length && !results.rest.length) { dd.classList.remove('open'); return; }
+  if (!results.recents.length && !results.rest.length) { dd.innerHTML = sdEmptyHtml(input.value.trim(), 'Try part of the name, or a roll number like H002.'); dd.classList.add('open'); return; }
   var html = '';
   if (results.recents.length) html += recentHeaderHtml();
   for (var r = 0; r < results.recents.length; r++) {
@@ -1176,7 +1235,7 @@ function onStudentInput() {
     html += '<div class="sd-hd">Other matches</div>';
   }
   for (var i = 0; i < results.rest.length; i++) {
-    html += '<div class="sd-item" data-mi="' + i + '" data-rec="0" onmousedown="selectStudentAuto(this)">' + he(results.rest[i].name) + '<span class="sd-roll">' + he(results.rest[i].roll) + '</span></div>';
+    html += '<div class="sd-item" data-mi="' + i + '" data-rec="0" onmousedown="selectStudentAuto(this)">' + sdRowHtml(results.rest[i], val) + '</div>';
   }
   dd.innerHTML = html;
   dd.classList.add('open');
@@ -1251,11 +1310,55 @@ function recordRecentStudent(name) {
     localStorage.setItem(RECENT_KEY, JSON.stringify(next));
   } catch (e) {}
 }
+function sdHighlight(name, val) {
+  var i = val ? name.toLowerCase().indexOf(val) : -1;
+  if (i < 0) return he(name);
+  return he(name.slice(0, i)) + '<mark>' + he(name.slice(i, i + val.length)) + '</mark>' + he(name.slice(i + val.length));
+}
+function sdRowHtml(st, val) {
+  var minor = st.minor ? st.minor.replace(/;+\s*$/, '').replace(/;/g, ', ') : '';
+  var sub = [st.major, minor].filter(Boolean).join(' \u00b7 ');
+  return '<span class="sd-main"><span class="sd-name">' + sdHighlight(st.name, val) + '</span>' +
+    (sub ? '<span class="sd-sub">' + he(sub) + '</span>' : '') + '</span><span class="sd-roll">' + he(st.roll || '') + '</span>';
+}
+function sdEmptyHtml(q, hint) {
+  return '<div class="sd-empty" role="status">No one matches <b>\u201c' + he(q) + '\u201d</b>.<br>' + he(hint) + '</div>';
+}
+/* Keep open dropdowns above the phone keyboard and the active row in view */
+function sdFitAll() {
+  var vv = window.visualViewport;
+  var vh = vv ? vv.height + vv.offsetTop : window.innerHeight;
+  var open = document.querySelectorAll('.sd.open');
+  for (var i = 0; i < open.length; i++) {
+    var top = open[i].getBoundingClientRect().top;
+    var room = Math.floor(vh - top - 12);
+    open[i].style.maxHeight = Math.max(140, Math.min(320, room)) + 'px';
+  }
+}
+(function() {
+  var ids = { studentSelect: 1, freeSearch: 1, freeYouInput: 1 };
+  document.addEventListener('focusin', function(e) {
+    if (!e.target || !ids[e.target.id] || !window.matchMedia('(max-width:639px)').matches) return;
+    var el = e.target;
+    setTimeout(function() {
+      var r = el.getBoundingClientRect(), vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight;
+      if (r.top > vh * 0.35) window.scrollBy({ top: r.top - 16, behavior: 'smooth' });
+      setTimeout(sdFitAll, 320);
+    }, 280);
+  });
+  document.addEventListener('input', function(e) { if (e.target && ids[e.target.id]) sdFitAll(); });
+  document.addEventListener('keydown', function(e) {
+    if (!e.target || !ids[e.target.id] || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    var a = document.querySelector('.sd.open .sd-item.active');
+    if (a) a.scrollIntoView({ block: 'nearest' });
+  });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', sdFitAll);
+})();
 function recentHeaderHtml() {
   return '<div class="sd-hd sd-hd-rec"><span class="sd-rec-t">Recent</span><button type="button" class="sd-clr" onmousedown="event.stopPropagation();event.preventDefault();clearRecentStudents()">Clear all</button></div>';
 }
 function recentItemHtml(st, mi) {
-  return '<div class="sd-item" data-mi="' + mi + '" data-rec="1" onmousedown="selectStudentAuto(this)"><span class="sd-rec">&#8635;</span>' + he(st.name) + '<span class="sd-roll">' + he(st.roll) + '</span><button type="button" class="sd-x" aria-label="Remove '+he(st.name)+' from recents" data-nm="'+he(st.name)+'" onmousedown="event.stopPropagation();event.preventDefault();removeRecentStudent(this)">&#215;</button></div>';
+  return '<div class="sd-item" data-mi="' + mi + '" data-rec="1" onmousedown="selectStudentAuto(this)"><span class="sd-rec" aria-hidden="true">&#8635;</span>' + sdRowHtml(st, (document.getElementById('studentSelect').value || '').trim().toLowerCase()) + '<button type="button" class="sd-x" aria-label="Remove '+he(st.name)+' from recents" data-nm="'+he(st.name)+'" onmousedown="event.stopPropagation();event.preventDefault();removeRecentStudent(this)">&#215;</button></div>';
 }
 function removeRecentStudent(btn) {
   var nm = btn.getAttribute('data-nm');
@@ -2427,10 +2530,10 @@ function onFreeInput() {
     if (s.name.toLowerCase().indexOf(val) !== -1) matched.push(s);
     if (matched.length >= 12) break;
   }
-  if (!matched.length) { dd.classList.remove('open'); freeSearchOpen = false; return; }
+  if (!matched.length) { dd.innerHTML = sdEmptyHtml(input.value.trim(), 'Try a different spelling, or check they are not already added.'); dd.classList.add('open'); freeSearchOpen = true; return; }
   var html = '';
   for (var k = 0; k < matched.length; k++) {
-    html += '<div class="sd-item" data-fn="' + matched[k].name.replace(/"/g, '&quot;').replace(/'/g, "\\'") + '" onmousedown="addFreeFriend(this.getAttribute(\'data-fn\'))">' + he(matched[k].name) + '<span class="sd-roll">' + he(matched[k].roll) + '</span></div>';
+    html += '<div class="sd-item" data-fn="' + matched[k].name.replace(/"/g, '&quot;').replace(/'/g, "\\'") + '" onmousedown="addFreeFriend(this.getAttribute(\'data-fn\'))">' + sdRowHtml(matched[k], val) + '</div>';
   }
   dd.innerHTML = html;
   dd.classList.add('open');
@@ -2487,10 +2590,10 @@ function onFreeYouInput() {
     if (s.name.toLowerCase().indexOf(val) !== -1) matched.push(s);
     if (matched.length >= 12) break;
   }
-  if (!matched.length) { dd.classList.remove('open'); return; }
+  if (!matched.length) { dd.innerHTML = sdEmptyHtml(input.value.trim(), 'Try a different spelling of your name.'); dd.classList.add('open'); return; }
   var html = '';
   for (var k = 0; k < matched.length; k++) {
-    html += '<div class="sd-item" data-fn="' + matched[k].name.replace(/"/g, '&quot;').replace(/'/g, "\\'") + '" onmousedown="selectFreeYou(this.getAttribute(\'data-fn\'))">' + he(matched[k].name) + '<span class="sd-roll">' + he(matched[k].roll) + '</span></div>';
+    html += '<div class="sd-item" data-fn="' + matched[k].name.replace(/"/g, '&quot;').replace(/'/g, "\\'") + '" onmousedown="selectFreeYou(this.getAttribute(\'data-fn\'))">' + sdRowHtml(matched[k], val) + '</div>';
   }
   dd.innerHTML = html;
   dd.classList.add('open');
@@ -3623,7 +3726,7 @@ var names = {};
        lu_html = '<div class="im-lu">Timetable updated ' + he(lu.received_at) + '</div>';
      }
      m.innerHTML = lu_html +
-       '<div><span class="im-n">' + placed + '</span><span class="im-t">/' + total + ' placed</span><span class="im-pct">&nbsp;' + pct + '&#37;</span></div><div><span class="im-p">PPO ' + ppo + '</span><span class="im-rail">&#183;</span><span class="im-f">FP ' + finals + '</span></div>';
+       '<div><span class="im-n" data-count="' + placed + '">' + placed + '</span><span class="im-t">/' + total + ' placed</span><span class="im-pct">&nbsp;<span data-count="' + pct + '">' + pct + '</span>&#37;</span></div><div><span class="im-p">PPO ' + ppo + '</span><span class="im-rail">&#183;</span><span class="im-f">FP ' + finals + '</span></div>';
      m.style.display = 'block';
      m.title = placed + ' of ' + total + ' students placed \u2014 ' + finals + ' final placements, ' + ppo + ' via PPO';
   }
@@ -3838,6 +3941,7 @@ function bindHorizontalSwipe(panelId, navId, ranges, getCurrent, applyFn) {
 }
 
 window.addEventListener('load', function() {
+  try { initSegIndicators(); initCountUp(); initSpotlight(); } catch (e) {}
   updateStudentClear();
   updateOfflineBanner();
   syncTtViewButtons();
@@ -3859,6 +3963,67 @@ window.addEventListener('load', function() {
   }
   if (isIOS) showInstallBtn();
 });
+
+/* ── Motion polish ─────────────────────────────── */
+function initSegIndicators() {
+  var groups = document.querySelectorAll('.pill-group, .tt-view-toggle');
+  var mobile = window.matchMedia('(max-width:639px)');
+  groups.forEach(function(g) {
+    var ind = document.createElement('span');
+    ind.className = 'seg-ind no-anim';
+    ind.setAttribute('aria-hidden', 'true');
+    g.insertBefore(ind, g.firstChild);
+    g.classList.add('has-ind');
+    function place(animate) {
+      var btn = g.querySelector(':scope > .pill.active, :scope > .tt-vt-btn.active');
+      if (!btn || !btn.offsetWidth) { ind.classList.remove('on'); return; }
+      var t = (g.id === 'mainNav' && mobile.matches) ? (btn.querySelector('.nav-ic') || btn) : btn;
+      var x = t.offsetLeft, y = t.offsetTop;
+      if (t !== btn && t.offsetParent !== g) { x += btn.offsetLeft; y += btn.offsetTop; }
+      if (!animate) ind.classList.add('no-anim');
+      ind.style.width = t.offsetWidth + 'px';
+      ind.style.height = t.offsetHeight + 'px';
+      ind.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      ind.classList.add('on');
+      if (!animate) { void ind.offsetWidth; ind.classList.remove('no-anim'); }
+    }
+    new MutationObserver(function(recs) { for (var i = 0; i < recs.length; i++) { if (recs[i].target !== ind) { place(true); return; } } }).observe(g, { attributes: true, attributeFilter: ['class'], subtree: true });
+    if (window.ResizeObserver) new ResizeObserver(function() { place(false); }).observe(g);
+    if (mobile.addEventListener) mobile.addEventListener('change', function() { place(false); });
+    place(false);
+  });
+}
+function initCountUp() {
+  var els = document.querySelectorAll('[data-count]');
+  if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      var el = en.target, to = +el.getAttribute('data-count'), t0 = null, dur = 1100;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(2, -10 * k);
+        el.textContent = Math.round(to * (k === 1 ? 1 : e));
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  els.forEach(function(el) { io.observe(el); });
+}
+function initSpotlight() {
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var host = document.getElementById('upNext');
+  if (!host) return;
+  host.addEventListener('pointermove', function(e) {
+    var tile = e.target.closest ? e.target.closest('.un-tile') : null;
+    if (!tile) return;
+    var r = tile.getBoundingClientRect();
+    tile.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    tile.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+}
 function onInstallClick() {
   if (!installPrompt) {
     showInstallGuide();
