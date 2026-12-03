@@ -2430,33 +2430,6 @@
       "div": ""
     },
     {
-      "day": "Fri",
-      "time": "2:00-3:30",
-      "subject": "SBM_A",
-      "raw_text": "SBM Div A\nRescheduled class\nL06, 2nd floor\nProf Murtuza",
-      "professor": "Prof Murtuza",
-      "room": "L06, 2nd floor",
-      "div": "Div A"
-    },
-    {
-      "day": "Fri",
-      "time": "3:40-5:10",
-      "subject": "SBM_B",
-      "raw_text": "SBM Div B\nRescheduled class\nL06, 2nd floor\nProf Murtuza",
-      "professor": "Prof Murtuza",
-      "room": "L06, 2nd floor",
-      "div": "Div B"
-    },
-    {
-      "day": "Fri",
-      "time": "6:00 to 7:30",
-      "subject": "SM",
-      "raw_text": "SM\nRescheduled class\nL07, 2nd floor\nProf Murtuza\n(6:00 pm to 7:30 pm)",
-      "professor": "Prof Murtuza",
-      "room": "L07, 2nd floor",
-      "div": ""
-    },
-    {
       "day": "Sat",
       "time": "10:10-11:40",
       "subject": "SBM_A",
@@ -2508,6 +2481,33 @@
       "raw_text": "SM\nL06, 2nd floor\nProf Murtuza\n(7:35:00 to 9:05:00pm)",
       "professor": "Prof Murtuza",
       "room": "L06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Sun",
+      "time": "10:10-11:40",
+      "subject": "SBM_A",
+      "raw_text": "SBM Div A\nRescheduled class\nL06, 2nd floor\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "L06, 2nd floor",
+      "div": "Div A"
+    },
+    {
+      "day": "Sun",
+      "time": "11:50-1:20",
+      "subject": "SBM_B",
+      "raw_text": "SBM Div B\nRescheduled class\nL06, 2nd floor\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "L06, 2nd floor",
+      "div": "Div B"
+    },
+    {
+      "day": "Sun",
+      "time": "2:00-3:30",
+      "subject": "SM",
+      "raw_text": "SM\nRescheduled class\nL07, 2nd floor\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "L07, 2nd floor",
       "div": ""
     }
   ],
