@@ -108,7 +108,7 @@ The owner decides. You recommend, plainly, with the trade-off. If a request conf
 - **No build step, no frameworks, no CDNs.** The Content-Security-Policy in `<head>` only allows `'self'` (plus `script.google.com` for analytics). Fonts, icons and images must be self-hosted or inline. Don't add `<link>` or `<script src>` to other hosts.
 - **Stay in one file.** CSS goes in the single `<style>` block; JS in the main `<script>`. Inline `style=""` is only for data-driven values such as `--h` (subject hue) and grid template columns.
 - **Old-browser-safe JS.** The script uses `var` and plain functions so it runs on old Android WebViews. Match that style.
-- **`localStorage` keys in use:** `tt_saved_roll` (chosen student), `nmims-theme` (`light`/`dark`; absent = follow system), `nmims-palette` (`teal`/`rose`/`slate`/`moss`; absent = Amber), `tt_view_day`/`tt_view_week`, `examsSeen`, `freeSeen`, `tt_love`, `tt_love_days`, recent searches. Don't rename them, or returning users lose their settings.
+- **`localStorage` keys in use:** `tt_saved_roll` (chosen student), `nmims-theme` (`light`/`dark`; absent = follow system), `nmims-palette` (`teal`/`rose`/`slate`/`moss`; absent = Amber), `tt_view_day`/`tt_view_week`, `examsSeen`, `freeSeen`, `tt_love`, `tt_love_days`, `tt_device` (anonymous device id for analytics), `tt_open_last` (last day the app was opened), recent searches. Don't rename them, or returning users lose their settings.
 
 **Main JS entry points:** `showMainTab(id, btn)` switches destinations; `goMainTab(id)` does the same from code; `openTabFromUrl()` handles deep links; `applySelectedStudent()` / `clearStudent()` set and clear identity; `syncIdentity()`, `openProfile()`, `closeProfile()` handle the avatar and sheet; `toggleOverflow()` / `closeOverflow()` drive the menu; `openThemeDialog()`, `setThemeMode('system'|'light'|'dark')`, `setPalette(id)`, `paletteName()` and `syncThemeUi()` drive themes. The rest: `showPeopleView('classmates'|'subjects'|'free')`, `renderTimetable()`, `renderFoodMenu()`, `renderFacultyTimetable()`, `renderUpNext()`, `rT()`/`rMx()` (rosters, matrix), `rSu()` (subjects table), `renderFreeTogether()`, `renderExams()`, `goExams()`, `openSuggestion()`, `openLove()`, `onDontClick()`, `onInstallClick()`.
 
@@ -248,7 +248,7 @@ Generated with Google's `material-color-utilities` (tonal-spot method, seed `#9a
 
 ### 4.3 Typography
 - **Typeface:** Google Sans Flex (variable, OFL), self-hosted. It's used for both brand and plain text; no other fonts.
-- **Weights:** 400 (regular) and 500 (medium) only. Headlines and body are 400. Titles and labels are 500. The **hero headline alone is 500** (M3 Expressive "emphasized"). The selected nav label is 700, and grid slot codes are 600 for density. Don't use 300 or 800+.
+- **Weights:** 400 (regular) and 500 (medium) only. Headlines and body are 400. Titles and labels are 500. The **hero headline alone is 500** (M3 Expressive "emphasized"). The selected nav label is 700, grid slot codes are 600 for density, and short emphasis inside running text (`<b>`, search-match highlight) may use 700. Don't use 300 or 800+.
 
 | Level | Purpose | Style |
 |---|---|---|
@@ -506,3 +506,12 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | 4 | **The timetable sender's email** sits in the page data (`last_updated.sender`) | Not needed; only the name is shown (§7) | Strip the address in `extract.py` |
 | 5 | **Earlier versions published all emails**, personal ones included, and they remain in git history and old deploys | Can't be fully undone; publishing is a one-way door | Owner to decide whether to rewrite history (disruptive) or accept it |
 | 6 | **Load metrics (LCP / INP / CLS) not yet measured** on a real mid-range phone | Performance budget in §8 is unverified | Measure once on staging with Chrome DevTools throttling |
+| 7 | **Navigation buttons have no accessible name** (the visible short label is `aria-hidden`) | Screen readers announce five unnamed buttons (axe: critical) | Remove `aria-hidden` from `.nl-short` |
+| 8 | **First run shows the portal chips twice** on Today (in the inline name search and in the portal row) | Redundancy (§0.1 #3) introduced when the portals moved to Today | Show the portal links only in the profile sheet once it's a sheet, and hide them inline |
+| 9 | **Dialogs and sheets don't trap focus** (Theme, profile, person, suggestion, install) | Keyboard users tab into the page behind a modal | Add a focus trap and restore focus on close |
+| 10 | **The hidden celebration "Dismiss" button is first in the tab order**, before "Skip to content" | Keyboard and screen-reader users hit an invisible control first | Make the banner `inert`/`hidden` while it isn't shown |
+| 11 | **Timetable grids can't be scrolled by keyboard** (axe: serious) | Keyboard users can't reach later time slots | `tabindex="0"`, `role="region"` and a label on `.tt-scroll` |
+| 12 | **On a holiday, Classes still says "1 session"** while showing the holiday | Contradictory information (§0.1 #9) | Count 0 sessions on holidays |
+| 13 | **With no name chosen, Classes shows "Friday, 4"** (no month, no day header), unlike the named view | Inconsistent date format (§5) | Use the same header in both states |
+| 14 | **Touch targets below 48dp:** segmented buttons 40px, roster name chips 28px | M3 asks for 48dp targets; WCAG 2.2's 24px minimum is met | Add invisible hit areas to segments; roster chips stay dense |
+| 15 | **Dead code with hard-coded colours** (`PAL` table in JS) and one inline `font-size:12px` in the student list | Breaks the token rule in §4 | Delete `PAL`; move the inline style to a class |
