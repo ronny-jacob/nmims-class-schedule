@@ -1194,6 +1194,77 @@ body{background-color:#f3f0ea}
 .un-progress{background:rgba(74,58,44,.16)}
 .un-progress span{background:#2f7a55}
 .un-live::before{background:#2f7a55}
+
+/* ══ Colour layer (Dec 2026): every tab owns a hue; content wears its subject colour ══ */
+@property --th{syntax:'<number>';inherits:true;initial-value:24}
+body{--th:24;transition:--th .9s cubic-bezier(.32,.72,0,1)}
+body:has(#panel-food.active){--th:142}
+body:has(#panel-tt.active){--th:232}
+body:has(#panel-faculty.active){--th:282}
+body:has(#panel-students.active){--th:188}
+body:has(#panel-subjects.active){--th:340}
+/* page glow follows the tab */
+body{background-image:
+  radial-gradient(900px 560px at 6% -8%,hsl(var(--th) 80% 91% / .95),transparent 64%),
+  radial-gradient(820px 520px at 104% 2%,hsl(calc(var(--th) + 55) 75% 90% / .85),transparent 62%),
+  radial-gradient(1000px 620px at 50% 112%,hsl(calc(var(--th) + 320) 65% 92% / .75),transparent 62%)}
+/* nav: colourful dock, active hue follows the tab */
+#mainNav .pill:nth-of-type(1){--ph:24}#mainNav .pill:nth-of-type(2){--ph:142}#mainNav .pill:nth-of-type(3){--ph:232}
+#mainNav .pill:nth-of-type(4){--ph:282}#mainNav .pill:nth-of-type(5){--ph:188}#mainNav .pill:nth-of-type(6){--ph:340}
+#mainNav .pill:not(.active) .nav-ic{color:hsl(var(--ph),42%,38%)}
+#mainNav>.seg-ind{background:hsl(var(--th),46%,32%)}
+@media(max-width:639px){#mainNav.has-ind>.pill.active .nav-ic{color:#fff}}
+/* identity card and CTAs */
+.id-bar{background:linear-gradient(135deg,hsl(var(--th),75%,95%) 0%,var(--surface) 62%)}
+.un-cta{background:hsl(var(--th),46%,30%)}
+@media(hover:hover){.id-att-btn:hover svg{background:hsl(var(--th),46%,32%)}}
+.id-chips .id-chip.subj{background:hsl(var(--h),72%,90%);color:hsl(var(--h),58%,15%);box-shadow:inset 0 0 0 1px hsl(var(--h),50%,80%)}
+.id-chips .id-chip.subj::before{width:8px;height:8px;border-radius:50%;background:hsl(var(--h),62%,40%)}
+.id-chips .id-chip.subj .id-chip-n{color:hsl(var(--h),38%,25%)}
+/* Up next: class tile in its subject colour, meal tile in its meal colour */
+.un-class{--h:var(--th);background:linear-gradient(145deg,hsl(var(--h),80%,88%) 0%,hsl(var(--h),85%,95%) 50%,var(--surface) 100%)}
+.un-class .un-title{color:hsl(var(--h),45%,13%)}
+.un-class .un-code{background:hsl(var(--h),70%,78%);color:hsl(var(--h),65%,14%)}
+.un-class .un-progress{background:hsl(var(--h),45%,80%)}
+.un-class .un-progress span{background:hsl(var(--h),60%,34%)}
+.un-class .un-count{background:rgba(255,255,255,.85)}
+.un-class .un-eyebrow,.un-class .un-meta,.un-class .un-later,.un-class .un-time{color:hsl(var(--h),30%,22%)}
+.un-class .un-live{color:#1f5238}
+.un-class .un-meta b,.un-class .un-later b{color:hsl(var(--h),45%,12%)}
+.un-meal{background:linear-gradient(145deg,rgb(var(--fm-bg,250,241,225)) 0%,rgba(var(--fm-bg,250,241,225),.4) 62%,var(--surface) 100%)}
+.un-meal .un-title{color:var(--fm-ink)}
+/* Food: four clearly different meals */
+.fm-brk{--fm-tint:240,180,50;--fm-ink:#6b4500;--fm-bg:255,240,196}
+.fm-lun{--fm-tint:236,112,76;--fm-ink:#8a2e12;--fm-bg:255,226,214}
+.fm-snk{--fm-tint:96,178,104;--fm-ink:#1f6428;--fm-bg:220,244,218}
+.fm-din{--fm-tint:122,104,214;--fm-ink:#3f2f88;--fm-bg:228,224,255}
+.fm-meal.fm-brk,.fm-meal.fm-lun,.fm-meal.fm-snk,.fm-meal.fm-din{background:rgba(var(--fm-bg),.95)}
+.fm-cell.fm-brk,.fm-cell.fm-lun,.fm-cell.fm-snk,.fm-cell.fm-din{background:rgba(var(--fm-bg),.8)}
+.fm-meal-label{font-weight:700}
+/* Timetable: coloured day cards and subject cards */
+.tt-ag-day,.fm-single,.fac-item,.card{background:linear-gradient(180deg,hsl(var(--th),70%,94%) 0,var(--surface) 110px)}
+.tt-ag-card{background:linear-gradient(120deg,hsl(var(--h),82%,90%),hsl(var(--h),88%,96%))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 0 0 1px hsl(var(--h),55%,84%)}
+.tt-ag-time{display:flex;align-items:center;gap:8px;color:hsl(var(--h),60%,20%)}
+.tt-ag-time::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:hsl(var(--h),62%,40%)}
+.tt-ag-subj{color:hsl(var(--h),50%,13%)}
+.tt-ag-meta{color:hsl(var(--h),25%,28%)}
+/* headings, counters, segmented controls pick up the tab colour */
+.cal-hdr-dates,.fm-single-hdr{color:hsl(var(--th),48%,17%)}
+.cal-sessions,.tt-ag-day-count{background:hsl(var(--th),65%,90%);color:hsl(var(--th),55%,20%)}
+.pill-group:not(#mainNav) .pill.active,.tt-vt-btn.active{color:hsl(var(--th),55%,22%)}
+.fac-head.open{background:hsl(var(--th),65%,93%)}
+.fac-range .pill.active,.exam-tab.active{background:hsl(var(--th),46%,32%);color:#fff}
+.mt th,.st th{background:hsl(var(--th),55%,93%)}
+.rt{color:hsl(var(--th),40%,36%)}
+/* Faculty and People get colour too */
+.fac-count{padding:3px 10px;border-radius:999px;background:hsl(var(--th),65%,92%);color:hsl(var(--th),55%,22%);font-weight:600}
+.fac-head{position:relative}
+.fac-head::before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:hsl(var(--fd,282),60%,45%)}
+.fac-item:nth-child(6n+1){--fd:24}.fac-item:nth-child(6n+2){--fd:240}.fac-item:nth-child(6n+3){--fd:180}
+.fac-item:nth-child(6n+4){--fd:60}.fac-item:nth-child(6n+5){--fd:208}.fac-item:nth-child(6n+6){--fd:356}
+.rn.ru{background:hsl(var(--th),50%,92%);color:hsl(var(--th),30%,20%)}
+.bf{opacity:.95}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
 </style>
 </head>
 <body>
@@ -2296,7 +2367,7 @@ function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, su
         if (en2.room) metaParts.push(en2.room);
         var extraNotes = extractEntryExtraNotes(en2);
         for (var ni = 0; ni < extraNotes.length; ni++) metaParts.push(extraNotes[ni]);
-        html += '<div class="tt-ag-card' + (isPreview ? ' preview' : '') + '" style="border-left-color:hsl(' + h + ',58%,42%);background:hsl(' + h + ',78%,96%)">' +
+        html += '<div class="tt-ag-card' + (isPreview ? ' preview' : '') + '" style="--h:' + h + ';border-left-color:hsl(' + h + ',58%,42%);background:hsl(' + h + ',78%,96%)">' +
                 '<div class="tt-ag-time">' + he(it.time) + '</div>' +
                 '<div class="tt-ag-main">' +
                   '<div class="tt-ag-top">' +
