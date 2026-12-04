@@ -558,7 +558,11 @@ def parse_students():
         roll = normalize(roll_raw)
         major = normalize(str(row[7])) if row[7] else ''
         minor = str(row[8]).replace('\xa0', ' ').strip() if row[8] else ''
-        email = normalize(str(row[6])) if row[6] else ''
+        email = normalize(str(row[6])).strip().lower() if row[6] else ''
+        # Only college addresses are published (the site is public); personal
+        # addresses (gmail etc.) are dropped. See AGENTS.md, People > Directory.
+        if not re.fullmatch(r'[^@\s]+@nmims\.in', email):
+            email = ''
         # Trim V has no BS division. Empty placeholder kept for back-compat
         # with index.html's rendering code paths.
         bs_div = ''

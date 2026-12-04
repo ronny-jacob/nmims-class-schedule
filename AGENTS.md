@@ -15,7 +15,7 @@ Treat every request as a product manager on a Google app team would. A request d
 - **Change to something that exists** (move, restyle, rename, behaviour change): check it against §3 and §4, and say in one or two lines how it fits.
 - **New feature or new setting:** write a **product brief** (template below), show it to the owner, and **wait for approval before building**. The only exception is when the owner explicitly says to skip the brief.
 
-**Product brief template.** Keep it short, about 15–25 lines, and fill in every heading.
+**Product brief template.** Keep it short, about 15–25 lines, and fill in all ten headings.
 1. **Problem and who has it.** Which students, in what situation? Which journey in §3.2 does it serve, or is it a new one? How often will it be used (several times a day / daily / weekly / rarely)?
 2. **What success looks like.** What can a student do afterwards that they couldn't before, and how would we know (e.g. an analytics event through `trackAnalytics`)?
 3. **Options considered.** At least two, including "don't build it" or "make it smaller". Pick one and say why.
@@ -25,9 +25,10 @@ Treat every request as a product manager on a Google app team would. A request d
    - Default state, first-run state, empty/loading/error/offline states.
    - Motion (which token), copy (§5), what happens on phone and on desktop, light and dark.
    - What persists, and where (`localStorage` key).
-7. **What it must not do.** For example: block the main journeys, add a destination, nag, or add colours.
-8. **Accessibility.** Roles, labels, focus, contrast, target sizes.
-9. **Guide changes.** Which sections of this file will change.
+7. **What becomes redundant.** List every existing screen, control, link or setting that this feature duplicates or makes unnecessary. For each one, propose **remove**, **merge** or **keep (with the reason)**. The default is to remove or merge, so the app doesn't pile up two ways to do one thing. Removals need the owner's approval like any other change, and the decision log records them.
+8. **What it must not do.** For example: block the main journeys, add a destination, nag, or add colours.
+9. **Accessibility.** Roles, labels, focus, contrast, target sizes.
+10. **Guide changes.** Which sections of this file will change.
 
 **Then:** build it, run the checklist in §7, and update this guide in the same commit.
 
@@ -94,7 +95,7 @@ Treat every request as a product manager on a Google app team would. A request d
 | **Classes** | `tt` | `#tt` | Range segmented buttons (Today / Tomorrow / This week / Next week), day header, agenda cards or grid, exam timetable card, "updated" note. **Cards/Grid switch lives in the top bar** and is only visible on this tab. |
 | **Food** | `food` | `#food` | Today / Tomorrow / This week / Next week. A day view lists meals; a week view shows a grid. "This/Next week" map to the mess's alternating `week1`/`week2` menus through `getMenuWeekForDate()`. |
 | **Faculty** | `faculty` | `#faculty` | Search, an expandable list of faculty, and a This/Next week grid per person. |
-| **People** | `students` | `#students` (`#subjects` opens the Subjects tab) | Primary tabs: **Classmates** (compare with classmates; Trim IV / V / VI / Matrix rosters), **Subjects** (sortable table of every class with rosters), **Free together** (find common free slots). Placement stats sit at the bottom. |
+| **People** | `students` | `#students` (`#subjects` opens the Subjects tab) | Primary tabs: **Classmates** (compare with classmates; Trim IV / V / VI / Matrix rosters; each class card has **Copy emails**), **Directory** (search everyone by name, roll or email; copy one email or all shown), **Subjects** (sortable table of every class with rosters), **Free together** (find common free slots). Placement stats sit at the bottom. |
 
 **Top app bar.** The title is set by `showMainTab` from `TAB_TITLES`. **Overflow menu (⋮)**, in this order:
 1. Theme (opens the Theme dialog: mode System / Light / Dark, plus colour swatches)
@@ -246,6 +247,9 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
 | Suggestions | `.sd` | Menu / docked search results, 56dp two-line items |
 | Ranges / sorts | `.pill-group:not(#mainNav)`, `.fac-seg`, `.love-by` | Segmented buttons, 40dp; check icon on the selected segment from 600px |
 | View switch | `.tt-view-toggle` | Icon segmented buttons in the top bar |
+| Person details | `#personOverlay`, `openPerson(name)` | Basic dialog: avatar, name, roll · major · minor, email row with tonal **Copy**, subject chips, **Send email** text button. Every roster name (`[data-person]`) opens it. |
+| Directory | `.dir-row`, `.dir-main`, `.dir-copy`, `renderDirectory()` | Three-line list item: 40dp avatar, name, roll · major, email, trailing copy icon button |
+| Snackbar | `#snackbar`, `showSnack(msg)` | Short confirmations ("Email copied", "38 emails copied") |
 | Theme dialog | `#themeOverlay`, `.th-mode`, `.sw-btn`/`.sw` | Basic dialog; segmented buttons for mode; swatch radio group (48dp circles that morph to a rounded square when selected, with a check) |
 | Sub-pages | `.ptabs` (People), `#mainTabs` (trims), `.exam-tabs` | Primary tabs (People); secondary tabs (inside cards) |
 | Hero | `.un-tile` | Large card, `surface-container-high`; category colour only in `.un-code` |
@@ -367,6 +371,8 @@ All five pass WCAG AA on the §4.7 pairs, with a minimum of 5.2:1 in light mode 
 | Food "This/Next week" | Students think in dates, not the mess's Week 1/Week 2 cycle. |
 | Theme: System / Light / Dark in ⋮ | The old toggle had no way back to following the phone's own setting. |
 | Multiple palettes follow §4.7 | Palettes are token sets only, so every screen stays consistent and dark mode keeps working. |
+| College emails in People (Directory, person sheet, Copy emails) | Owner's call. The site is public, so **only `@nmims.in` addresses are published**. `extract.py` drops personal addresses (Gmail etc.) at build time, and the UI never shows a non-college address. Copy actions log counts only, never addresses. |
+| Redundancy check for the email feature | "Compare with classmates" keeps its own searchable student list, which overlaps with Directory search. It stays for now because it serves a different job (picking people to highlight); merging is proposed (an "Add to compare" action in the person sheet) pending the owner. |
 | All three portals on Today, not in ⋮ | Owner's call: students use FMS and the Student Portal often enough that they belong next to Attendance. They're grouped as one row of assist chips so they read as a single "college links" set. |
 | Five palettes in a Theme dialog (mode + colour together) | More than four options don't fit a menu group; combining mode and colour mirrors Android's "Wallpaper & style". Subject, meal and status colours stay fixed so they keep their meaning. |
 | Install as a one-time snackbar | A FAB is reserved for a screen's main action. |
