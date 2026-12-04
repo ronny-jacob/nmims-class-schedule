@@ -1285,6 +1285,10 @@ body{background-image:radial-gradient(900px 560px at 6% -8%,hsl(28 55% 93% / .9)
 .tt-ag-card{background:var(--surface)!important;box-shadow:inset 3px 0 0 hsl(var(--h),55%,45%),inset 0 0 0 1px hsl(30 15% 88%)}
 .tt-ag-time,.tt-ag-subj{color:var(--text)}
 .tt-ag-meta{color:var(--text-light,#5f5953)}
+/* ══ Design-skill compliance: no ease/linear transitions, light icon strokes, dvh ══ */
+*,*::before,*::after{transition-timing-function:cubic-bezier(.32,.72,0,1)!important}
+svg[stroke-width]{stroke-width:1.5}
+body{min-height:100vh;min-height:100dvh}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 </style>
 </head>
