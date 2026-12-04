@@ -6,6 +6,35 @@ This file is for any person or AI assistant (ChatGPT, Claude, Gemini, Copilot, C
 
 ---
 
+## 0. How to handle a request (read before writing any code)
+
+Treat every request as a product manager on a Google app team would. A request describes a **need**, not a finished spec. "Add X" doesn't mean "put X wherever such things usually go".
+
+**Size the request first**
+- **Small fix** (typo, bug, a broken style, a data correction): just do it, following the rules below.
+- **Change to something that exists** (move, restyle, rename, behaviour change): check it against §3 and §4, and say in one or two lines how it fits.
+- **New feature or new setting:** write a **product brief** (template below), show it to the owner, and **wait for approval before building**. The only exception is when the owner explicitly says to skip the brief.
+
+**Product brief template.** Keep it short, about 15–25 lines, and fill in every heading.
+1. **Problem and who has it.** Which students, in what situation? Which journey in §3.2 does it serve, or is it a new one? How often will it be used (several times a day / daily / weekly / rarely)?
+2. **What success looks like.** What can a student do afterwards that they couldn't before, and how would we know (e.g. an analytics event through `trackAnalytics`)?
+3. **Options considered.** At least two, including "don't build it" or "make it smaller". Pick one and say why.
+4. **Placement.** Apply the §3.1 rules in order and state the result. How far is it from where the need arises? What does it push down or displace?
+5. **M3 component and pattern.** Which component from §4.5 or M3 is it? Why that one rather than the obvious alternative?
+6. **How it should feel.**
+   - Default state, first-run state, empty/loading/error/offline states.
+   - Motion (which token), copy (§5), what happens on phone and on desktop, light and dark.
+   - What persists, and where (`localStorage` key).
+7. **What it must not do.** For example: block the main journeys, add a destination, nag, or add colours.
+8. **Accessibility.** Roles, labels, focus, contrast, target sizes.
+9. **Guide changes.** Which sections of this file will change.
+
+**Then:** build it, run the checklist in §7, and update this guide in the same commit.
+
+**Push back when it's right to.** If a request would break the principles (§1), the placement rules (§3.1) or the design system (§4), say so plainly. Explain the trade-off, propose a better version, and let the owner decide. If the owner confirms the original, build it and record the exception in the decision log.
+
+---
+
 ## 1. Product
 
 **What it is.** A single-page web app (installable PWA) for one MBA batch at NMIMS Hyderabad, about 145 students. It answers the day-to-day questions students ask over and over: *where's my next class, what's in the mess, when is a professor free, who's in my electives, when are my friends free.*
@@ -248,6 +277,14 @@ The app currently ships one palette (Amber). If more palettes are added, build t
 6. **Where the user picks it:** in the ⋮ menu, as a second radio group "Colour" under "Theme", using `role="menuitemradio"` and `aria-checked`, with a colour swatch per item. With more than four palettes, use one "Theme…" menu item that opens a basic dialog with a swatch grid. Don't add a destination, a FAB or a footer control for it.
 7. **The manifest** keeps the default palette's colours (it can't change at runtime).
 8. **Update this file in the same commit:** add each palette to the table below, add a row to the decision log, and keep the §4.2 role table describing the default palette.
+9. **How the picker should feel** (the product brief for this feature is already decided):
+   - **Few, curated options: 4–6 palettes**, each distinct in hue and each passing AA. Give them friendly one-word names ("Amber", "Teal", "Rose", "Slate"…), not hex codes or "Theme 2". The default is listed first.
+   - **Shown as swatches**, like Android's "Wallpaper & style": a 48dp circle split into the palette's primary, secondary-container and tertiary, with a check mark on the current one. The name sits under or beside the circle.
+   - **The change is instant, and it is the preview.** Tapping a swatch applies the palette immediately, with a 200ms `standard` cross-fade of colours (`transition: background-color, color`) and no reload. There's no separate Save or Apply button.
+   - **Light/dark stays separate**, under "Theme". Changing the palette never changes the mode.
+   - **Quiet.** The app never asks users to pick a palette on first run, and never shows a "try themes!" banner or a badge. Students find it in ⋮.
+   - **Remembered per device** (`nmims-palette`). Log a `trackAnalytics` event `palette:<name>` so the owner can see which ones are used and cut the unpopular ones.
+   - **Everything else stays fixed:** subject and meal colours, status colours and error red are the same in every palette, so meaning never changes with taste.
 
 | Palette | `data-palette` | Generator command | Status |
 |---|---|---|---|
@@ -288,6 +325,7 @@ The app currently ships one palette (Amber). If more palettes are added, build t
    - [ ] No console errors. The script still parses (for example `node -e "new Function(<script contents>)"`).
    - [ ] The data markers in §2 are untouched; `extract.py` can still run
    - [ ] Contrast, 48dp targets, keyboard focus, reduced motion
+   - [ ] New feature: the product brief (§0) was approved and the build matches it
    - [ ] If the change touched any design-system or structural decision: `AGENTS.md` is updated in this commit (sections, tables, decision log)
    - [ ] If palettes exist: every palette checked in light and dark
 5. **Commit messages:** an imperative subject line, then the why. One logical change per commit.
