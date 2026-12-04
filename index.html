@@ -11,18 +11,20 @@
 <meta name="description" content="Timetable, food menu, classmates, and placement announcements for the NMIMS class.">
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="fonts/google-sans-flex-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#fff8f4">
 <meta name="color-scheme" content="light dark">
 <script>
 (function(){
   var KEY='nmims-theme',root=document.documentElement;
-  function apply(t){root.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#262624':'#faf9f5');}
+  function apply(t){root.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#17130e':'#fff8f4');}
   var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
   apply(saved==='light'||saved==='dark'?saved:(mq.matches?'dark':'light'));
   mq.addEventListener&&mq.addEventListener('change',function(e){var s2=null;try{s2=localStorage.getItem(KEY);}catch(x){}if(!s2)apply(e.matches?'dark':'light');});
   window.setTheme=function(t){apply(t);try{localStorage.setItem(KEY,t);}catch(e){}var b=document.getElementById('themeBtn');if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');}};
   window.toggleTheme=function(){window.setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');};
+  window.themeMode=function(){var s=null;try{s=localStorage.getItem(KEY);}catch(e){}return s==='light'||s==='dark'?s:'system';};
+  window.setThemeMode=function(m){if(m==='system'){try{localStorage.removeItem(KEY);}catch(e){}apply(mq.matches?'dark':'light');}else{window.setTheme(m);}if(window.syncThemeMenu)window.syncThemeMenu();};
 })();
 </script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -33,24 +35,24 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 /* ══ Material Design 3 tokens ══
-   Colour scheme: neutral surfaces + single accent (tools/gen-scheme.mjs) (material-color-utilities).
+   Colour scheme: Amber (seed #9a6a1f), warm neutrals (tools/gen-scheme.mjs) (material-color-utilities).
    Regenerate with tools/gen-scheme.mjs to change the seed. */
 @font-face{font-family:"Google Sans Flex";src:url("fonts/google-sans-flex-latin-wght.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
-:root{color-scheme:light;--md-sys-color-primary:#b5583a;--md-sys-color-on-primary:#ffffff;--md-sys-color-primary-container:#f2ddd2;--md-sys-color-on-primary-container:#5c2410;--md-sys-color-secondary:#77655a;--md-sys-color-on-secondary:#ffffff;--md-sys-color-secondary-container:#efe4dc;--md-sys-color-on-secondary-container:#3a2a22;--md-sys-color-tertiary:#4c6b66;--md-sys-color-on-tertiary:#ffffff;--md-sys-color-tertiary-container:#d6e7e2;--md-sys-color-on-tertiary-container:#10302b;--md-sys-color-error:#ba1a1a;--md-sys-color-on-error:#ffffff;--md-sys-color-error-container:#ffdad6;--md-sys-color-on-error-container:#93000a;--md-sys-color-surface:#faf9f5;--md-sys-color-on-surface:#141413;--md-sys-color-surface-variant:#e5e2d6;--md-sys-color-on-surface-variant:#5e5d59;--md-sys-color-surface-dim:#e3e1d5;--md-sys-color-surface-bright:#faf9f5;--md-sys-color-surface-container-lowest:#ffffff;--md-sys-color-surface-container-low:#f5f4ed;--md-sys-color-surface-container:#f0eee6;--md-sys-color-surface-container-high:#ebe9df;--md-sys-color-surface-container-highest:#e5e2d6;--md-sys-color-outline:#8a8880;--md-sys-color-outline-variant:#dad8ce;--md-sys-color-inverse-surface:#30302e;--md-sys-color-inverse-on-surface:#f5f4ed;--md-sys-color-inverse-primary:#e39a7e;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;--md-sys-color-surface-tint:#b5583a;--md-custom-success:#4f6531;--md-custom-on-success:#ffffff;--md-custom-success-container:#d1ecaa;--md-custom-on-success-container:#112000;--md-custom-warning:#86522a;--md-custom-on-warning:#ffffff;--md-custom-warning-container:#ffdcc6;--md-custom-on-warning-container:#301400;--md-custom-love:#b3253d;--md-custom-on-love:#ffffff;--md-custom-love-container:#ffdada;--md-custom-on-love-container:#40000c;--sub-chroma-c:.032;--mk-l:.66;--mk-c:.13;
+:root{color-scheme:light;--md-sys-color-primary:#825507;--md-sys-color-on-primary:#ffffff;--md-sys-color-primary-container:#ffddb4;--md-sys-color-on-primary-container:#633f00;--md-sys-color-secondary:#705b40;--md-sys-color-on-secondary:#ffffff;--md-sys-color-secondary-container:#fbdebc;--md-sys-color-on-secondary-container:#56432b;--md-sys-color-tertiary:#52643f;--md-sys-color-on-tertiary:#ffffff;--md-sys-color-tertiary-container:#d4eabb;--md-sys-color-on-tertiary-container:#3b4c29;--md-sys-color-error:#ba1a1a;--md-sys-color-on-error:#ffffff;--md-sys-color-error-container:#ffdad6;--md-sys-color-on-error-container:#93000a;--md-sys-color-surface:#fff8f4;--md-sys-color-on-surface:#1f1b16;--md-sys-color-surface-variant:#efe0d2;--md-sys-color-on-surface-variant:#4e453b;--md-sys-color-surface-dim:#e2d8d0;--md-sys-color-surface-bright:#fff8f4;--md-sys-color-surface-container-lowest:#ffffff;--md-sys-color-surface-container-low:#fcf2ea;--md-sys-color-surface-container:#f6ece4;--md-sys-color-surface-container-high:#f0e6de;--md-sys-color-surface-container-highest:#eae1d9;--md-sys-color-outline:#807569;--md-sys-color-outline-variant:#d2c4b7;--md-sys-color-inverse-surface:#34302a;--md-sys-color-inverse-on-surface:#f9efe7;--md-sys-color-inverse-primary:#f7bc69;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;--md-sys-color-surface-tint:#825507;--md-custom-success:#4f6531;--md-custom-on-success:#ffffff;--md-custom-success-container:#d1ecaa;--md-custom-on-success-container:#112000;--md-custom-warning:#7e561e;--md-custom-on-warning:#ffffff;--md-custom-warning-container:#ffddb7;--md-custom-on-warning-container:#2a1700;--md-custom-love:#b3253d;--md-custom-on-love:#ffffff;--md-custom-love-container:#ffdada;--md-custom-on-love-container:#40000c;
 --md-ref-typeface-brand:"Google Sans Flex","Google Sans",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;--md-ref-typeface-plain:"Google Sans Flex","Google Sans",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
 --md-sys-typescale-display-large:400 57px/64px var(--md-ref-typeface-brand);--md-sys-typescale-display-medium:400 45px/52px var(--md-ref-typeface-brand);--md-sys-typescale-display-small:400 36px/44px var(--md-ref-typeface-brand);--md-sys-typescale-headline-large:400 32px/40px var(--md-ref-typeface-brand);--md-sys-typescale-headline-medium:400 28px/36px var(--md-ref-typeface-brand);--md-sys-typescale-headline-small:400 24px/32px var(--md-ref-typeface-brand);--md-sys-typescale-title-large:400 22px/28px var(--md-ref-typeface-brand);--md-sys-typescale-title-medium:500 16px/24px var(--md-ref-typeface-plain);--md-sys-typescale-title-small:500 14px/20px var(--md-ref-typeface-plain);--md-sys-typescale-body-large:400 16px/24px var(--md-ref-typeface-plain);--md-sys-typescale-body-medium:400 14px/20px var(--md-ref-typeface-plain);--md-sys-typescale-body-small:400 12px/16px var(--md-ref-typeface-plain);--md-sys-typescale-label-large:500 14px/20px var(--md-ref-typeface-plain);--md-sys-typescale-label-medium:500 12px/16px var(--md-ref-typeface-plain);--md-sys-typescale-label-small:500 11px/16px var(--md-ref-typeface-plain);
 --md-sys-shape-corner-none:0;--md-sys-shape-corner-extra-small:4px;--md-sys-shape-corner-small:8px;--md-sys-shape-corner-medium:12px;--md-sys-shape-corner-large:16px;--md-sys-shape-corner-extra-large:28px;--md-sys-shape-corner-full:9999px;
 --md-sys-elevation-level0:none;--md-sys-elevation-level1:0 1px 2px 0 rgb(0 0 0/.3),0 1px 3px 1px rgb(0 0 0/.15);--md-sys-elevation-level2:0 1px 2px 0 rgb(0 0 0/.3),0 2px 6px 2px rgb(0 0 0/.15);--md-sys-elevation-level3:0 1px 3px 0 rgb(0 0 0/.3),0 4px 8px 3px rgb(0 0 0/.15);--md-sys-elevation-level4:0 2px 3px 0 rgb(0 0 0/.3),0 6px 10px 4px rgb(0 0 0/.15);--md-sys-elevation-level5:0 4px 4px 0 rgb(0 0 0/.3),0 8px 12px 6px rgb(0 0 0/.15);
 --md-sys-motion-easing-standard:cubic-bezier(.2,0,0,1);--md-sys-motion-easing-standard-accelerate:cubic-bezier(.3,0,1,1);--md-sys-motion-easing-standard-decelerate:cubic-bezier(0,0,0,1);--md-sys-motion-easing-emphasized:cubic-bezier(.2,0,0,1);--md-sys-motion-easing-emphasized-decelerate:cubic-bezier(.05,.7,.1,1);--md-sys-motion-easing-emphasized-accelerate:cubic-bezier(.3,0,.8,.15);
 --md-sys-motion-duration-short2:100ms;--md-sys-motion-duration-short4:200ms;--md-sys-motion-duration-medium2:300ms;--md-sys-motion-duration-medium4:400ms;--md-sys-motion-duration-long2:500ms;
---sub-cl:.94;--sub-cs:var(--sub-chroma-c,.045);--sub-ol:.33;--sub-os:.075;--sub-vl:.45;--sub-vs:.05;--sub-al:.58;--sub-as:.13;
---i-search-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%235e5d59'%3E%3Cpath d='M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z'/%3E%3C/svg%3E");
+--sub-cl:.94;--sub-cs:var(--sub-chroma-c,.045);--mk-l:.66;--mk-c:.13;--sub-ol:.33;--sub-os:.075;--sub-vl:.45;--sub-vs:.05;--sub-al:.58;--sub-as:.13;
+--i-search-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%234e453b'%3E%3Cpath d='M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z'/%3E%3C/svg%3E");
 --i-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z'/%3E%3C/svg%3E");--i-close:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z'/%3E%3C/svg%3E");--i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z'/%3E%3C/svg%3E");--i-expand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z'/%3E%3C/svg%3E");--i-quote:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='m275-287 67-115q-5 1-11 1.5t-11 .5q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 21-5.5 41T458-480L329-255q-4 8-11.5 11.5T302-240q-18 0-27-15.5t0-31.5Zm360 0 67-115q-5 1-11 1.5t-11 .5q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 21-5.5 41T818-480L689-255q-4 8-11.5 11.5T662-240q-18 0-27-15.5t0-31.5Z'/%3E%3C/svg%3E");--i-history:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='M477-120q-142 0-243.5-95.5T121-451q-1-12 7.5-21t21.5-9q12 0 20.5 8.5T181-451q11 115 95 193t201 78q127 0 215-89t88-216q0-124-89-209.5T477-780q-68 0-127.5 31T246-667h75q13 0 21.5 8.5T351-637q0 13-8.5 21.5T321-607H172q-13 0-21.5-8.5T142-637v-148q0-13 8.5-21.5T172-815q13 0 21.5 8.5T202-785v76q52-61 123.5-96T477-840q75 0 141 28t115.5 76.5Q783-687 811.5-622T840-482q0 75-28.5 141t-78 115Q684-177 618-148.5T477-120Zm34-374 115 113q9 9 9 21.5t-9 21.5q-9 9-21 9t-21-9L460-460q-5-5-7-10.5t-2-11.5v-171q0-13 8.5-21.5T481-683q13 0 21.5 8.5T511-653v159Z'/%3E%3C/svg%3E");--i-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='M504.5-288.63q8.5-8.62 8.5-21.37v-180q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v180q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63Zm-1-314.57q9.5-9.2 9.5-22.8 0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2t23.52-9.2ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z'/%3E%3C/svg%3E");--i-wifi-off:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='M784-91 411-463q-42 10-78 29.5T267-389q-15 12-33.5 13.5T201-388q-14-14-13-32.5t15-31.5q29-26 62-46t75-37L229-646q-35 18-68.5 40.5T98-558q-15 13-34 13.5T31-558q-14-14-12.5-32.5T34-622q30-27 62-50t65-41l-71-71q-9-9-9-21.5t9-21.5q9-9 21.5-9t21.5 9l694 694q9 9 9 21t-9 21q-9 9-21.5 9T784-91Zm-367-63q-27-27-27-63t27-63q27-27 63-27t63 27q27 27 27 63t-27 63q-27 27-63 27t-63-27Zm343-235q-14 14-33 14t-34-13q-32-27-71.5-57T549-500l-12-9q-15-11-7-29t28-14q57 11 104.5 35.5T754-454q15 13 17.5 32T760-389Zm169-169q-14 14-33.5 13.5T861-558q-83-70-178-111t-203-41q-37 0-71 4.5T352-693q-18 6-34.5-2.5T295-722q-6-18 2.5-35.5T324-780q36-11 75.5-15.5T480-800q128 0 241.5 48.5T926-622q14 13 15.5 31.5T929-558Z'/%3E%3C/svg%3E");--i-heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='M458.19-144Q447-148 439-156l-53-49Q262-320 171-424.5T80-643q0-90.15 60.5-150.58Q201-854 290-854q51 0 101 24.5t89 80.5q44-56 91-80.5t99-24.5q89 0 149.5 60.42Q880-733.15 880-643q0 114-91 218.5T574-205l-53 49q-8.25 8.38-19.12 12.19Q491-140 480.19-140q-10.8 0-22-4ZM454-683q-27-49-71-80t-93-31q-66 0-108 42.5t-42 108.93q0 57.57 38.88 121.22 38.88 63.66 93 123.5Q326-338 384-286.5q58 51.5 96 86.5 38-34 96-86t112-112.5q54-60.5 93-124.19T820-643q0-66-42.5-108.5T670-794q-50 0-93.5 30.5T504-683q-5 8-11 11.5t-14 3.5q-8 0-14.5-3.5T454-683Zm26 186Z'/%3E%3C/svg%3E");--i-heart-fill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23000'%3E%3Cpath d='M458-144q-11-4-19-12l-53-49Q262-320 171-424.5T80-643q0-90 60.5-150.5T290-854q51 0 101 24.5t89 80.5q44-56 91-80.5t99-24.5q89 0 149.5 60.5T880-643q0 114-91 218.5T574-205l-53 49q-8 8-19 12t-22 4q-11 0-22-4Z'/%3E%3C/svg%3E");
 /* names still used by inline styles in the app script */
 --ink:var(--md-sys-color-on-surface);--text:var(--md-sys-color-on-surface);--text-muted:var(--md-sys-color-on-surface-variant);--text-light:var(--md-sys-color-on-surface-variant);--accent:var(--md-sys-color-primary);--surface:var(--md-sys-color-surface);--accent-bg:var(--md-sys-color-surface-container-highest)}
-html[data-theme=dark]{color-scheme:dark;--md-sys-color-primary:#d97757;--md-sys-color-on-primary:#1f1e1d;--md-sys-color-primary-container:#5a3122;--md-sys-color-on-primary-container:#f6d9cc;--md-sys-color-secondary:#d8c2b6;--md-sys-color-on-secondary:#3a2a22;--md-sys-color-secondary-container:#4a3c34;--md-sys-color-on-secondary-container:#f3e3d9;--md-sys-color-tertiary:#a9cdc6;--md-sys-color-on-tertiary:#133430;--md-sys-color-tertiary-container:#31504b;--md-sys-color-on-tertiary-container:#d3ece6;--md-sys-color-error:#ffb4ab;--md-sys-color-on-error:#690005;--md-sys-color-error-container:#93000a;--md-sys-color-on-error-container:#ffdad6;--md-sys-color-surface:#262624;--md-sys-color-on-surface:#f5f4ed;--md-sys-color-surface-variant:#403e3a;--md-sys-color-on-surface-variant:#c2c0b6;--md-sys-color-surface-dim:#1f1e1d;--md-sys-color-surface-bright:#3a3936;--md-sys-color-surface-container-lowest:#1f1e1d;--md-sys-color-surface-container-low:#2b2a27;--md-sys-color-surface-container:#30302e;--md-sys-color-surface-container-high:#363532;--md-sys-color-surface-container-highest:#403e3a;--md-sys-color-outline:#8f8d85;--md-sys-color-outline-variant:#4a4844;--md-sys-color-inverse-surface:#f0eee6;--md-sys-color-inverse-on-surface:#30302e;--md-sys-color-inverse-primary:#b5583a;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;--md-sys-color-surface-tint:#d97757;--md-custom-success:#b5cf90;--md-custom-on-success:#233606;--md-custom-success-container:#384d1c;--md-custom-on-success-container:#d1ecaa;--md-custom-warning:#fdb787;--md-custom-on-warning:#4f2501;--md-custom-warning-container:#6a3b15;--md-custom-on-warning-container:#ffdcc6;--md-custom-love:#ffb3b6;--md-custom-on-love:#68001a;--md-custom-love-container:#910228;--md-custom-on-love-container:#ffdada;--sub-chroma-c:.042;--mk-l:.78;--mk-c:.11;
---sub-cl:.33;--sub-cs:var(--sub-chroma-c,.055);--sub-ol:.92;--sub-os:.045;--sub-vl:.80;--sub-vs:.035;--sub-al:.78;--sub-as:.11;
---i-search-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23c2c0b6'%3E%3Cpath d='M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z'/%3E%3C/svg%3E")}
+html[data-theme=dark]{color-scheme:dark;--md-sys-color-primary:#f7bc69;--md-sys-color-on-primary:#452b00;--md-sys-color-primary-container:#633f00;--md-sys-color-on-primary-container:#ffddb4;--md-sys-color-secondary:#dec2a1;--md-sys-color-on-secondary:#3e2d16;--md-sys-color-secondary-container:#56432b;--md-sys-color-on-secondary-container:#fbdebc;--md-sys-color-tertiary:#b9cda0;--md-sys-color-on-tertiary:#253515;--md-sys-color-tertiary-container:#3b4c29;--md-sys-color-on-tertiary-container:#d4eabb;--md-sys-color-error:#ffb4ab;--md-sys-color-on-error:#690005;--md-sys-color-error-container:#93000a;--md-sys-color-on-error-container:#ffdad6;--md-sys-color-surface:#17130e;--md-sys-color-on-surface:#eae1d9;--md-sys-color-surface-variant:#4e453b;--md-sys-color-on-surface-variant:#d2c4b7;--md-sys-color-surface-dim:#17130e;--md-sys-color-surface-bright:#3d3833;--md-sys-color-surface-container-lowest:#110e09;--md-sys-color-surface-container-low:#1f1b16;--md-sys-color-surface-container:#231f1a;--md-sys-color-surface-container-high:#2e2924;--md-sys-color-surface-container-highest:#39342f;--md-sys-color-outline:#9b8f82;--md-sys-color-outline-variant:#4e453b;--md-sys-color-inverse-surface:#eae1d9;--md-sys-color-inverse-on-surface:#34302a;--md-sys-color-inverse-primary:#825507;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;--md-sys-color-surface-tint:#f7bc69;--md-custom-success:#b5cf90;--md-custom-on-success:#233606;--md-custom-success-container:#384d1c;--md-custom-on-success-container:#d1ecaa;--md-custom-warning:#f2bd7b;--md-custom-on-warning:#462a00;--md-custom-warning-container:#633f06;--md-custom-on-warning-container:#ffddb7;--md-custom-love:#ffb3b6;--md-custom-on-love:#68001a;--md-custom-love-container:#910228;--md-custom-on-love-container:#ffdada;
+--sub-cl:.33;--sub-cs:var(--sub-chroma-c,.055);--mk-l:.78;--mk-c:.11;--sub-ol:.92;--sub-os:.045;--sub-vl:.80;--sub-vs:.035;--sub-al:.78;--sub-as:.11;
+--i-search-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23d2c4b7'%3E%3Cpath d='M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z'/%3E%3C/svg%3E")}
 html[data-theme=light]{color-scheme:light}
 /* ══════════════════════════════════════════════════════════════════
    Material Design 3 — components
@@ -787,9 +789,89 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
    CATEGORY   subject hues (OKLCH) .. agenda/grid entries, code chips, enrolled dots; meal hues only as 8px markers
    STATUS     success/warning/error . Free Together cells, "updated" dot, form errors, "New" badge
    DATA       primary ramp .......... overlap matrix, enrolment bars */
+
+/* ══ App shell (information architecture) ══ */
+.wrap{padding-top:0}
+/* small top app bar */
+.top-bar{position:sticky;top:0;z-index:35;display:flex;align-items:center;gap:4px;min-height:calc(64px + env(safe-area-inset-top));margin:0 -16px;padding:env(safe-area-inset-top) 4px 0 16px;background:var(--md-sys-color-surface);transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
+.top-bar.scrolled{background:var(--md-sys-color-surface-container)}
+.top-title{flex:1;min-width:0;font:var(--md-sys-typescale-title-large);color:var(--md-sys-color-on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:0}
+@media (min-width:600px){.top-bar{margin:0 -24px;padding-left:24px;padding-right:12px}}
+.icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-on-surface-variant);cursor:pointer;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
+@media(hover:hover){.icon-btn:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 8%,transparent)}}
+.icon-btn:active,.icon-btn[aria-expanded="true"]{background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 10%,transparent)}
+.avatar-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:none;border-radius:var(--md-sys-shape-corner-full);background:none;cursor:pointer}
+.avatar-btn>span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;transition:box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
+.avatar-btn .msi{width:20px;height:20px}
+@media(hover:hover){.avatar-btn:hover>span{box-shadow:0 0 0 4px color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
+/* contextual action: Classes view switch lives in the top bar */
+.top-bar .tt-view-toggle{display:none;height:40px;margin:0 4px 0 0}
+body[data-tab=tt] .top-bar .tt-view-toggle{display:flex}
+.top-bar .tt-vt-btn{min-width:48px;padding:0 12px}
+.top-bar .tt-vt-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media (max-width:599px){.tt-controls .pill-group{flex:1 1 auto}}
+/* overflow menu */
+.menu{position:absolute;right:8px;top:calc(100% - 4px);z-index:40;min-width:240px;max-width:min(320px,calc(100vw - 16px));padding:8px 0;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-surface-container);box-shadow:var(--md-sys-elevation-level2);transform-origin:top right;animation:m3-menu var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate)}
+.menu-label{padding:8px 16px 4px;font:var(--md-sys-typescale-title-small);letter-spacing:.1px;color:var(--md-sys-color-on-surface-variant)}
+.menu-item,.menu .dntc-btn{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:48px;padding:0 16px 0 12px;border:none;border-radius:0;background:none;box-shadow:none;color:var(--md-sys-color-on-surface);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;text-align:left;text-decoration:none;cursor:pointer;transition:background-color var(--md-sys-motion-duration-short2) linear}
+.menu-item .msi{width:24px;height:24px;color:var(--md-sys-color-on-surface-variant)}
+@media(hover:hover){.menu-item:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
+.menu-item:focus-visible{outline-offset:-3px}
+.menu-item[aria-checked="true"]{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.menu-item[aria-checked="true"] .msi{color:inherit}
+.menu-divider{height:1px;margin:8px 0;background:var(--md-sys-color-outline-variant)}
+/* profile: inline search on Today until a name is chosen, then a sheet behind the avatar */
+.id-bar .sheet-hd{display:none}
+body.has-student .id-bar,body:not(.has-student):not([data-tab=home]) .id-bar{display:none}
+.scrim{display:none}
+body.profile-open .scrim{display:block;position:fixed;inset:0;z-index:84;background:color-mix(in srgb,var(--md-sys-color-scrim) 32%,transparent);animation:m3-fade var(--md-sys-motion-duration-short4) linear}
+@keyframes m3-fade{from{opacity:0}}
+body.profile-open .id-bar{display:flex!important;position:fixed;z-index:85;left:0;right:0;bottom:0;gap:16px;padding:12px 16px calc(24px + env(safe-area-inset-bottom));border-radius:var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0;background:var(--md-sys-color-surface-container-low);box-shadow:var(--md-sys-elevation-level1);animation:m3-sheet var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized-decelerate)}
+body.profile-open .id-bar::before{content:'';display:block;width:32px;height:4px;margin:0 auto 4px;border-radius:2px;background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 40%,transparent)}
+body.profile-open .id-bar .sheet-hd{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+.sheet-title{font:var(--md-sys-typescale-title-large);color:var(--md-sys-color-on-surface)}
+body.profile-open .id-row>div[style*="position:relative"]{flex-basis:100%!important;max-width:none}
+body.profile-open .id-actions{margin:0!important;width:auto!important;padding:0!important;flex-wrap:wrap!important;overflow:visible!important}
+body.profile-open .id-chips{margin:0!important;width:auto!important;padding:0!important;flex-wrap:wrap!important;overflow:visible!important}
+@media (min-width:600px){
+  body.profile-open .id-bar{left:50%;right:auto;bottom:auto;top:12vh;width:min(560px,calc(100vw - 128px));padding:16px 24px 24px;border-radius:var(--md-sys-shape-corner-extra-large);transform:translateX(-50%);background:var(--md-sys-color-surface-container-high);box-shadow:var(--md-sys-elevation-level3);animation:m3-dialog-c var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate)}
+  body.profile-open .id-bar::before{display:none}
+  @keyframes m3-dialog-c{from{opacity:0;transform:translate(-50%,-16px) scale(.96)}to{opacity:1;transform:translateX(-50%)}}
+}
+/* Today */
+.today-actions{display:flex;flex-wrap:wrap;gap:8px}
+.assist-chip{position:relative;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px 0 8px;border:none;border-radius:var(--md-sys-shape-corner-small);background:none;box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;text-decoration:none;cursor:pointer;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
+.assist-chip::after{content:'';position:absolute;inset:-8px 0}
+.assist-chip .msi{width:18px;height:18px;color:var(--md-sys-color-primary)}
+@media(hover:hover){.assist-chip:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
+.today-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding-top:8px}
+.today-foot .love-link{display:inline-flex;margin:0}
+.text-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 12px;border:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-primary);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;cursor:pointer}
+@media(hover:hover){.text-btn:hover{background:color-mix(in srgb,var(--md-sys-color-primary) 8%,transparent)}}
+/* People: primary tabs */
+.ptabs{display:flex;height:48px;margin:-8px 0 0;box-shadow:inset 0 -1px 0 var(--md-sys-color-surface-variant);overflow-x:auto;scrollbar-width:none}
+.ptab{position:relative;flex:1 1 0;min-width:96px;height:48px;padding:0 16px;border:none;background:none;color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-title-small);letter-spacing:.1px;cursor:pointer;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
+.ptab::after{content:'';position:absolute;left:50%;bottom:0;width:calc(100% - 32px);max-width:120px;height:3px;border-radius:3px 3px 0 0;background:var(--md-sys-color-primary);transform:translateX(-50%) scaleX(0);transition:transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized)}
+.ptab.active{color:var(--md-sys-color-primary)}
+.ptab.active::after{transform:translateX(-50%)}
+@media(hover:hover){.ptab:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
+.pview{display:flex;flex-direction:column;gap:16px}
+.pview .free-card{margin-top:0}
+#filterDetails>summary{font:var(--md-sys-typescale-title-medium)}
+.id-metric .im-lu{display:none}
+.fac-hint{display:none}
+.fac-top-row{justify-content:flex-end}
+/* install: one-time snackbar with an action (not a FAB) */
+.inst-btn{position:fixed;z-index:60;left:16px;right:16px;bottom:calc(80px + 16px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;align-items:center;gap:4px;height:auto;min-height:48px;padding:4px 4px 4px 16px;border-radius:var(--md-sys-shape-corner-extra-small);background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);box-shadow:var(--md-sys-elevation-level3);cursor:default;animation:m3-sheet var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate)}
+.inst-tx{flex:1;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px}
+.snack-act{height:40px;padding:0 12px;border:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-inverse-primary);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;cursor:pointer}
+@media(hover:hover){.snack-act:hover{background:color-mix(in srgb,var(--md-sys-color-inverse-primary) 8%,transparent)}.inst-btn:hover{background:var(--md-sys-color-inverse-surface);box-shadow:var(--md-sys-elevation-level3)}}
+.inst-btn .dntc-x{color:var(--md-sys-color-inverse-on-surface)}
+@media (min-width:600px){.inst-btn{left:104px;right:auto;bottom:24px;width:min(480px,calc(100vw - 128px))}}
 </style>
 </head>
-<body>
+<body data-tab="home">
 <div id="celebrate" class="celeb" aria-live="polite">
   <div class="celeb-icon">&#127881;</div>
   <div class="celeb-body">
@@ -801,8 +883,38 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 <a class="skip-link" href="#main">Skip to content</a>
 <h1 class="sr-only"><span translate="no">NMIMS</span> Class Companion</h1>
 <div class="wrap">
-  <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite" hidden>Offline &mdash; showing cached schedule</div>
-  <div class="id-bar">
+  <header class="top-bar" id="topBar">
+    <div class="top-title" id="appTitle" aria-hidden="true">Today</div>
+    <div class="top-actions">
+      <div class="tt-view-toggle" id="ttViewToggle" role="group" aria-label="Timetable view mode">
+        <button type="button" class="tt-vt-btn active" data-view="cards" onclick="setTtViewMode('cards')" aria-pressed="true" title="Agenda card view"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-510q-24 0-42-18t-18-42v-210q0-24 18-42t42-18h600q24 0 42 18t18 42v210q0 24-18 42t-42 18H180Zm0-60h600v-210H180v210Zm0 450q-24 0-42-18t-18-42v-210q0-24 18-42t42-18h600q24 0 42 18t18 42v210q0 24-18 42t-42 18H180Zm0-60h600v-210H180v210Zm0-600v210-210Zm0 390v210-210Z"/></svg>
+          <span>Cards</span>
+        </button>
+        <button type="button" class="tt-vt-btn" data-view="grid" onclick="setTtViewMode('grid')" aria-pressed="false" title="Weekly grid view"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-510q-24.75 0-42.37-17.63Q120-545.25 120-570v-210q0-24.75 17.63-42.38Q155.25-840 180-840h210q24.75 0 42.38 17.62Q450-804.75 450-780v210q0 24.75-17.62 42.37Q414.75-510 390-510H180Zm0 390q-24.75 0-42.37-17.63Q120-155.25 120-180v-210q0-24.75 17.63-42.38Q155.25-450 180-450h210q24.75 0 42.38 17.62Q450-414.75 450-390v210q0 24.75-17.62 42.37Q414.75-120 390-120H180Zm390-390q-24.75 0-42.37-17.63Q510-545.25 510-570v-210q0-24.75 17.63-42.38Q545.25-840 570-840h210q24.75 0 42.38 17.62Q840-804.75 840-780v210q0 24.75-17.62 42.37Q804.75-510 780-510H570Zm0 390q-24.75 0-42.37-17.63Q510-155.25 510-180v-210q0-24.75 17.63-42.38Q545.25-450 570-450h210q24.75 0 42.38 17.62Q840-414.75 840-390v210q0 24.75-17.62 42.37Q804.75-120 780-120H570ZM180-570h210v-210H180v210Zm390 0h210v-210H570v210Zm0 390h210v-210H570v210Zm-390 0h210v-210H180v210Zm390-390Zm0 180Zm-180 0Zm0-180Z"/></svg>
+          <span>Grid</span>
+        </button>
+      </div>
+      <button type="button" class="icon-btn" id="overflowBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="overflowMenu" aria-label="More options" onclick="toggleOverflow(event)"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M479.86-160Q460-160 446-174.14t-14-34Q432-228 446.14-242t34-14Q500-256 514-241.86t14 34Q528-188 513.86-174t-34 14Zm0-272Q460-432 446-446.14t-14-34Q432-500 446.14-514t34-14Q500-528 514-513.86t14 34Q528-460 513.86-446t-34 14Zm0-272Q460-704 446-718.14t-14-34Q432-772 446.14-786t34-14Q500-800 514-785.86t14 34Q528-732 513.86-718t-34 14Z"/></svg></button>
+      <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Choose your name" onclick="openProfile()"><span id="avatarTxt"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-220v-34q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v34q0 25-17.5 42.5T740-160H220q-25 0-42.5-17.5T160-220Zm60 0h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></svg></span></button>
+    </div>
+    <div class="menu" id="overflowMenu" role="menu" aria-label="More options" hidden>
+      <div class="menu-label">Theme</div>
+      <button type="button" class="menu-item" role="menuitemradio" data-mode="system" onclick="setThemeMode('system')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M402-414h159l32 93q2 8 8.54 12 6.54 4 14.38 4 13.08 0 20.58-10.9 7.5-10.89 2.5-23.1L510-682q-2.24-7.11-8.2-11.05-5.97-3.95-12.68-3.95h-16.41q-6.71 0-12.6 3.95-5.9 3.94-8.11 11.05L323-339q-5 11.9 2 22.95Q332-305 345.54-305q8.46 0 15.54-4.95 7.09-4.95 9.92-13.05l31-91Zm15-48 61.29-163H483l62 163H417Zm-70.84 302H220q-24.75 0-42.37-17.63Q160-195.25 160-220v-125.59L68-438q-9-9-13-19.81-4-10.82-4-22Q51-491 55-502q4-11 13-20l92-92.41V-740q0-24.75 17.63-42.38Q195.25-800 220-800h125.59L438-892q9-9 20.5-13t22.7-4q11.19 0 22.02 4.7 10.82 4.69 19.78 13.3l91 91h126q24.75 0 42.38 17.62Q800-764.75 800-740v125.59L892-522q9 9 13 19.81 4 10.82 4 22 0 11.19-4 22.19-4 11-13 20l-92 92.41V-220q0 24.75-17.62 42.37Q764.75-160 740-160H614l-91 90q-8.96 8.13-19.78 12.57Q492.39-53 481.2-53q-11.2 0-22.16-4.43Q448.07-61.87 439-70l-92.84-90ZM370-220l111 107 107.92-107H740v-151l109-109-109-109v-151H589L481-849 371-740H220v151L111-480l109 109v151h150Zm110-261Z"/></svg>System default</button>
+      <button type="button" class="menu-item" role="menuitemradio" data-mode="light" onclick="setThemeMode('light')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M579-380.76q41-40.77 41-99Q620-538 579.24-579q-40.77-41-99-41Q422-620 381-579.24q-41 40.77-41 99Q340-422 380.76-381q40.77 41 99 41Q538-340 579-380.76ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32Q57.25-510 70-510h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H70Zm720 0q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H790ZM458.5-768.63Q450-777.25 450-790v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Zm0 720Q450-57.25 450-70v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM240-678l-57-56q-9-9-8.63-21.6.37-12.61 8.53-21.5 8.89-8.9 21.5-8.9 12.6 0 21.6 9l56 57q8 9 8 21t-8 20.5q-8 8.5-20.5 8.5t-21.5-8Zm494 495-56-57q-8-9-8-21.38 0-12.37 8.5-20.62 8.5-9 20.5-9t21 9l57 56q9 9 8.63 21.6-.37 12.61-8.53 21.5-8.89 8.9-21.5 8.9-12.6 0-21.6-9Zm-56-495q-9-9-9-21t9-21l56-57q9-9 21.6-8.63 12.61.37 21.5 8.53 8.9 8.89 8.9 21.5 0 12.6-9 21.6l-57 56q-8 8-20.36 8-12.37 0-21.64-8ZM182.9-182.9q-8.9-8.89-8.9-21.5 0-12.6 9-21.6l57-56q8.8-9 20.9-9 12.1 0 20.71 9 9.39 9 9.39 21t-9 21l-56 57q-9 9-21.6 8.63-12.61-.37-21.5-8.53ZM480-480Z"/></svg>Light</button>
+      <button type="button" class="menu-item" role="menuitemradio" data-mode="dark" onclick="setThemeMode('dark')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-120q-150 0-255-105T120-480q0-135 79.5-229T408-830q20-5 34-1t22 15q8 10 7.5 25t-8.5 35q-9 23-14 47t-5 49q0 90 63 153t153 63q25 0 48.5-4.5T754-461q22-8 38-7t26 9q10 8 13 23t-2 36q-27 121-121 200.5T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.5 16.5T660-384q-115 0-195.5-80.5T384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>Dark</button>
+      <div class="menu-divider" role="separator"></div>
+      <a class="menu-item" role="menuitem" href="https://nmimshyd.in/nmims/login.php" target="_blank" rel="noopener noreferrer" onclick="trackPortalClick('fms','menu');closeOverflow()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg>FMS Portal</a>
+      <a class="menu-item" role="menuitem" href="https://portal.svkm.ac.in/usermgmt/login" target="_blank" rel="noopener noreferrer" onclick="trackPortalClick('student_portal','menu');closeOverflow()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg>Student Portal</a>
+      <div class="menu-divider" role="separator"></div>
+      <button type="button" class="menu-item" role="menuitem" onclick="closeOverflow();openSuggestion()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M270-400h81q5.57 0 10.78-2 5.22-2 10.22-7l189.83-190.56q9.08-9.13 13.63-20.78Q580-632 580-643t-4-22q-4-11-13-20l-36.8-37.19Q517-731 506-735.5t-23-4.5q-11 0-22 4t-20.18 13.14L249-532q-5 5-7 10.22-2 5.21-2 10.78v81q0 12.75 8.63 21.37Q257.25-400 270-400Zm250-243-37-37 37 37ZM300-460v-38l102-101 19 18 18 19-101 102h-38Zm121-121 18 19-37-37 19 18Zm14 181h255q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H495l-60 60ZM240-240 131-131q-14 14-32.5 6.34Q80-132.31 80-152v-668q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240Zm-26-60h606v-520H140v600l74-80Zm-74 0v-520 520Z"/></svg>Send feedback</button>
+      <button type="button" class="menu-item" role="menuitem" id="menuInstall" onclick="closeOverflow();onInstallClick()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M260-40q-24.75 0-42.37-17.63Q200-75.25 200-100v-760q0-24 18-42t42-18h438q24.75 0 42.38 17.62Q758-884.75 758-860v150q18 3 30 16.95 12 13.96 12 31.63V-587q0 19-12 33t-30 17v437q0 24.75-17.62 42.37Q722.75-40 698-40H260Zm0-60h438v-760H260v760Zm0 0v-760 760Zm231-232q5-2 10-7l113-113q9-9 9-21.5t-9-21.5q-9-9-21.5-9t-21.5 9l-61 61v-164q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v164l-61-61q-9-9-21-8.5t-21 9.5q-9 9-9 21.5t9 21.5l112 112q5 5 10.13 7 5.14 2 11 2 5.87 0 10.87-2Z"/></svg>Install app</button>
+      <button type="button" class="menu-item" role="menuitem" onclick="closeOverflow();openLove('menu')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M458.19-144Q447-148 439-156l-53-49Q262-320 171-424.5T80-643q0-90.15 60.5-150.58Q201-854 290-854q51 0 101 24.5t89 80.5q44-56 91-80.5t99-24.5q89 0 149.5 60.42Q880-733.15 880-643q0 114-91 218.5T574-205l-53 49q-8.25 8.38-19.12 12.19Q491-140 480.19-140q-10.8 0-22-4ZM454-683q-27-49-71-80t-93-31q-66 0-108 42.5t-42 108.93q0 57.57 38.88 121.22 38.88 63.66 93 123.5Q326-338 384-286.5q58 51.5 96 86.5 38-34 96-86t112-112.5q54-60.5 93-124.19T820-643q0-66-42.5-108.5T670-794q-50 0-93.5 30.5T504-683q-5 8-11 11.5t-14 3.5q-8 0-14.5-3.5T454-683Zm26 186Z"/></svg>Support this app</button>
+      <button type="button" class="menu-item dntc-btn" role="menuitem" id="dontClickBtn" onclick="onDontClick();setTimeout(closeOverflow,700)"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M780-278v-492q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v492q0 15-9.32 22.5t-20.5 7.5q-11.18 0-20.68-7.68-9.5-7.69-9.5-22.32ZM280-770v-60q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v60q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37Zm167 159v-279q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v280q0 12.64-9 20.82T477-581q-12 0-21-9t-9-21Zm167 121v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37Zm137 367L340-534v192q0 19-16.5 27t-31.5-3l-126-92 195 288q7 11 17.5 16.5T402-100h288q16.9 0 32.95-6Q739-112 751-123ZM402-40q-27 0-51.5-12.5T311-88L68-446q-6-9-4-20t10-18q17-15 39.5-19t44.57 13.19L280-397v-197L47-827q-9-9.07-9-21.53Q38-861 47.05-870q9.06-9 21.5-9Q81-879 90-870l765 765q9 9 9 21t-9.05 21q-9.06 9-21.5 9Q821-54 812-63l-19-18q-20 19-46.56 30Q719.88-40 690-40H402Zm144-289Zm20-151Z"/></svg>Don&rsquo;t tap this</button>
+    </div>
+  </header>
+    <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite" hidden>Offline &mdash; showing cached schedule</div>
+  <div class="id-bar" id="idBar" role="dialog" aria-label="Your profile">
+    <div class="sheet-hd"><span class="sheet-title">You</span><button type="button" class="sf-x" onclick="closeProfile()" aria-label="Close">&#215;</button></div>
     <div class="id-row">
       <span class="id-greeting">You:</span>
       <div style="position:relative;flex:1;min-width:160px">
@@ -828,27 +940,32 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
     </div>
     <div id="enrolledSubjects" class="id-chips"></div>
   </div>
-  <section id="upNext" class="upnext" aria-label="Up next" aria-live="polite"></section>
+  
   <nav class="pill-group" id="mainNav" aria-label="Main navigation">
-    <button class="pill active" aria-current="page" onclick="showMainTab('home',this)"><span class="nav-ic"><svg class="msi ic-o" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M220-180h150v-220q0-12.75 8.63-21.38Q387.25-430 400-430h160q12.75 0 21.38 8.62Q590-412.75 590-400v220h150v-390L480-765 220-570v390Zm-60 0v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H560q-12.75 0-21.37-8.63Q530-137.25 530-150v-220H430v220q0 12.75-8.62 21.37Q412.75-120 400-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Zm320-293Z"/></svg><svg class="msi ic-f" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M160-180v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H590q-12.75 0-21.37-8.63Q560-137.25 560-150v-220q0-12.75-8.62-21.38Q542.75-400 530-400H430q-12.75 0-21.37 8.62Q400-382.75 400-370v220q0 12.75-8.62 21.37Q382.75-120 370-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Z"/></svg></span><span class="nl-full">Home</span><span class="nl-short" aria-hidden="true">Home</span></button>
-    <button class="pill" onclick="showMainTab('food',this)"><span class="nav-ic"><svg class="msi ic-o" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M285-600v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249.73q0 58.27-36.5 99.77Q397-459 345-448v338q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q285-97.25 285-110v-338q-52-11-88.5-52.5T160-600.27V-850q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65Zm415 200h-85q-12.75 0-21.37-8.63Q585-417.25 585-430v-275q0-69 42.5-122t98.5-53q14 0 24 10.13T760-846v736q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q700-97.25 700-110v-290Z"/></svg><svg class="msi ic-f" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M285-600v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249.73q0 58.27-36.5 99.77Q397-459 345-448v338q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q285-97.25 285-110v-338q-52-11-88.5-52.5T160-600.27V-850q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65Zm415 200h-85q-12.75 0-21.37-8.63Q585-417.25 585-430v-275q0-69 42.5-122t98.5-53q14 0 24 10.13T760-846v736q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q700-97.25 700-110v-290Z"/></svg></span><span class="nl-full">Food Menu</span><span class="nl-short" aria-hidden="true">Food</span></button>
+    <button class="pill active" aria-current="page" onclick="showMainTab('home',this)"><span class="nav-ic"><svg class="msi ic-o" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M220-180h150v-220q0-12.75 8.63-21.38Q387.25-430 400-430h160q12.75 0 21.38 8.62Q590-412.75 590-400v220h150v-390L480-765 220-570v390Zm-60 0v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H560q-12.75 0-21.37-8.63Q530-137.25 530-150v-220H430v220q0 12.75-8.62 21.37Q412.75-120 400-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Zm320-293Z"/></svg><svg class="msi ic-f" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M160-180v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H590q-12.75 0-21.37-8.63Q560-137.25 560-150v-220q0-12.75-8.62-21.38Q542.75-400 530-400H430q-12.75 0-21.37 8.62Q400-382.75 400-370v220q0 12.75-8.62 21.37Q382.75-120 370-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Z"/></svg></span><span class="nl-full">Today</span><span class="nl-short" aria-hidden="true">Today</span></button>
     <button class="pill" onclick="showMainTab('tt',this)"><span class="nav-ic"><svg class="msi ic-o" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg><svg class="msi ic-f" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm300-260q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></span><span class="nl-full">Timetable</span><span class="nl-short" aria-hidden="true">Classes</span></button>
+    <button class="pill" onclick="showMainTab('food',this)"><span class="nav-ic"><svg class="msi ic-o" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M285-600v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249.73q0 58.27-36.5 99.77Q397-459 345-448v338q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q285-97.25 285-110v-338q-52-11-88.5-52.5T160-600.27V-850q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65Zm415 200h-85q-12.75 0-21.37-8.63Q585-417.25 585-430v-275q0-69 42.5-122t98.5-53q14 0 24 10.13T760-846v736q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q700-97.25 700-110v-290Z"/></svg><svg class="msi ic-f" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M285-600v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249.73q0 58.27-36.5 99.77Q397-459 345-448v338q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q285-97.25 285-110v-338q-52-11-88.5-52.5T160-600.27V-850q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65Zm415 200h-85q-12.75 0-21.37-8.63Q585-417.25 585-430v-275q0-69 42.5-122t98.5-53q14 0 24 10.13T760-846v736q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q700-97.25 700-110v-290Z"/></svg></span><span class="nl-full">Food Menu</span><span class="nl-short" aria-hidden="true">Food</span></button>
     <button class="pill" onclick="showMainTab('faculty',this)"><span class="nav-ic"><svg class="msi ic-o" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-220v-34q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v34q0 25-17.5 42.5T740-160H220q-25 0-42.5-17.5T160-220Zm60 0h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></svg><svg class="msi ic-f" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-220v-34q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v34q0 25-17.5 42.5T740-160H220q-25 0-42.5-17.5T160-220Z"/></svg></span><span class="nl-full">Faculty Timetable</span><span class="nl-short" aria-hidden="true">Faculty</span></button>
     <button class="pill" onclick="showMainTab('students',this)"><span class="nav-ic"><svg class="msi ic-o" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M38-254q0-35 18-63.5t50-42.5q73-32 131.5-46T358-420q62 0 120 14t131 46q32 14 50.5 42.5T678-254v34q0 25-17.5 42.5T618-160H98q-25 0-42.5-17.5T38-220v-34Zm824 94H724q5-15 9.5-29.5T738-220v-34q0-63-29-101.5T622-420q69 8 130 22t99 34q33 19 52 47t19 63v34q0 25-17.5 42.5T862-160ZM250-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42Zm426 0q-42 42-108 42-11 0-24.5-1.5T519-488q24-25 36.5-61.5T568-631q0-45-12.5-79.5T519-774q11-3 24.5-5t24.5-2q66 0 108 42t42 108q0 66-42 108ZM98-220h520v-34q0-16-9.5-31T585-306q-72-32-121-43t-106-11q-57 0-106.5 11T130-306q-14 6-23 21t-9 31v34Zm324.5-346.5Q448-592 448-631t-25.5-64.5Q397-721 358-721t-64.5 25.5Q268-670 268-631t25.5 64.5Q319-541 358-541t64.5-25.5ZM358-220Zm0-411Z"/></svg><svg class="msi ic-f" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M38-254q0-35 18-63.5t50-42.5q73-32 131.5-46T358-420q62 0 120 14t131 46q32 14 50.5 42.5T678-254v34q0 25-17.5 42.5T618-160H98q-25 0-42.5-17.5T38-220v-34Zm686 94q5-15 9.5-29.5T738-220v-34q0-63-29-101.5T622-420q69 8 130 22t99 34q33 19 52 47t19 63v34q0 25-17.5 42.5T862-160H724ZM250-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42Zm426 0q-42 42-108 42-11 0-24.5-1.5T519-488q24-25 36.5-61.5T568-631q0-45-12.5-79.5T519-774q11-3 24.5-5t24.5-2q66 0 108 42t42 108q0 66-42 108Z"/></svg></span><span class="nl-full">Classmates</span><span class="nl-short" aria-hidden="true">People</span></button>
-    <button class="pill" onclick="showMainTab('subjects',this)"><span class="nav-ic"><svg class="msi ic-o" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M248-300q53.57 0 104.28 12.5Q403-275 452-250v-427q-45-30-97.62-46.5Q301.76-740 248-740q-38 0-74.5 9.5T100-707v434q31-14 70.5-20.5T248-300Zm264 50q50-25 98-37.5T712-300q38 0 78.5 6t69.5 16v-429q-34-17-71.82-25-37.82-8-76.18-8-54 0-104.5 16.5T512-677v427Zm-44.5 77.5Q461-174 456-178q-47-29-99.85-45-52.84-16-108.15-16-36.54 0-71.77 9T106-208q-23.1 11-44.55-3Q40-225 40-251v-463q0-15 7-27.5T68-761q42-20 87.39-29.5 45.4-9.5 92.61-9.5 63 0 122.5 17T482-731q51-35 109.5-52T712-800q46.87 0 91.93 9.5Q849-781 891-761q14 7 21.5 19.5T920-714v463q0 27.89-22.5 42.45Q875-194 853-208q-34-14-69.23-22.5Q748.54-239 712-239q-54.27 0-106.14 16Q554-207 508-178q-5 4-11.5 5.5T482-171q-8 0-14.5-1.5ZM276-489Zm284-119q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-640q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-610 700-610q-29 0-56 5.5T591-588q-14 5-22.5-.5T560-608Zm0 220q0-5.81 4.02-11.94 4.03-6.12 8.98-8.06 30-11 61.34-16.5 31.33-5.5 65.91-5.5 21.61 0 42.68 2.5T784-420q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-390 700-390q-29 0-56 5t-53 16q-14 5-22.5 0t-8.5-19Zm0-110q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-530q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-500 700-500q-29 0-56 5.5T591-478q-14 5-22.5-.5T560-498Z"/></svg><svg class="msi ic-f" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M512-250q50-25 98-37.5T712-300q38 0 78.5 6t69.5 16v-429q-34-17-72-25t-76-8q-54 0-104.5 16.5T512-677v427Zm-44.5 77.5Q461-174 456-178q-47-29-100-45t-108-16q-37 0-72 9t-70 22q-23 11-44.5-3T40-251v-463q0-15 7-27.5T68-761q42-20 87.5-29.5T248-800q63 0 122.5 17T482-731q51-35 109.5-52T712-800q47 0 92 9.5t87 29.5q14 7 21.5 19.5T920-714v463q0 28-22.5 42.5t-44.5.5q-34-14-69-22.5t-72-8.5q-54 0-106 16t-98 45q-5 4-11.5 5.5T482-171q-8 0-14.5-1.5ZM560-608q0-6 4-11.5t9-7.5q30-11 61.5-17t65.5-6q22 0 43 2.5t41 7.5q6 2 11 7.5t5 12.5q0 11-7.5 17t-18.5 3q-17-5-35.5-7.5T700-610q-29 0-56 5.5T591-588q-14 5-22.5-.5T560-608Zm0 220q0-6 4-12t9-8q30-11 61.5-16.5T700-430q22 0 43 2.5t41 7.5q6 2 11 7.5t5 12.5q0 11-7.5 17t-18.5 3q-17-5-35.5-7.5T700-390q-29 0-56 5t-53 16q-14 5-22.5 0t-8.5-19Zm0-110q0-6 4-11.5t9-7.5q30-11 61.5-17t65.5-6q22 0 43 2.5t41 7.5q6 2 11 7.5t5 12.5q0 11-7.5 17t-18.5 3q-17-5-35.5-7.5T700-500q-29 0-56 5.5T591-478q-14 5-22.5-.5T560-498Z"/></svg></span><span class="nl-full">All Subjects</span><span class="nl-short" aria-hidden="true">Subjects</span></button>
   </nav>
   <main id="main" tabindex="-1">
   <div id="panel-home" class="panel active">
-    <h2 class="sr-only">Home</h2>
+    <h2 class="sr-only">Today</h2>
+    <section id="upNext" class="upnext" aria-label="Up next" aria-live="polite"></section>
+    <div class="today-actions">
+      <a href="https://sdc-sppap1.svkm.ac.in:50001/irj/portal" target="_blank" rel="noopener noreferrer" class="assist-chip" onclick="trackPortalClick('attendance','today')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M132-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h696q24 0 42 18t18 42v600q0 24-18 42t-42 18H132Zm0-60h696v-600H132v600Zm228-100q17 0 28.5-11.5T400-320q0-17-11.5-28.5T360-360H240q-17 0-28.5 11.5T200-320q0 17 11.5 28.5T240-280h120Zm222-193-29-29q-12-12-28-11.5T497-501q-11 12-11.5 28t11.5 28l64 64q9 9 21 9t21-9l149-149q12-12 12-28t-12-28q-12-12-28.5-12T695-586L582-473Zm-222 33q17 0 28.5-11.5T400-480q0-17-11.5-28.5T360-520H240q-17 0-28.5 11.5T200-480q0 17 11.5 28.5T240-440h120Zm0-160q17 0 28.5-11.5T400-640q0-17-11.5-28.5T360-680H240q-17 0-28.5 11.5T200-640q0 17 11.5 28.5T240-600h120ZM132-180v-600 600Z"/></svg>Check attendance</a>
+      <button type="button" class="assist-chip" id="todayExam" hidden onclick="goExams()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm130 210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h340q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Zm0 180q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h219q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Z"/></svg>Exam timetable</button>
+    </div>
     <section id="reviewWall" class="rw" aria-label="Wall of love"></section>
+    <div class="today-foot"><button type="button" class="text-btn" onclick="openSuggestion()">Send feedback</button><button type="button" class="love-link" onclick="openLove('footer')">Love this app? <span>Chip in</span> &#10084;&#65039;</button></div>
   </div>
   <div id="panel-food" class="panel">
     <h2 class="sr-only">Food Menu</h2>
     <div class="pill-group" id="foodRangeNav">
       <button class="pill sm active" data-range="today" onclick="setFoodRange('today',this)">Today</button>
       <button class="pill sm" data-range="tomorrow" onclick="setFoodRange('tomorrow',this)">Tomorrow</button>
-      <button class="pill sm" data-range="week1" onclick="setFoodRange('week1',this)">Week 1</button>
-      <button class="pill sm" data-range="week2" onclick="setFoodRange('week2',this)">Week 2</button>
+      <button class="pill sm" data-range="thisweek" onclick="setFoodRange('thisweek',this)">This week</button>
+      <button class="pill sm" data-range="nextweek" onclick="setFoodRange('nextweek',this)">Next week</button>
     </div>
     <div id="foodView"></div>
   </div>
@@ -861,14 +978,7 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
         <button class="pill sm" data-range="week" onclick="setTimeRange('week',this)">This week</button>
         <button class="pill sm" data-range="next" onclick="setTimeRange('next',this)">Next week</button>
       </div>
-      <div class="tt-view-toggle" id="ttViewToggle" role="group" aria-label="Timetable view mode">
-        <button type="button" class="tt-vt-btn active" data-view="cards" onclick="setTtViewMode('cards')" aria-pressed="true" title="Agenda card view"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-510q-24 0-42-18t-18-42v-210q0-24 18-42t42-18h600q24 0 42 18t18 42v210q0 24-18 42t-42 18H180Zm0-60h600v-210H180v210Zm0 450q-24 0-42-18t-18-42v-210q0-24 18-42t42-18h600q24 0 42 18t18 42v210q0 24-18 42t-42 18H180Zm0-60h600v-210H180v210Zm0-600v210-210Zm0 390v210-210Z"/></svg>
-          <span>Cards</span>
-        </button>
-        <button type="button" class="tt-vt-btn" data-view="grid" onclick="setTtViewMode('grid')" aria-pressed="false" title="Weekly grid view"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-510q-24.75 0-42.37-17.63Q120-545.25 120-570v-210q0-24.75 17.63-42.38Q155.25-840 180-840h210q24.75 0 42.38 17.62Q450-804.75 450-780v210q0 24.75-17.62 42.37Q414.75-510 390-510H180Zm0 390q-24.75 0-42.37-17.63Q120-155.25 120-180v-210q0-24.75 17.63-42.38Q155.25-450 180-450h210q24.75 0 42.38 17.62Q450-414.75 450-390v210q0 24.75-17.62 42.37Q414.75-120 390-120H180Zm390-390q-24.75 0-42.37-17.63Q510-545.25 510-570v-210q0-24.75 17.63-42.38Q545.25-840 570-840h210q24.75 0 42.38 17.62Q840-804.75 840-780v210q0 24.75-17.62 42.37Q804.75-510 780-510H570Zm0 390q-24.75 0-42.37-17.63Q510-155.25 510-180v-210q0-24.75 17.63-42.38Q545.25-450 570-450h210q24.75 0 42.38 17.62Q840-414.75 840-390v210q0 24.75-17.62 42.37Q804.75-120 780-120H570ZM180-570h210v-210H180v210Zm390 0h210v-210H570v210Zm0 390h210v-210H570v210Zm-390 0h210v-210H180v210Zm390-390Zm0 180Zm-180 0Zm0-180Z"/></svg>
-          <span>Grid</span>
-        </button>
-      </div>
+      
     </div>
     <div id="ttCount" class="tt-count"></div>
     <div id="ttMailNote" class="tt-mail-note"></div>
@@ -894,6 +1004,80 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
         <tbody id="examList"></tbody>
       </table></div></div>
     </div>
+    
+  </div>
+  <div class="inst-overlay" id="freeBusyOverlay" role="dialog" aria-modal="true" aria-labelledby="freeBusyTitle" style="display:none" onclick="if(event.target===this)closeFreeBusy()">
+    <div class="inst-modal">
+      <div class="inst-hd">
+        <b id="freeBusyTitle">Who&rsquo;s busy now</b>
+        <button type="button" class="sf-x" onclick="closeFreeBusy()" aria-label="Close">&#215;</button>
+      </div>
+      <div class="inst-bd" id="freeBusyBody"></div>
+      <div class="inst-foot"><button type="button" class="sf-btn-pill" onclick="closeFreeBusy()">Got it</button></div>
+    </div>
+  </div>
+  <div id="panel-faculty" class="panel">
+    <h2 class="sr-only">Faculty Timetable</h2>
+    <div class="fac-top-row">
+      <div class="fac-hint">Select a faculty member to see when they are occupied.</div>
+      <div id="facCount" class="tt-count"></div>
+    </div>
+    <div id="facMailNote" class="tt-mail-note"></div>
+    <div class="sr">
+      <input id="facSearch" class="si" name="faculty" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search faculty&hellip;" oninput="renderFacultyTimetable()">
+    </div>
+    <div id="facultyList"></div>
+    <div id="facNoData"></div>
+  </div>
+  <div id="panel-students" class="panel">
+    <h2 class="sr-only">People</h2>
+    <div class="ptabs" role="tablist" aria-label="People">
+      <button type="button" class="ptab active" role="tab" aria-selected="true" data-v="classmates" onclick="showPeopleView('classmates')">Classmates</button>
+      <button type="button" class="ptab" role="tab" aria-selected="false" data-v="subjects" onclick="showPeopleView('subjects')">Subjects</button>
+      <button type="button" class="ptab" role="tab" aria-selected="false" data-v="free" onclick="showPeopleView('free')">Free together</button>
+    </div>
+    <div class="pview" data-v="classmates">
+    <div class="card">
+      <details id="filterDetails">
+        <summary>Compare with classmates</summary>
+        <div style="margin-top:10px">
+          <div class="sr">
+            <input id="sIn" class="si" name="classmate" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search by name or roll&hellip;" oninput="fL()" onkeydown="if(event.key==='Enter'){var e=document.getElementById('stList').querySelector('.si2');if(e)e.click()}">
+            <button class="pill sm" onclick="selAll()">All</button>
+          </div>
+          <div class="sl" id="stList"></div>
+        </div>
+      </details>
+      <div class="sb" id="selBar" style="margin-top:8px">
+        <span id="selLbl">0 selected</span>
+        <button class="pill sm" onclick="clrAll()" style="margin-left:auto">Clear</button>
+        <div id="selBdg"></div>
+      </div>
+    </div>
+    <div class="card" id="RC">
+      <div class="pill-group" id="mainTabs">
+        <button class="pill sm" onclick="showTab('iv',this)">Trim IV</button>
+        <button class="pill sm active" onclick="showTab('v',this)">Trim V</button>
+        <button class="pill sm" onclick="showTab('vi',this)">Trim VI</button>
+        <button class="pill sm" onclick="showTab('matrix',this)">Matrix</button>
+      </div>
+      <div id="panel-iv" class="panel"></div>
+      <div id="panel-v" class="panel active"></div>
+      <div id="panel-vi" class="panel"></div>
+      <div id="panel-matrix" class="panel"></div>
+    </div>
+    </div>
+    <div class="pview" data-v="subjects" hidden>
+    <div class="card" id="RC2">
+      <div class="pill-group">
+        <button class="pill sm active" id="srtTrim" onclick="sSrt('trim',this)">By trim</button>
+        <button class="pill sm" id="srtCnt" onclick="sSrt('count',this)">By size</button>
+        <button class="pill sm" id="srtNm" onclick="sSrt('name',this)">A-Z</button>
+      </div>
+      <div id="subjResults"></div>
+    </div>
+    </div>
+    <div class="pview" data-v="free" hidden>
     <div class="exam-card free-card" id="freeCard">
       <button class="exam-hd" type="button" onclick="toggleFree(this)" aria-expanded="false">
         <span class="exam-badge">New</span>
@@ -939,86 +1123,14 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
         </div>
       </div>
     </div>
+    </div>
+    <div id="placedMetric" class="id-metric" aria-live="polite"></div>
   </div>
-  <div class="inst-overlay" id="freeBusyOverlay" role="dialog" aria-modal="true" aria-labelledby="freeBusyTitle" style="display:none" onclick="if(event.target===this)closeFreeBusy()">
-    <div class="inst-modal">
-      <div class="inst-hd">
-        <b id="freeBusyTitle">Who&rsquo;s busy now</b>
-        <button type="button" class="sf-x" onclick="closeFreeBusy()" aria-label="Close">&#215;</button>
-      </div>
-      <div class="inst-bd" id="freeBusyBody"></div>
-      <div class="inst-foot"><button type="button" class="sf-btn-pill" onclick="closeFreeBusy()">Got it</button></div>
-    </div>
-  </div>
-  <div id="panel-faculty" class="panel">
-    <h2 class="sr-only">Faculty Timetable</h2>
-    <div class="fac-top-row">
-      <div class="fac-hint">Select a faculty member to see when they are occupied.</div>
-      <div id="facCount" class="tt-count"></div>
-    </div>
-    <div id="facMailNote" class="tt-mail-note"></div>
-    <div class="sr">
-      <input id="facSearch" class="si" name="faculty" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search faculty&hellip;" oninput="renderFacultyTimetable()">
-    </div>
-    <div id="facultyList"></div>
-    <div id="facNoData"></div>
-  </div>
-  <div id="panel-students" class="panel">
-    <h2 class="sr-only">Classmates</h2>
-    <div class="card">
-      <details id="filterDetails">
-        <summary style="font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;min-height:36px;display:flex;align-items:center">Select students to highlight in rosters</summary>
-        <div style="margin-top:10px">
-          <div class="sr">
-            <input id="sIn" class="si" name="classmate" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search by name or roll&hellip;" oninput="fL()" onkeydown="if(event.key==='Enter'){var e=document.getElementById('stList').querySelector('.si2');if(e)e.click()}">
-            <button class="pill sm" onclick="selAll()">All</button>
-          </div>
-          <div class="sl" id="stList"></div>
-        </div>
-      </details>
-      <div class="sb" id="selBar" style="margin-top:8px">
-        <span id="selLbl">0 selected</span>
-        <button class="pill sm" onclick="clrAll()" style="margin-left:auto">Clear</button>
-        <div id="selBdg"></div>
-      </div>
-    </div>
-    <div class="card" id="RC">
-      <div class="pill-group" id="mainTabs">
-        <button class="pill sm" onclick="showTab('iv',this)">Trim IV</button>
-        <button class="pill sm active" onclick="showTab('v',this)">Trim V</button>
-        <button class="pill sm" onclick="showTab('vi',this)">Trim VI</button>
-        <button class="pill sm" onclick="showTab('matrix',this)">Matrix</button>
-      </div>
-      <div id="panel-iv" class="panel"></div>
-      <div id="panel-v" class="panel active"></div>
-      <div id="panel-vi" class="panel"></div>
-      <div id="panel-matrix" class="panel"></div>
-    </div>
-  </div>
-  <div id="panel-subjects" class="panel">
-    <h2 class="sr-only">All Subjects</h2>
-    <div class="card" id="RC2">
-      <div class="pill-group">
-        <button class="pill sm active" id="srtTrim" onclick="sSrt('trim',this)">By trim</button>
-        <button class="pill sm" id="srtCnt" onclick="sSrt('count',this)">By size</button>
-        <button class="pill sm" id="srtNm" onclick="sSrt('name',this)">A-Z</button>
-      </div>
-      <div id="subjResults"></div>
-    </div>
-  </div>
+  
   </main>
-  <footer class="app-footer" aria-label="Utilities">
-    <button type="button" class="sf-btn" onclick="openSuggestion()" aria-label="Open suggestion box">
-      <span class="sf-mail"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M270-400h81q5.57 0 10.78-2 5.22-2 10.22-7l189.83-190.56q9.08-9.13 13.63-20.78Q580-632 580-643t-4-22q-4-11-13-20l-36.8-37.19Q517-731 506-735.5t-23-4.5q-11 0-22 4t-20.18 13.14L249-532q-5 5-7 10.22-2 5.21-2 10.78v81q0 12.75 8.63 21.37Q257.25-400 270-400Zm250-243-37-37 37 37ZM300-460v-38l102-101 19 18 18 19-101 102h-38Zm121-121 18 19-37-37 19 18Zm14 181h255q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H495l-60 60ZM240-240 131-131q-14 14-32.5 6.34Q80-132.31 80-152v-668q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240Zm-26-60h606v-520H140v600l74-80Zm-74 0v-520 520Z"/></svg></span>
-      <span><span class="sf-ti">Suggestion Box</span><span class="sf-su">Drop in a note. We read every one.</span></span>
-      <span class="sf-arr">&#9662;</span>
-    </button>
-    <button class="dntc-btn" id="dontClickBtn" type="button" onclick="onDontClick()" aria-label="Do not click"><span class="dntc-dot"></span>Do not click</button>
-    <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-pressed="false" aria-label="Switch to dark mode"><svg class="msi th-sun" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M579-380.76q41-40.77 41-99Q620-538 579.24-579q-40.77-41-99-41Q422-620 381-579.24q-41 40.77-41 99Q340-422 380.76-381q40.77 41 99 41Q538-340 579-380.76ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32Q57.25-510 70-510h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H70Zm720 0q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H790ZM458.5-768.63Q450-777.25 450-790v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Zm0 720Q450-57.25 450-70v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM240-678l-57-56q-9-9-8.63-21.6.37-12.61 8.53-21.5 8.89-8.9 21.5-8.9 12.6 0 21.6 9l56 57q8 9 8 21t-8 20.5q-8 8.5-20.5 8.5t-21.5-8Zm494 495-56-57q-8-9-8-21.38 0-12.37 8.5-20.62 8.5-9 20.5-9t21 9l57 56q9 9 8.63 21.6-.37 12.61-8.53 21.5-8.89 8.9-21.5 8.9-12.6 0-21.6-9Zm-56-495q-9-9-9-21t9-21l56-57q9-9 21.6-8.63 12.61.37 21.5 8.53 8.9 8.89 8.9 21.5 0 12.6-9 21.6l-57 56q-8 8-20.36 8-12.37 0-21.64-8ZM182.9-182.9q-8.9-8.89-8.9-21.5 0-12.6 9-21.6l57-56q8.8-9 20.9-9 12.1 0 20.71 9 9.39 9 9.39 21t-9 21l-56 57q-9 9-21.6 8.63-12.61-.37-21.5-8.53ZM480-480Z"/></svg><svg class="msi th-moon" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-120q-150 0-255-105T120-480q0-135 79.5-229T408-830q20-5 34-1t22 15q8 10 7.5 25t-8.5 35q-9 23-14 47t-5 49q0 90 63 153t153 63q25 0 48.5-4.5T754-461q22-8 38-7t26 9q10 8 13 23t-2 36q-27 121-121 200.5T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.5 16.5T660-384q-115 0-195.5-80.5T384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg></button>
-  </footer>
-  <button type="button" class="love-link" onclick="openLove('footer')">Love this app? <span>Chip in</span> &#10084;&#65039;</button>
-  <div id="placedMetric" class="id-metric" aria-live="polite"></div>
+  
 </div>
+<div class="scrim" id="profileScrim" onclick="closeProfile()" aria-hidden="true"></div>
 <section class="love" id="love" role="dialog" aria-modal="false" aria-labelledby="loveTitle" hidden>
   <button type="button" class="love-x" onclick="dismissLove()" aria-label="Close">&#215;</button>
   <div class="love-step" data-step="rate">
@@ -1062,10 +1174,7 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
     <div class="love-actions"><button type="button" class="love-btn ghost" onclick="dismissLove()">Close</button></div>
   </div>
 </section>
-<div class="inst-btn" id="instBtn" style="display:none" role="button" tabindex="0" onclick="onInstallClick()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onInstallClick()}">
-  <svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M260-40q-24.75 0-42.37-17.63Q200-75.25 200-100v-760q0-24 18-42t42-18h438q24.75 0 42.38 17.62Q758-884.75 758-860v150q18 3 30 16.95 12 13.96 12 31.63V-587q0 19-12 33t-30 17v437q0 24.75-17.62 42.37Q722.75-40 698-40H260Zm0-60h438v-760H260v760Zm0 0v-760 760Zm231-232q5-2 10-7l113-113q9-9 9-21.5t-9-21.5q-9-9-21.5-9t-21.5 9l-61 61v-164q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v164l-61-61q-9-9-21-8.5t-21 9.5q-9 9-9 21.5t9 21.5l112 112q5 5 10.13 7 5.14 2 11 2 5.87 0 10.87-2Z"/></svg>
-  <span>Add to Home Screen</span>
-</div>
+<div class="inst-btn" id="instBtn" style="display:none" role="status"><span class="inst-tx">Add this app to your home screen</span><button type="button" class="snack-act" onclick="onInstallClick()">Install</button><button type="button" class="dntc-x" onclick="installDismissed=true;hideInstallBtn()" aria-label="Dismiss">&#215;</button></div>
 <div class="inst-overlay" id="instOverlay" role="dialog" aria-modal="true" aria-labelledby="instTitle" style="display:none" onclick="if(event.target===this)closeInstallGuide()">
   <div class="inst-modal">
     <div class="inst-hd">
@@ -1301,6 +1410,7 @@ function clearStudent() {
   renderFreeTogether();
   updateStudentClear();
   renderUpNext();
+  syncIdentity();
   input.focus();
 }
 function onStudentInput() {
@@ -1531,6 +1641,8 @@ function applySelectedStudent(s, autoSwitchTab) {
   sel={};so=[];ci=0;tog(s.name);
   updateStudentClear();
   renderUpNext();
+  syncIdentity();
+  closeProfile();
 }
 
 function selectStudentAuto(el) {
@@ -1877,7 +1989,7 @@ function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, su
     html += '</div>';
   }
   if (isPreview) {
-    html += '<div class="tt-ag-notice">Showing all classes &mdash; select your name above to see only yours.</div>';
+    html += '<div class="tt-ag-notice">Showing all classes &mdash; choose your name (top right) to see only yours.</div>';
   }
   agendaEl.innerHTML = html;
 }
@@ -1984,7 +2096,7 @@ function renderTimetable() {
         }
       }
     }
-    htmlW += '<div class="tt-gc tt-empty" style="grid-column:1 / span ' + (numTimesW + 1) + ';display:flex;align-items:center;justify-content:center;padding:16px 12px;text-align:center;color:var(--text-muted);font-size:12px">Showing all classes &mdash; select your name above to see only yours.</div>';
+    htmlW += '<div class="tt-gc tt-empty" style="grid-column:1 / span ' + (numTimesW + 1) + ';display:flex;align-items:center;justify-content:center;padding:16px 12px;text-align:center;color:var(--text-muted);font-size:12px">Showing all classes &mdash; choose your name (top right) to see only yours.</div>';
     gridEl.innerHTML = htmlW;
     return;
   }
@@ -2142,6 +2254,7 @@ function renderExams() {
   if (!el) return;
   var card = document.getElementById('examCard');
   if (card) card.style.display = EXAMS && EXAMS.length ? '' : 'none';
+  var te = document.getElementById('todayExam'); if (te) te.hidden = !(EXAMS && EXAMS.length);
   if (!EXAMS || !EXAMS.length) return;
   var mine = examTab === 'mine';
   var days = mine ? examMineOnly() : EXAMS;
@@ -2187,7 +2300,7 @@ function toggleExams(btn) {
     card.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
     btn.querySelector('.rt').classList.remove('open');
-    promptForName('Select <b>your name</b> in the box above to view the exam timetable.');
+    promptForName('Choose <b>your name</b> to see your exam timetable.');
     trackAnalytics('', '', '', 'exam_blocked_noname');
     return;
   }
@@ -2198,10 +2311,11 @@ function toggleExams(btn) {
 }
 
 function promptForName(msg) {
+  if (!document.querySelector('#panel-home.active')) openProfile();
   var prompt = document.getElementById('examPrompt');
   if (prompt) {
     prompt.hidden = false;
-    prompt.innerHTML = msg || 'Select <b>your name</b> in the box above to view the exam timetable.';
+    prompt.innerHTML = msg || 'Choose <b>your name</b> to see your exam timetable.';
     prompt.classList.remove('shake');
     void prompt.offsetWidth;
     prompt.classList.add('shake');
@@ -2233,7 +2347,7 @@ function toggleFree(btn) {
     card.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
     btn.querySelector('.rt').classList.remove('open');
-    promptForName('Select <b>your name</b> in the box above to use Free Together.');
+    promptForName('Choose <b>your name</b> to use Free Together.');
     return;
   }
   try { localStorage.setItem('freeSeen', '1'); } catch (e) {}
@@ -3484,7 +3598,10 @@ function openTabFromUrl() {
   var id = location.hash.slice(1) || 'home';
   if (['home','tt','faculty','food','students','subjects'].indexOf(id) < 0) id = 'home';
   var map = { home: 0, food: 1, tt: 2, faculty: 3, students: 4, subjects: 5 };
-  var btn = document.getElementById('mainNav').querySelectorAll('.pill')[map[id]];
+  var view = id === 'subjects' ? 'subjects' : null;
+  if (view) id = 'students';
+  var btn = document.querySelector('#mainNav [onclick*="\'' + id + '\'"]');
+  if (view) showPeopleView(view);
   if (!btn || btn.classList.contains('active')) return;
   window.__tabFromHistory = true;
   try { showMainTab(id, btn); } finally { window.__tabFromHistory = false; }
@@ -3497,6 +3614,9 @@ function showMainTab(id, btn) {
   for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); tabs[i].removeAttribute('aria-current'); }
   btn.classList.add('active');
   btn.setAttribute('aria-current', 'page');
+  document.body.setAttribute('data-tab', id);
+  var ttl = document.getElementById('appTitle'); if (ttl) ttl.textContent = TAB_TITLES[id] || '';
+  closeOverflow();
   ['home','tt','faculty','food','students','subjects'].forEach(function(pid) {
     var el = document.getElementById('panel-'+pid);
     if (el) el.classList.toggle('active', pid === id);
@@ -3507,6 +3627,7 @@ function showMainTab(id, btn) {
   }
   if (id === 'food') renderFoodMenu();
   if (id === 'subjects') rSu();
+  if (id === 'students' && peopleView === 'subjects') rSu();
   if (id === 'students') { lcount = Math.max(lcount, 40); rL(); }
   if (id === 'tt') renderTimetable();
   if (id === 'faculty') renderFacultyTimetable();
@@ -3573,7 +3694,7 @@ function renderFoodMenu() {
     }
     html += '</div></div>';
   } else {
-    var week = fm[foodRange] || {};
+    var week = fm[getMenuWeekForDate(getISTDate(foodRange === 'nextweek' ? 7 : 0))] || {};
     html += '<div class="tt-scroll"><div class="tt-grid fm-grid">';
     html += '<div class="tt-gh" style="min-width:64px">Day</div>';
     for (var m2 = 0; m2 < DATA.food_meals.length; m2++) {
@@ -4094,7 +4215,7 @@ window.addEventListener('load', function() {
   updateStudentClear();
   updateOfflineBanner();
   syncTtViewButtons();
-  bindHorizontalSwipe('panel-food', 'foodRangeNav', ['today','tomorrow','week1','week2'], function(){ return foodRange; }, setFoodRange);
+  bindHorizontalSwipe('panel-food', 'foodRangeNav', ['today','tomorrow','thisweek','nextweek'], function(){ return foodRange; }, setFoodRange);
   bindHorizontalSwipe('panel-tt', 'ttRangeNav', ['today','tomorrow','week','next'], function(){ return ttRange; }, setTimeRange);
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function(){});
@@ -4544,5 +4665,111 @@ function closeInstallGuide() {
   document.getElementById('instOverlay').style.display = 'none';
   document.body.classList.remove('modal-open');
 }
+
+/* ── App shell: top app bar, overflow menu, profile sheet, People views ── */
+var TAB_TITLES = { home: 'Today', tt: 'Classes', food: 'Food', faculty: 'Faculty', students: 'People', subjects: 'People' };
+var peopleView = 'classmates';
+
+function initialsOf(name) {
+  var p = String(name || '').trim().split(/\s+/);
+  return ((p[0] || '').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
+}
+function syncIdentity() {
+  var has = !!selectedStudent;
+  document.body.classList.toggle('has-student', has);
+  var av = document.getElementById('avatarTxt'), btn = document.getElementById('avatarBtn');
+  if (av && has) av.textContent = initialsOf(selectedStudent.name);
+  else if (av && !av.querySelector('svg')) av.innerHTML = '<svg class="msi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-240v-32q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v32q0 33-23.5 56.5T720-160H240q-33 0-56.5-23.5T160-240Z"/></svg>';
+  if (btn) btn.setAttribute('aria-label', has ? 'You: ' + selectedStudent.name + '. Open profile' : 'Choose your name');
+}
+function openProfile() {
+  closeOverflow();
+  document.body.classList.add('profile-open', 'modal-open');
+  setTimeout(function () {
+    var i = document.getElementById('studentSelect');
+    if (i && !selectedStudent) i.focus();
+  }, 60);
+}
+function closeProfile() {
+  if (!document.body.classList.contains('profile-open')) return;
+  document.body.classList.remove('profile-open', 'modal-open');
+  var dd = document.getElementById('studentDropdown');
+  if (dd) dd.classList.remove('open');
+}
+
+function syncThemeMenu() {
+  var m = window.themeMode ? window.themeMode() : 'system';
+  var items = document.querySelectorAll('#overflowMenu [data-mode]');
+  for (var i = 0; i < items.length; i++) items[i].setAttribute('aria-checked', items[i].getAttribute('data-mode') === m ? 'true' : 'false');
+}
+function toggleOverflow(e) {
+  var m = document.getElementById('overflowMenu');
+  if (!m) return;
+  if (m.hidden) {
+    syncThemeMenu();
+    var inst = document.getElementById('menuInstall');
+    if (inst) inst.hidden = alreadyInstalled();
+    m.hidden = false;
+    document.getElementById('overflowBtn').setAttribute('aria-expanded', 'true');
+    var first = m.querySelector('.menu-item');
+    if (first && (!e || e.detail === 0)) first.focus({ preventScroll: true });
+  } else closeOverflow();
+}
+function closeOverflow() {
+  var m = document.getElementById('overflowMenu');
+  if (!m || m.hidden) return;
+  m.hidden = true;
+  var b = document.getElementById('overflowBtn');
+  if (b) b.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', function (e) {
+  var m = document.getElementById('overflowMenu');
+  if (m && !m.hidden && !e.target.closest('#overflowMenu') && !e.target.closest('#overflowBtn')) closeOverflow();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var m = document.getElementById('overflowMenu');
+  if (m && !m.hidden) { closeOverflow(); document.getElementById('overflowBtn').focus(); return; }
+  if (document.body.classList.contains('profile-open')) { closeProfile(); document.getElementById('avatarBtn').focus(); }
+});
+
+function showPeopleView(v) {
+  peopleView = v;
+  var tabs = document.querySelectorAll('.ptab');
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i].getAttribute('data-v') === v;
+    tabs[i].classList.toggle('active', on);
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var views = document.querySelectorAll('.pview');
+  for (var j = 0; j < views.length; j++) views[j].hidden = views[j].getAttribute('data-v') !== v;
+  if (v === 'subjects') rSu();
+  if (v === 'free') {
+    var card = document.getElementById('freeCard');
+    if (card && !card.classList.contains('open')) {
+      var hd = card.querySelector('.exam-hd');
+      if (hd && selectedStudent) hd.click();
+      else if (!selectedStudent) promptForName('Choose <b>your name</b> to use Free Together.');
+    }
+  }
+}
+function goExams() {
+  goMainTab('tt');
+  var c = document.getElementById('examCard');
+  if (!c) return;
+  if (!c.classList.contains('open')) { var hd = c.querySelector('.exam-hd'); if (hd) hd.click(); }
+  setTimeout(function () { c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+}
+
+/* Top app bar picks up a container colour once content scrolls under it (M3 "on scroll" state) */
+(function () {
+  var bar = document.getElementById('topBar');
+  if (!bar) return;
+  function upd() { bar.classList.toggle('scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', upd, { passive: true });
+  upd();
+})();
+syncIdentity();
+
 </script></body>
 </html>

@@ -1,7 +1,9 @@
-// Generates the Material 3 colour tokens used in index.html: one accent, warm near-neutral surfaces.
-// Usage: npm i @material/material-color-utilities esbuild && npx esbuild tools/gen-scheme.mjs --bundle --platform=node --format=esm --outfile=/tmp/g.mjs
+// Generates the Material 3 colour tokens embedded in index.html (:root and html[data-theme=dark]).
+// Usage: npm i @material/material-color-utilities esbuild
+//        npx esbuild tools/gen-scheme.mjs --bundle --platform=node --format=esm --outfile=/tmp/g.mjs
 //        node /tmp/g.mjs <accent> <accentChroma> <neutralHex> <neutralChroma> <tertiaryChroma>
-// Current theme: node /tmp/g.mjs '#c96442' 44 '#f0eee6' 4 16
+// Current theme (Amber): node /tmp/g.mjs '#9a6a1f' 40 '#9a6a1f' 4 24
+// Output is JSON {light, dark}; paste the --md-sys-color-* values into the token blocks in index.html.
 import {argbFromHex,hexFromArgb,Hct,DynamicScheme,Variant,TonalPalette,MaterialDynamicColors as M,Blend} from '@material/material-color-utilities';
 const seed=process.argv[2]; const pc=+(process.argv[3]||40); const nHex=process.argv[4]; const nc=+(process.argv[5]||2);
 const roles=['primary','onPrimary','primaryContainer','onPrimaryContainer','secondary','onSecondary','secondaryContainer','onSecondaryContainer','tertiary','onTertiary','tertiaryContainer','onTertiaryContainer','error','onError','errorContainer','onErrorContainer','surface','onSurface','surfaceVariant','onSurfaceVariant','surfaceDim','surfaceBright','surfaceContainerLowest','surfaceContainerLow','surfaceContainer','surfaceContainerHigh','surfaceContainerHighest','outline','outlineVariant','inverseSurface','inverseOnSurface','inversePrimary','scrim','shadow','surfaceTint'];
