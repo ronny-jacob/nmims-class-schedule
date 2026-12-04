@@ -3472,7 +3472,7 @@ function rMx(){
   if(n>15){p.innerHTML=exp+'<div class="empty">Select 15 or fewer students to display the matrix.</div>';return;}
   var cnt=[];for(var i=0;i<n;i++){cnt.push([]);for(var j=0;j<n;j++)cnt[i].push(0);}
   var tr=['iv','v','vi'];
-  for(var t=0;t<tr.length;t++){var a=CLASSES[tr[t]];
+  for(var t=0;t<tr.length;t++){var a=CLASSES[tr[t]]||[];
     for(var ci2=0;ci2<a.length;ci2++){var ic=[];
       for(var si=0;si<n;si++){for(var ss2=0;ss2<a[ci2].students.length;ss2++){
         if(a[ci2].students[ss2]===so[si]){ic.push(si);break;}}}
