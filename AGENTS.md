@@ -128,7 +128,7 @@ The owner decides. You recommend, plainly, with the trade-off. If a request conf
 
 | Destination | `showMainTab` id | Deep link | Contains |
 |---|---|---|---|
-| **Today** | `home` | (none) | Up next hero (current/next class, with the class after it), next or current meal, **portal chips: Check attendance (SAP), FMS Portal, Student Portal**, **Exam timetable** chip (only when exams are published), wall of love, Send feedback · Chip in. With no name chosen, the name search shows inline at the top. |
+| **Today** | `home` | (none) | Up next hero (current/next class, with the class after it), next or current meal, **"Search a friend's timetable" bar** (opens Classes with the person search ready), **portal chips: Check attendance (SAP), FMS Portal, Student Portal**, **Exam timetable** chip (only when exams are published), wall of love, Send feedback · Chip in. With no name chosen, the name search shows inline at the top. |
 | **Classes** | `tt` | `#tt` (`#free` opens Free together) | **Person chip** (whose timetable: you by default; search anyone; "Back to my timetable"), **Timetable / Free together** switch. Timetable: range buttons (Today / Tomorrow / This week / Next week), day header, agenda cards or grid, exam card, "updated" note, and "Compare free time with X" while viewing someone. Free together: you plus friends, ranges, free-time grid. **Cards/Grid switch lives in the top bar**, only on this tab's Timetable view. |
 | **Food** | `food` | `#food` | Today / Tomorrow / This week / Next week. A day view lists meals; a week view shows a grid. "This/Next week" map to the mess's alternating `week1`/`week2` menus through `getMenuWeekForDate()`. |
 | **Faculty** | `faculty` | `#faculty` | Search, an expandable list of faculty, and a This/Next week grid per person. |
@@ -171,7 +171,7 @@ Every change is checked against these. "Taps" counts from opening the app with a
 | 9 | Exams | Seasonal | Today exam chip → Classes exam card | **1 tap** while exams are published |
 | 10 | First run: find my name | Once | Today search → pick | **1 search** and works without instructions |
 | 11 | Theme, feedback, install, support | Rare | ⋮ | **2 taps** |
-| 12 | What does my friend have today / this week? | Often | Classes → person chip → type → pick (or a person sheet → View timetable) | **2 taps** + typing; one tap back to mine; never changes who I am |
+| 12 | What does my friend have today / this week? | Often | Today → "Search a friend's timetable" (or Classes → person chip) → type → pick; or a person sheet → View timetable | **2 taps** + typing; one tap back to mine; never changes who I am |
 
 Any change must keep CUJs 1–3 at their success bar. A change that worsens any bar needs the owner's approval and a decision-log entry.
 
@@ -459,6 +459,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `select` | Student picks their name | `from:search\|recent\|free` |
 | `search` / `search_none` | Name search (after 0.9s) | `q:<text>;matches:<n>`. `search_none` means a student may be missing from the roster |
 | `view_tt` | Looking at someone else's timetable | `person:<roll> <name>;from:picker\|person` (who looks up whom) |
+| `friend_tt_open` | "Search a friend's timetable" on Today | `from:today` |
 | `free_from_view` | "Compare free time with X" | `friend:<roll> <name>` |
 | `free` / `free_remove` | Free together friend added or removed | `friend:<roll> <name>;group:<size>` (the friendship chart) |
 | `person` / `person_mail` | Person sheet opened / "Send email" tapped | `person:<roll> <name>` |
@@ -545,7 +546,7 @@ At the start of each term, check usage and data correctness:
 | Subjects in OKLCH with evenly spaced hues | The old HSL hues didn't look equally bright and had near-duplicates (two blues, two reds). |
 | Identity behind the avatar | It's set once, so it shouldn't take two-thirds of every screen. |
 | Five destinations; Subjects inside People | M3 navigation limit. |
-| Classes shows anyone's timetable; Free together lives in Classes (2026-12-05) | Owner feedback: students check friends' timetables often, and use Free together while checking their own week. Your own name stays the saved default; viewing someone else is temporary (refresh returns to yours) and never changes Today or analytics attribution. Free together left People so it has one home. |
+| Classes shows anyone's timetable; Free together lives in Classes (2026-12-05) | Owner feedback: students check friends' timetables often, and use Free together while checking their own week. A friend search sits on Today too; Free together does not, because it's used from Classes, where it's one tap. Your own name stays the saved default; viewing someone else is temporary (refresh returns to yours) and never changes Today or analytics attribution. Free together left People so it has one home. |
 | Food "This/Next week" | Students think in dates, not the mess's Week 1/Week 2 cycle. |
 | Theme: System / Light / Dark in ⋮ | The old toggle had no way back to following the phone's own setting. |
 | Multiple palettes follow §4.6 | Palettes are token sets only, so every screen stays consistent and dark mode keeps working. |
