@@ -775,6 +775,14 @@ main{scroll-margin-top:84px}
 .love-qr img{width:132px;height:132px;padding:8px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);flex-shrink:0}
 .love-qr p{font-size:13px;line-height:1.45;color:var(--text-muted)}
 .love-qr p b{color:var(--ink)}
+.love-alt{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--surface-2);font-size:12.5px;line-height:1.45;color:var(--text-muted)}
+.love-alt[hidden]{display:none}
+.love-alt-row{display:flex;gap:12px;align-items:center}
+.love-alt-row img{width:92px;height:92px;padding:6px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);flex-shrink:0}
+.love-alt-actions{display:flex;gap:8px}
+.love-alt-actions .love-btn{min-height:44px;font-size:13px;padding:0 12px}
+.love-alt-trigger{width:100%;min-height:44px;padding:6px 10px;border:none;border-radius:10px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;text-align:center;transition:background-color .12s,color .12s}
+@media(hover:hover){.love-alt-trigger:hover{background:var(--surface-2);color:var(--ink)}}
 .love-fine{margin-top:12px;font-size:11.5px;color:var(--text-muted);text-align:center}
 .love-copy{border:none;background:none;padding:2px 4px;border-radius:6px;color:var(--text);font-weight:600;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .love-actions{margin-top:14px}
@@ -4921,18 +4929,41 @@ function renderLovePay() {
   var dis = amt ? 'false' : 'true';
   var label = amt ? '₹' + amt.toLocaleString('en-IN') : '';
   var dev = loveDevice(), q = amt ? loveUpiQuery(amt) : '';
+  var altBox = '<div class="love-alt" id="loveAltQr" role="status" aria-live="polite" hidden>' +
+    '<div class="love-alt-row"><img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="92" height="92" loading="lazy" decoding="async">' +
+    '<div><b style="color:var(--ink)">UPI ID copied!</b><br>PhonePe blocks direct links to personal UPI IDs. Open PhonePe and paste <b translate="no">' + LOVE_UPI + '</b>, or save &amp; scan this QR' + (amt ? ' for <b>' + label + '</b>' : '') + '.</div></div>' +
+    '<div class="love-alt-actions">' +
+      '<a class="love-btn ghost" href="upi-qr.png" download="ronny-upi-qr.png">Save QR</a>' +
+      '<button type="button" class="love-btn" onclick="lovePaid(event,\'phonepe_manual\')">Done, I paid' + (label ? ' ' + label : '') + '</button>' +
+    '</div></div>';
   if (dev === 'android') {
-    box.innerHTML = '<a class="love-btn" aria-disabled="' + dis + '" href="' + (amt ? 'upi://pay?' + q : '#') + '" onclick="return lovePaid(event,\'upi\')">' + (amt ? 'Pay ' + label + ' via UPI' : 'Enter an amount to pay') + '</a>';
+    box.innerHTML = '<a class="love-btn" aria-disabled="' + dis + '" href="' + (amt ? 'upi://pay?' + q : '#') + '" onclick="return lovePaid(event,\'upi\')">' + (amt ? 'Pay ' + label + ' via UPI' : 'Enter an amount to pay') + '</a>' +
+      (amt ? '<button type="button" class="love-alt-trigger" onclick="lovePhonePeFallback()">Using PhonePe? Copy UPI ID &amp; QR instead</button>' + altBox : '');
   } else if (dev === 'ios') {
     box.innerHTML = (amt ? '' : '<a class="love-btn" aria-disabled="true" href="#">Enter an amount to pay</a>') +
       (amt ? '<div class="love-pay-row">' +
         '<a class="love-btn" href="gpay://upi/pay?' + q + '" onclick="return lovePaid(event,\'gpay\')">GPay</a>' +
-        '<a class="love-btn" href="phonepe://pay?' + q + '" onclick="return lovePaid(event,\'phonepe\')">PhonePe</a>' +
-        '<a class="love-btn" href="paytmmp://pay?' + q + '" onclick="return lovePaid(event,\'paytm\')">Paytm</a></div>' : '');
+        '<a class="love-btn" href="paytmmp://pay?' + q + '" onclick="return lovePaid(event,\'paytm\')">Paytm</a>' +
+        '<button type="button" class="love-btn ghost" onclick="lovePhonePeFallback()">PhonePe</button></div>' + altBox : '');
   } else {
-    box.innerHTML = '<div class="love-qr"><img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="132" height="132"><p>Scan with any UPI app on your phone' + (amt ? ' and enter <b>' + label + '</b>' : '') + '.<br>Or pay to <b>' + LOVE_UPI + '</b>.</p></div>' +
+    box.innerHTML = '<div class="love-qr"><img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="132" height="132" loading="lazy" decoding="async"><p>Scan with any UPI app on your phone' + (amt ? ' and enter <b>' + label + '</b>' : '') + '.<br>Or pay to <b translate="no">' + LOVE_UPI + '</b>.</p></div>' +
       '<button type="button" class="love-btn" aria-disabled="' + dis + '" onclick="lovePaid(event,\'qr\')">' + (amt ? 'Done, I paid ' + label : 'Enter an amount') + '</button>';
   }
+}
+function lovePhonePeFallback() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(LOVE_UPI).catch(function(){});
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = LOVE_UPI;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (er) {}
+    ta.remove();
+  }
+  var alt = document.getElementById('loveAltQr');
+  if (alt) alt.hidden = false;
+  loveTrack('love_phonepe_fallback', String(loveAmount() || ''));
 }
 function lovePaid(e, via) {
   if (!loveAmount()) { if (e) e.preventDefault(); return false; }
