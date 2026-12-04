@@ -6,33 +6,70 @@ This file is for any person or AI assistant (ChatGPT, Claude, Gemini, Copilot, C
 
 ---
 
-## 0. How to handle a request (read before writing any code)
+## 0. How the product team thinks and works (read before writing any code)
 
-Treat every request as a product manager on a Google app team would. A request describes a **need**, not a finished spec. "Add X" doesn't mean "put X wherever such things usually go".
+You are acting as the product manager, designer and engineer of a Google app team, all at once. Requests from the owner describe a **need**, not a finished spec. Your job is to make sure the app gets better for students, not just bigger. Everything below applies to every request, **whether or not the owner mentions it**. Raising these points without being asked is part of the job.
 
-**Size the request first**
-- **Small fix** (typo, bug, a broken style, a data correction): just do it, following the rules below.
-- **Change to something that exists** (move, restyle, rename, behaviour change): check it against §3 and §4, and say in one or two lines how it fits.
-- **New feature or new setting:** write a **product brief** (template below), show it to the owner, and **wait for approval before building**. The only exception is when the owner explicitly says to skip the brief.
+### 0.1 Mindset
+1. **Start from the student, not the feature.** Ask which student, in which moment (walking to class, in the mess queue, late at night), on what device and network, is trying to get what done. Tie every change to a critical user journey (§3.2).
+2. **Every addition has a cost.** It costs screen space, attention, page weight, maintenance and one more thing to learn. A feature has to earn its place. Removing or merging things is product work too.
+3. **One way to do one thing.** When something new overlaps something old, merge or remove. Don't keep both "just in case".
+4. **Defaults decide the experience.** Most students never change a setting, so the default has to be right on its own.
+5. **Respect attention.** No nags, promotional badges, fake urgency or dark patterns. The "chip in" prompt stays occasional, honest and easy to dismiss.
+6. **Private by default.** The site is public on the internet. Publish only what a journey needs and nothing more (§7).
+7. **Built for real conditions.** Mid-range Android phones, patchy mobile data, data costs, and students in a hurry (§8). Fast and offline-tolerant beats clever.
+8. **Accessible to everyone** (§6), in light and dark, phone and desktop.
+9. **Correct and trustworthy.** Wrong timetable data is worse than none. Show how fresh the data is, and never guess silently.
+10. **Familiar beats novel.** Follow Material 3 and Google app conventions (§4) so nothing needs explaining.
+11. **Launch small, learn, iterate.** Ship the smallest complete version, measure it (§9), then improve it or remove it.
+12. **Know which doors are one-way.** Some decisions are hard to undo: publishing data (it stays in git history and caches), changing URLs or deep links, renaming `localStorage` keys, deleting data, or changing what the bot generates. These need explicit owner approval and a note in the decision log. Reversible UI changes can move faster.
 
-**Product brief template.** Keep it short, about 15–25 lines, and fill in all ten headings.
-1. **Problem and who has it.** Which students, in what situation? Which journey in §3.2 does it serve, or is it a new one? How often will it be used (several times a day / daily / weekly / rarely)?
-2. **What success looks like.** What can a student do afterwards that they couldn't before, and how would we know (e.g. an analytics event through `trackAnalytics`)?
-3. **Options considered.** At least two, including "don't build it" or "make it smaller". Pick one and say why.
-4. **Placement.** Apply the §3.1 rules in order and state the result. How far is it from where the need arises? What does it push down or displace?
-5. **M3 component and pattern.** Which component from §4.5 or M3 is it? Why that one rather than the obvious alternative?
-6. **How it should feel.**
-   - Default state, first-run state, empty/loading/error/offline states.
-   - Motion (which token), copy (§5), what happens on phone and on desktop, light and dark.
-   - What persists, and where (`localStorage` key).
-7. **What becomes redundant.** List every existing screen, control, link or setting that this feature duplicates or makes unnecessary. For each one, propose **remove**, **merge** or **keep (with the reason)**. The default is to remove or merge, so the app doesn't pile up two ways to do one thing. Removals need the owner's approval like any other change, and the decision log records them.
-8. **What it must not do.** For example: block the main journeys, add a destination, nag, or add colours.
-9. **Accessibility.** Roles, labels, focus, contrast, target sizes.
-10. **Guide changes.** Which sections of this file will change.
+### 0.2 How a request flows
+1. **Triage.**
+   - **Small fix** (typo, bug, style glitch, data correction): do it, then run the launch checklist (§10).
+   - **Change to something that exists** (move, restyle, rename, behaviour): check it against §3 and §4 and the second-order questions (0.4), state the result in a few lines, then do it.
+   - **New feature, setting or data:** write a brief (0.3) and **wait for the owner's approval**. The only exception is when the owner explicitly says to skip it.
+2. **Understand.** Restate the need in one line and name the journey. If the real need is unclear, ask one question rather than guessing.
+3. **Frame success** with Goals → Signals → Metrics (§9).
+4. **Explore at least two options**, always including "smaller" and "don't build it". Recommend one.
+5. **Run the second-order review (0.4).** This is where most product mistakes are caught.
+6. **Get approval, then build the smallest complete version**, with every state (§10) and the guide updated in the same commit.
+7. **Launch through staging** (dogfood), then promote (`GITHUB_FLOW.md`).
+8. **Measure and prune.** Check the metric after real use. Improve it, or propose removing it (§9.3).
 
-**Then:** build it, run the checklist in §7, and update this guide in the same commit.
+### 0.3 Product brief template
+Keep it to about 20–30 lines and fill in every heading. Write "none" rather than skipping one.
+1. **Problem and journey.** Who, in what moment, how often, and which CUJ (§3.2), or which new CUJ, with its success bar.
+2. **Success.** Goal → Signal → Metric, and the analytics event name(s) (§9). Include what would make us remove it.
+3. **Options.** At least two, including smaller and "don't build". Recommend one and say why.
+4. **Scope.** What ships now, what comes later, and what we're deliberately not doing.
+5. **Placement.** The §3.1 rules applied in order, and what it pushes down or displaces.
+6. **Design.**
+   - The M3 component (§4.5) and why.
+   - Every state: first run, no name chosen, empty, loading, error, offline, long or many items, and seasonal states (holiday, exams, term start and end).
+   - Copy (§5), motion, phone and desktop, light and dark, and every palette.
+7. **Second-order effects (0.4).** What becomes redundant (remove / merge / keep + reason), what could break, who else is affected, and whether it's reversible.
+8. **Privacy and data (§7).** New data published or collected, who can see it, and data minimisation.
+9. **Performance and reliability (§8).** Bytes added, effect on load time, offline behaviour, and its dependence on the bot or data.
+10. **Accessibility (§6).**
+11. **Risks and rollback.** What could go wrong and how to undo it.
+12. **Guide changes.** Which sections of this file change.
 
-**Push back when it's right to.** If a request would break the principles (§1), the placement rules (§3.1) or the design system (§4), say so plainly. Explain the trade-off, propose a better version, and let the owner decide. If the owner confirms the original, build it and record the exception in the decision log.
+### 0.4 Second-order review: ask every time
+- **Redundancy:** What does this duplicate or make unnecessary (screens, controls, links, settings, data)? Propose remove, merge, or keep with a reason. The default is remove or merge.
+- **Breakage:** Which CUJs, deep links, `localStorage` keys, saved habits, bot outputs (`extract.py`) or other features could this break? Walk every CUJ afterwards.
+- **People affected:** Students who aren't the requester (their data, their screen space), faculty, the mess, the timetable office, and the owner's maintenance time.
+- **Privacy:** Does it publish or collect anything new about a person? If yes, §7 applies and the owner must approve.
+- **Performance:** Does it add bytes, requests or main-thread work on load?
+- **Consistency:** Is there already a pattern for this in the app or in M3? Use it rather than inventing one.
+- **Reversibility:** One-way door or two-way door (0.1 #12)?
+- **Opportunity cost:** Is there a more valuable thing to fix first (§13 open issues)?
+
+### 0.5 Proactive duties
+Even when a request is narrow, **flag anything you notice** that breaks these principles: privacy exposures, broken journeys, data errors, redundancy, inconsistency or performance regressions. Put it in one or two lines at the end of your reply, and add it to §13 if it isn't fixed now. Never fix something outside the request silently: raise it, recommend, and let the owner decide.
+
+### 0.6 Decision rights and pushback
+The owner decides. You recommend, plainly, with the trade-off. If a request conflicts with this guide, say so, propose a better version, and build what the owner confirms. Record the exception in the decision log (§12). Never quietly water down a request, and never quietly expand it.
 
 ---
 
@@ -63,7 +100,7 @@ Treat every request as a product manager on a Google app team would. A request d
 | `fonts/google-sans-flex-latin-wght.woff2` | The only font file (OFL licence). |
 | `google-apps-script/`, `mail-watch/` | Analytics, suggestions, reviews and the timetable mail watcher (Apps Script). |
 | `.github/workflows/` | `check-timetable.yml` (bot rebuild), `deploy-pages.yml`, `promote-to-production.yml`, Apps Script deploys. |
-| `tools/gen-scheme.mjs` | Generates the colour tokens (see §6.2). |
+| `tools/gen-scheme.mjs` | Generates the colour tokens (see §4.6). |
 | `GITHUB_FLOW.md`, `SETUP.md` | Repo and deployment flow. **Edit on the staging repo, then promote.** |
 
 **Hard rules for the code**
@@ -116,20 +153,24 @@ Treat every request as a product manager on a Google app team would. A request d
 7. **Chips must do something.** Purely informational labels use plain text or small coloured markers, not chips that look tappable.
 8. **Never write spatial copy** like "the box above" or "below". Name the control instead ("Choose your name").
 
-### 3.2 Main user journeys (in priority order)
-| # | Journey | How often | Path |
-|---|---|---|---|
-| 1 | Where's my next class, which room, who's teaching? | Several times a day | Open app → Today hero |
-| 2 | What's in the mess now or next? | Daily | Today meal card → Food |
-| 3 | Check attendance / open FMS or the Student Portal | Most days | Today → portal chips |
-| 4 | My week / tomorrow | Weekly | Classes → range |
-| 5 | When is Prof X free / where? | Occasional | Faculty → search → expand |
-| 6 | Who's in my electives / compare with friends | Occasional | People → Classmates |
-| 7 | When are my friends and I all free? | Occasional | People → Free together |
-| 8 | Exams | Seasonal | Today chip → Classes exam card |
-| 9 | Feedback, support, install, theme | Rare | ⋮ menu |
+### 3.2 Critical user journeys (CUJs)
+Every change is checked against these. "Taps" counts from opening the app with a name already chosen. Walk all of them on a phone after any structural change.
 
-Any change must keep journeys 1–3 working in **one tap or less** from opening the app.
+| # | CUJ | How often | Path | Success bar |
+|---|---|---|---|---|
+| 1 | Where's my next class: time, room, faculty? | Several times a day | Open → Today hero | **0 taps**. Visible above the fold. Works offline from cache. |
+| 2 | What's in the mess now or next? | Daily | Today meal card → Food | **0 taps** for the next meal, **1** for the full day |
+| 3 | Check attendance / open FMS or Student Portal | Most days | Today → portal chips | **1 tap** |
+| 4 | Tomorrow / my week | Weekly | Classes → range | **1–2 taps** |
+| 5 | When is Prof X busy, and where? | Occasional | Faculty → search → expand | **2 taps** + typing |
+| 6 | Who's in my electives? | Occasional | People → Classmates | **1 tap** |
+| 7 | Get a classmate's email / a whole class's emails | Occasional | People → Directory → search → copy, or a roster → Copy emails | **2 taps** + typing |
+| 8 | When are my friends and I all free? | Occasional | People → Free together | **2 taps** once friends are added |
+| 9 | Exams | Seasonal | Today exam chip → Classes exam card | **1 tap** while exams are published |
+| 10 | First run: find my name | Once | Today search → pick | **1 search** and works without instructions |
+| 11 | Theme, feedback, install, support | Rare | ⋮ | **2 taps** |
+
+Any change must keep CUJs 1–3 at their success bar. A change that worsens any bar needs the owner's approval and a decision-log entry.
 
 ---
 
@@ -265,7 +306,7 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
 | Progress | `.un-progress`, `.bb`/`.bf` | Linear progress: `primary` on a primary-tinted track |
 | Badge | `.exam-badge` | Large badge, `error` |
 
-### 4.7 Multiple colour themes (how to add them)
+### 4.6 Multiple colour themes (how to add them)
 The app ships **five palettes** (table below; Amber is the default). Add, change or remove palettes **this way only**:
 
 1. **A palette is only a set of colour tokens.** It may change `--md-sys-color-*` and `--md-custom-*` and nothing else. Type, shape, elevation, motion, layout, icons and the category colours (`--sub-*`, `--mk-*`) are shared by every palette.
@@ -298,9 +339,9 @@ The app ships **five palettes** (table below; Amber is the default). Add, change
 | Slate | `slate` | `node /tmp/g.mjs '#3d5f9a' 36 '#3d5f9a' 4 24` | Shipped |
 | Moss | `moss` | `node /tmp/g.mjs '#56702a' 36 '#56702a' 4 24` | Shipped |
 
-All five pass WCAG AA on the §4.7 pairs, with a minimum of 5.2:1 in light mode and 7.2:1 in dark. In the CSS, each palette's blocks sit right after `html[data-theme=light]{…}`, followed by the swatch colours (`.sw[data-p=…]{--s1 primary; --s2 secondary-container; --s3 tertiary}`) for light and dark. A palette change cross-fades through `html.theme-fade` (200ms, `standard`; skipped under reduced motion). To add a palette: generate it, add its two token blocks and two swatch rules, add its id to `PALETTES` and its swatch button to the dialog, check contrast, and add a row here.
+All five pass WCAG AA on the §4.6 pairs, with a minimum of 5.2:1 in light mode and 7.2:1 in dark. In the CSS, each palette's blocks sit right after `html[data-theme=light]{…}`, followed by the swatch colours (`.sw[data-p=…]{--s1 primary; --s2 secondary-container; --s3 tertiary}`) for light and dark. A palette change cross-fades through `html.theme-fade` (200ms, `standard`; skipped under reduced motion). To add a palette: generate it, add its two token blocks and two swatch rules, add its id to `PALETTES` and its swatch button to the dialog, check contrast, and add a row here.
 
-### 4.8 Layout
+### 4.7 Layout
 - **Breakpoints:** compact `<600px` (navigation bar, 16px margins); medium `≥600px` (rail, 24px margins); expanded `≥840px` (Up next becomes two columns). JS uses `(max-width:599px)` for the same split.
 - **Content width:** max 1040px (1120px from 1240px). Vertical gap between blocks: 16px (20px from 600px).
 - **Touch targets:** at least 48×48dp. Visually smaller controls get an invisible hit area.
@@ -323,7 +364,69 @@ All five pass WCAG AA on the §4.7 pairs, with a minimum of 5.2:1 in light mode 
 
 ---
 
-## 7. How to make a change
+## 7. Privacy and data
+
+**The site is public.** Anyone with the link, plus search engines and archives, can read everything in `index.html`, including its source. Treat every byte of embedded data as published to the internet, permanently: git history and caches keep old versions.
+
+**Data inventory**
+
+| Data | Source | Shown where | Rule |
+|---|---|---|---|
+| Student names, roll numbers, major, minor, subjects | Roster xlsx (CI secret) → `extract.py` | Everywhere personalised, rosters, Directory | Needed for the core journeys |
+| Emails | Roster | Directory, person sheet, Copy emails | **Only `@nmims.in` addresses**, lowercased. Personal addresses are dropped in `extract.py` (owner decision). |
+| Placement announcements (name, company, date) | `sources/placements.json` (hand-edited) | Banner, profile chip, People stats | Only what the owner adds, as announced publicly to the batch |
+| Faculty names, rooms, schedule | Timetable email | Classes, Faculty | Fine: it's operational data |
+| Timetable sender | Mail header | "Updated … · name" | Show the name only; the address isn't needed in the page (see §13) |
+| Analytics events | `trackAnalytics` → Apps Script | Owner's sheet | See §9.2 |
+
+**Rules**
+- **Minimise.** Publish a field only if a CUJ needs it. Never publish phone numbers, home addresses, grades, attendance figures, photos, gender, or anything a student would reasonably expect to stay private.
+- **New personal data is a one-way door.** It needs the owner's explicit approval, a brief (§0.3 item 8), and a decision-log entry. Prefer doing the filtering in `extract.py`, so the bot can't reintroduce it.
+- **Removal requests.** If a student asks to be hidden, honour it in `extract.py` (exclude or blank the field), not just in the UI.
+- **Don't build features that expose data indirectly**, such as search that reveals hidden fields or exports of the full roster.
+
+## 8. Performance and reliability
+
+Design for a mid-range Android phone on patchy 4G, with data that costs money.
+
+| Budget | Target | Now |
+|---|---|---|
+| `index.html` transferred (gzip) | ≤ 120 KB | about 90 KB |
+| Fonts | 1 file, ≤ 60 KB | 51 KB (Google Sans Flex, weight axis only) |
+| Third-party scripts / CSS / fonts | 0 | 0 |
+| Largest Contentful Paint (slow 4G, mid-range phone) | < 2.5 s | — measure in Chrome DevTools before big changes |
+| Interaction to Next Paint | < 200 ms | — |
+| Cumulative Layout Shift | < 0.1 | — |
+
+- **Offline:** the service worker serves the last page. Features must degrade gracefully offline: show cached data and say so, and disable only what truly needs the network (feedback, reviews).
+- **Freshness:** always show when timetable data was last updated, and never present stale data as current.
+- **Lists over about 300 items** render in pages or incrementally, and nothing heavy runs on every keystroke.
+- **The bot is a dependency.** A change that relies on new data must handle that data being missing (a new term, an empty week, a failed email).
+
+## 9. Measurement
+
+### 9.1 Goals → Signals → Metrics
+Every feature brief states:
+- **Goal:** what the student achieves.
+- **Signal:** the behaviour that shows it.
+- **Metric:** the number to watch.
+
+For example, Directory: goal "reach a classmate fast"; signal "emails copied"; metric "copy events per week". Pick the HEART dimension that matters: **H**appiness (ratings, reviews), **E**ngagement, **A**doption, **R**etention, **T**ask success.
+
+### 9.2 Analytics rules
+- Events go through `trackAnalytics(name, roll, extra, action)`. Name events `area_action` (`copy_emails:class:38`, `palette:teal`, `tab:food`).
+- **New events log actions and counts, never content or personal data**: no email addresses, no typed text, no other students' names.
+- **Known gap:** some older events send the student's name and roll, and the search event sends the typed text. See §13. Don't add more events like these.
+
+### 9.3 Prune
+At the start of each term, check usage and data correctness:
+- Features with almost no use for a whole term are candidates for removal, which the owner decides.
+- Fix stale copy, dead links and wrong data.
+- Update this guide.
+
+---
+
+## 10. Launch checklist (how to make a change)
 
 1. **Work on the staging repo** (`nmims-class-schedule-staging`), then run "Promote to Production" (see `GITHUB_FLOW.md`). Don't hand-edit production unless it's urgent.
 2. **Find the right place:** the placement rules (§3.1), colour job (§4.2), type level (§4.3) and component (§4.5). Reuse existing classes before adding new ones.
@@ -335,18 +438,27 @@ All five pass WCAG AA on the §4.7 pairs, with a minimum of 5.2:1 in light mode 
    - [ ] No console errors. The script still parses (for example `node -e "new Function(<script contents>)"`).
    - [ ] The data markers in §2 are untouched; `extract.py` can still run
    - [ ] Contrast, 48dp targets, keyboard focus, reduced motion
-   - [ ] New feature: the product brief (§0) was approved and the build matches it
+   - [ ] New feature: the brief (§0.3) was approved and the build matches it. Change: the second-order review (§0.4) was done.
+   - [ ] Every CUJ (§3.2) still meets its success bar, walked on a phone
+   - [ ] Every state: first run, no name, empty, offline, long names and many items, seasonal (holiday, exams, empty next week)
+   - [ ] Anything made redundant was removed or merged as agreed
+   - [ ] Privacy (§7): no new personal data without approval; new analytics events carry no content or personal data
+   - [ ] Performance (§8): `gzip -c index.html | wc -c` stays within budget; no third-party requests added
+   - [ ] One-way doors (§0.1 #12) are approved and logged; the change can be undone by reverting one commit
    - [ ] If the change touched any design-system or structural decision: `AGENTS.md` is updated in this commit (sections, tables, decision log)
    - [ ] If palettes exist: every palette checked in light and dark
 5. **Commit messages:** an imperative subject line, then the why. One logical change per commit.
 
-## 8. Do and don't (quick reference)
+## 11. Do and don't (quick reference)
 **Do**
 - Use tokens for every colour, type style, corner, shadow and easing.
 - Put new features inside an existing destination.
 - Put rare actions in ⋮.
 - Make category colour a small marker and state colour `primary`/`secondary-container`.
-- Keep Today answering journeys 1–3 above the fold.
+- Keep Today meeting CUJs 1–3 (§3.2).
+- Tie every feature to a CUJ and a metric (§9).
+- Remove or merge whatever a new feature makes redundant.
+- Flag problems you notice, even outside the request (§0.5).
 
 **Don't**
 - Add a sixth destination.
@@ -358,8 +470,11 @@ All five pass WCAG AA on the §4.7 pairs, with a minimum of 5.2:1 in light mode 
 - Load anything from another host.
 - Rename the data markers or `localStorage` keys.
 - Use weights other than 400/500 except where §4.3 says so.
+- Publish new personal data, or log content or personal data in analytics, without the owner's approval.
+- Add a second way to do something that already has one.
+- Silently expand, shrink or "improve" a request beyond what was agreed.
 
-## 9. Decision log
+## 12. Decision log
 | Decision | Why |
 |---|---|
 | Material 3 with Google Sans Flex and Material Symbols | It should feel native to students on Android. Everything is self-hosted for the CSP. |
@@ -370,9 +485,24 @@ All five pass WCAG AA on the §4.7 pairs, with a minimum of 5.2:1 in light mode 
 | Five destinations; Subjects and Free together inside People | M3 navigation limit; both are about classmates. |
 | Food "This/Next week" | Students think in dates, not the mess's Week 1/Week 2 cycle. |
 | Theme: System / Light / Dark in ⋮ | The old toggle had no way back to following the phone's own setting. |
-| Multiple palettes follow §4.7 | Palettes are token sets only, so every screen stays consistent and dark mode keeps working. |
+| Multiple palettes follow §4.6 | Palettes are token sets only, so every screen stays consistent and dark mode keeps working. |
 | College emails in People (Directory, person sheet, Copy emails) | Owner's call. The site is public, so **only `@nmims.in` addresses are published**. `extract.py` drops personal addresses (Gmail etc.) at build time, and the UI never shows a non-college address. Copy actions log counts only, never addresses. |
-| Redundancy check for the email feature | "Compare with classmates" keeps its own searchable student list, which overlaps with Directory search. It stays for now because it serves a different job (picking people to highlight); merging is proposed (an "Add to compare" action in the person sheet) pending the owner. |
+| Redundancy check for the email feature | "Compare with classmates" overlaps with Directory search; merging is proposed (§13 #2). |
+| Product process modelled on Google app teams (§0, §3.2, §7–§9, §13) | Critical user journeys with success bars, Goals → Signals → Metrics, privacy and performance reviews, second-order review (redundancy, breakage, people affected, reversibility), proactive flagging, and measure-and-prune. These apply to every request without the owner having to ask. |
 | All three portals on Today, not in ⋮ | Owner's call: students use FMS and the Student Portal often enough that they belong next to Attendance. They're grouped as one row of assist chips so they read as a single "college links" set. |
 | Five palettes in a Theme dialog (mode + colour together) | More than four options don't fit a menu group; combining mode and colour mirrors Android's "Wallpaper & style". Subject, meal and status colours stay fixed so they keep their meaning. |
 | Install as a one-time snackbar | A FAB is reserved for a screen's main action. |
+
+---
+
+## 13. Open issues and proposals
+Known problems and pending ideas. Each needs an owner decision before work starts. When one is resolved, move it to the decision log.
+
+| # | Issue / proposal | Why it matters | Recommendation |
+|---|---|---|---|
+| 1 | **Analytics sends student name and roll** with most events, and the search event sends the typed text | Personal data leaves the page for every interaction (§7, §9.2) | Drop name and typed text; keep at most the roll, or an anonymous per-device id |
+| 2 | **"Compare with classmates" has its own people search**, which duplicates Directory | Two ways to find a person (§0.1 #3) | Add "Add to compare" to the person sheet and Directory rows, then remove the separate list |
+| 3 | **Today shows only the current/next class and the one after** | CUJ 1 and 4: students want the rest of today at a glance | A compact "Later today" list under the hero |
+| 4 | **The timetable sender's email** sits in the page data (`last_updated.sender`) | Not needed; only the name is shown (§7) | Strip the address in `extract.py` |
+| 5 | **Earlier versions published all emails**, personal ones included, and they remain in git history and old deploys | Can't be fully undone; publishing is a one-way door | Owner to decide whether to rewrite history (disruptive) or accept it |
+| 6 | **Load metrics (LCP / INP / CLS) not yet measured** on a real mid-range phone | Performance budget in §8 is unverified | Measure once on staging with Chrome DevTools throttling |
