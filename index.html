@@ -1313,6 +1313,11 @@ main:focus{outline:none}
  .rt-btn{min-width:44px!important}
  .love{min-height:0}
 }
+/* ══ Accordions: content fades in; the container itself never animates height ══ */
+.exam-body,.fac-body,.rp{transition:none}
+.celeb{transition-property:opacity,border-color,box-shadow}
+.si-more{height:1px}
+.un-progress span{width:100%;transform-origin:left center;transition:transform .6s cubic-bezier(.32,.72,0,1)}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 </style>
 </head>
@@ -3753,7 +3758,7 @@ function rn(n,qq){
   return false;
 }
 function rL(){
-  var el=document.getElementById('stList'),qq=q.toLowerCase(),o=[],f=0;
+  var el=document.getElementById('stList'),qq=q.toLowerCase(),o=[],f=0,keep=el.scrollTop;
   for(var i=0;i<STUDENTS.length;i++){
     var n=STUDENTS[i];
     if(qq&&!rn(n,qq))continue;
@@ -3768,7 +3773,13 @@ function rL(){
       o.push('<div class="si2" onclick="ti('+i+',event)"><div style="font-weight:600;flex-shrink:0">'+he(n)+'</div>'+(subs?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;justify-content:flex-end">'+subs+'</div>':'')+'</div>');}
     else{o.push('<div class="si2" onclick="ti('+i+',event)">'+he(n)+'</div>');}}
   if(!f)o.push('<div class="no-r">No students found.</div>');
-  el.innerHTML=o.join('');}
+  var more=o.length>lcount&&f>0;
+  el.innerHTML=(more?o.slice(0,lcount):o).join('')+(more?'<div class="si-more" aria-hidden="true"></div>':'');
+  el.scrollTop=keep;
+  if(!el.__more){el.__more=true;
+    el.addEventListener('scroll',function(){
+      if(el.querySelector('.si-more')&&el.clientHeight>0&&el.scrollTop+el.clientHeight>=el.scrollHeight-240){lcount+=40;rL();}
+    },{passive:true});}}
 function rB(){
   var lb=document.getElementById('selLbl'),be=document.getElementById('selBdg'),ca=document.getElementById('caBtn');
   lb.textContent=so.length+' selected';
@@ -3961,7 +3972,7 @@ function upNextClassHtml() {
     var left = cur.end - now, pct = Math.min(100, Math.max(0, Math.round((now - cur.start) / (cur.end - cur.start) * 100)));
     eyebrow = '<span class="un-live">In class now</span>';
     status = '<span class="un-count">' + fmtDuration(left) + ' left</span>';
-    dayNote = '<span class="un-progress" aria-hidden="true"><span style="width:' + pct + '%"></span></span>';
+    dayNote = '<span class="un-progress" aria-hidden="true"><span style="transform:scaleX(' + (pct / 100) + ')"></span></span>';
   } else {
     eyebrow = 'Next class';
     status = '<span class="un-count">in ' + fmtDuration(focus.start - now) + '</span>';
@@ -4059,6 +4070,7 @@ function showMainTab(id, btn) {
   }
   if (id === 'food') renderFoodMenu();
   if (id === 'subjects') rSu();
+  if (id === 'students') { lcount = Math.max(lcount, 40); rL(); }
   if (id === 'tt') renderTimetable();
   if (id === 'faculty') renderFacultyTimetable();
   var mainEl = document.querySelector('main');
@@ -4166,7 +4178,8 @@ function sSrt(v,btn){ss=v;
   document.getElementById('srtCnt').classList.remove('active');
   document.getElementById('srtNm').classList.remove('active');
   btn.classList.add('active');rSu();}
-function fL(){q=document.getElementById('sIn').value;rL();}
+function fL(){q=document.getElementById('sIn').value;lcount=40;rL();}
+var lcount=40;
 function selAll(){sel={};so=[];ci=0;for(var i=0;i<STUDENTS.length;i++){sel[STUDENTS[i]]=i%PAL.length;so.push(STUDENTS[i]);}ci=STUDENTS.length;rAll();}
 function clrAll(){sel={};so=[];ci=0;rAll();}
 function tog(name){
