@@ -378,7 +378,7 @@ All five pass WCAG AA on the §4.6 pairs, with a minimum of 5.2:1 in light mode 
 | Placement announcements (name, company, date) | `sources/placements.json` (hand-edited) | Banner, profile chip, People stats | Only what the owner adds, as announced publicly to the batch |
 | Faculty names, rooms, schedule | Timetable email | Classes, Faculty | Fine: it's operational data |
 | Timetable sender | Mail header | "Updated … · name" | Show the name only; the address isn't needed in the page (see §13) |
-| Analytics events | `trackAnalytics` → Apps Script | Owner's sheet | See §9.2 |
+| Analytics events, **attributed to the student** (name + roll), plus who they plan free time with and whose profile they open | `trackAnalytics` → Apps Script | Owner's private sheet only | Owner decision (§12). The sheet and anything derived from it (usage ranking, friendship chart) are never published or shown to the batch. See §9.2 |
 
 **Rules**
 - **Minimise.** Publish a field only if a CUJ needs it. Never publish phone numbers, home addresses, grades, attendance figures, photos, gender, or anything a student would reasonably expect to stay private.
@@ -415,9 +415,40 @@ Every feature brief states:
 For example, Directory: goal "reach a classmate fast"; signal "emails copied"; metric "copy events per week". Pick the HEART dimension that matters: **H**appiness (ratings, reviews), **E**ngagement, **A**doption, **R**etention, **T**ask success.
 
 ### 9.2 Analytics rules
-- Events go through `trackAnalytics(name, roll, extra, action)`. Name events `area_action` (`copy_emails:class:38`, `palette:teal`, `tab:food`).
-- **New events log actions and counts, never content or personal data**: no email addresses, no typed text, no other students' names.
-- **Known gap:** some older events send the student's name and roll, and the search event sends the typed text. See §13. Don't add more events like these.
+Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's Google Sheet with the fields `s` (session), `d` (device), `name`, `roll`, `ts`, `ua`, `ref`, `extra`, `evt`. **Keep these fields**: the Apps Script and sheet depend on them.
+
+- **Attribution (owner decision):** `name`/`roll` always mean *the student using the app*. Call with `''`, `''` and `trackAnalytics` fills them from `selectedStudent`. Never put another person in `name`/`roll`.
+- **Other people go in `extra`** as `friend:<roll> <name>` or `person:<roll> <name>`. Roll first, so the sheet can join on it.
+- **`extra` format:** `key:value;key:value` (e.g. `mode:grid;range:day`).
+- **Anonymous reviews stay anonymous:** when the student picks "A classmate", the review event carries no name or roll. The app promises this.
+- **Never log:** email addresses, feedback or review text beyond what the student submits, or anything typed into a field other than name search.
+- **One action, one event.** Check for an existing event before adding one, and don't log on render or on programmatic calls.
+
+| `evt` | When | `extra` |
+|---|---|---|
+| `pageview` | Every load | `mode:pwa\|browser;net:on\|off;hash:#tt;pf:android\|ios\|desktop;w:412;data_age_h:<hours since the timetable was updated>` |
+| `view` | Switching destination or People tab | `tab:home\|tt\|food\|faculty\|students` or `people:<tab>` |
+| `select` | Student picks their name | `from:search\|recent\|free` |
+| `search` / `search_none` | Name search (after 0.9s) | `q:<text>;matches:<n>`. `search_none` means a student may be missing from the roster |
+| `free` / `free_remove` | Free together friend added or removed | `friend:<roll> <name>;group:<size>` (the friendship chart) |
+| `person` / `person_mail` | Person sheet opened / "Send email" tapped | `person:<roll> <name>` |
+| `copy` | Copy emails | `copy_emails:<scope>:<count>` |
+| `tt_view` | Cards/Grid switched | `mode:cards\|grid;range:day\|week` |
+| `theme` / `palette` | Theme mode or colour changed | `mode:<m>` / `palette:<p>` |
+| `exam_tab`, `exam_open`, `exam_close`, `exam_blocked_noname` | Exams | `tab:<tab>` |
+| `fac_week` | Faculty week range changed | `fac:<name>;week:<range>` |
+| `fms_click`, `student_portal_click`, `attendance_click` | Portal chips | where it was tapped |
+| `install`, `installed`, `install_dismissed`, `install_guide`, `installed_open` | Install flow; `installed` fires once, from `appinstalled`; `installed_open` once per IST day | — |
+| `suggest_open`, `suggest_cancel*`, `suggest` | Feedback | `suggest` carries the submitted text |
+| `love_*`, `review` | Support/review flow | as before |
+| `dont_click` | "Don't click" button | `quote#<n>;count:<n>` |
+| `error` | First uncaught error in a session | message and line |
+
+**Reading the sheet** (owner's weekly scorecard):
+- **Most active students:** count rows per `roll` for the last 7 days, e.g. `=QUERY(A:I,"select <roll>, count(<evt>) where <ts> > date '…' group by <roll> order by count(<evt>) desc")`.
+- **Friendship chart:** filter `evt = free`, take `roll` and the roll after `friend:` in `extra` as an edge, and count each pair. Paste the pair list into any network-graph tool, or a pivot table for a matrix.
+- **Adoption:** distinct `roll` (or `d`) per week compared with the roster size. **Retention:** share of last week's rolls seen again this week.
+- **What's used:** `view` rows by `extra`. **Search failures:** `search_none` rows. **Stale data:** `data_age_h` on `pageview` above ~168. **Errors:** `error` rows per day.
 
 ### 9.3 Prune
 At the start of each term, check usage and data correctness:
@@ -493,6 +524,7 @@ At the start of each term, check usage and data correctness:
 | All three portals on Today, not in ⋮ | Owner's call: students use FMS and the Student Portal often enough that they belong next to Attendance. They're grouped as one row of assist chips so they read as a single "college links" set. |
 | Five palettes in a Theme dialog (mode + colour together) | More than four options don't fit a menu group; combining mode and colour mirrors Android's "Wallpaper & style". Subject, meal and status colours stay fixed so they keep their meaning. |
 | Install as a one-time snackbar | A FAB is reserved for a screen's main action. |
+| Analytics attributed to named students, including who plans free time with whom (former §13 #1) | Owner's call: he wants to know who uses the app most and to see a friendship chart. No in-app notice or opt-out (owner's call). Mitigations: the data lives only in his private sheet and is never published; anonymous reviews carry no identity; no emails or free text beyond submitted feedback. Revisit when India's DPDP Rules' notice and consent duties apply (13 May 2027). |
 | Accessibility fixes from the QA pass (former §13 #7, #9, #11) | Nav buttons are named by their visible label; all modals share one focus manager (trap, focus in, return to opener); sideways-scrolling grids are focusable regions. Verified: axe shows no critical or serious findings in 30 view/theme combinations, and all five dialogs and the profile sheet keep and return focus. |
 
 ---
@@ -502,7 +534,6 @@ Known problems and pending ideas. Each needs an owner decision before work start
 
 | # | Issue / proposal | Why it matters | Recommendation |
 |---|---|---|---|
-| 1 | **Analytics sends student name and roll** with most events, and the search event sends the typed text | Personal data leaves the page for every interaction (§7, §9.2) | Drop name and typed text; keep at most the roll, or an anonymous per-device id |
 | 2 | **"Compare with classmates" has its own people search**, which duplicates Directory | Two ways to find a person (§0.1 #3) | Add "Add to compare" to the person sheet and Directory rows, then remove the separate list |
 | 3 | **Today shows only the current/next class and the one after** | CUJ 1 and 4: students want the rest of today at a glance | A compact "Later today" list under the hero |
 | 4 | **The timetable sender's email** sits in the page data (`last_updated.sender`) | Not needed; only the name is shown (§7) | Strip the address in `extract.py` |

@@ -28,7 +28,7 @@
   window.setTheme=function(t){fade();apply(t);try{localStorage.setItem(KEY,t);}catch(e){}};
   window.toggleTheme=function(){window.setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');};
   window.themeMode=function(){var s=null;try{s=localStorage.getItem(KEY);}catch(e){}return s==='light'||s==='dark'?s:'system';};
-  window.setThemeMode=function(m){if(m==='system'){try{localStorage.removeItem(KEY);}catch(e){}fade();apply(mq.matches?'dark':'light');}else{window.setTheme(m);}if(window.syncThemeUi)window.syncThemeUi();};
+  window.setThemeMode=function(m){if(window.trackAnalytics)window.trackAnalytics('','','mode:'+m,'theme');if(m==='system'){try{localStorage.removeItem(KEY);}catch(e){}fade();apply(mq.matches?'dark':'light');}else{window.setTheme(m);}if(window.syncThemeUi)window.syncThemeUi();};
   window.paletteName=function(){return root.getAttribute('data-palette')||DEF;};
   window.setPalette=function(p){if(PALETTES.indexOf(p)<0||p===window.paletteName())return;fade();applyP(p);try{if(p===DEF)localStorage.removeItem(PKEY);else localStorage.setItem(PKEY,p);}catch(e){}if(window.syncThemeUi)window.syncThemeUi();if(window.trackAnalytics)window.trackAnalytics('','','palette:'+p,'palette');};
 })();
@@ -1390,6 +1390,15 @@ function trackAnalytics(name, roll, extra, evt) {
   if (!ANALYTICS_URL) return;
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   try {
+    // name/roll = the student using the app. Other people go in extra (friend:, person:).
+    // An anonymous review is the one exception: the app promises it carries no name.
+    var me = (typeof selectedStudent !== 'undefined' && selectedStudent) ? selectedStudent : null;
+    if (evt === 'review' && REVIEW_BY === 'A classmate') { name = ''; roll = ''; }
+    else {
+      if (!name && me) name = me.name;
+      if (!roll && me && (!name || name === me.name)) roll = me.roll;
+    }
+    name = name || ''; roll = roll || '';
     var ts = new Date().toLocaleString('sv-SE', {timeZone:'Asia/Kolkata'}).replace(' ','T') + '+05:30';
     if (window.fetch && (evt === 'suggest' || evt === 'review')) {
       var formData = new URLSearchParams();
@@ -1424,6 +1433,30 @@ function trackAnalytics(name, roll, extra, evt) {
     new Image().src = ANALYTICS_URL + params;
   } catch(e) { console.warn('Analytics failed:', e); }
 }
+
+// ── analytics context (see AGENTS.md §9.2) ──
+function openContext_() {
+  var pwa = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var ua = navigator.userAgent;
+  var pf = /iPhone|iPad|iPod/.test(ua) ? 'ios' : (/Android/.test(ua) ? 'android' : 'desktop');
+  var age = '';
+  try { var u = DATA.last_updated && DATA.last_updated.updated_at; if (u) age = Math.round((Date.now() - Date.parse(u)) / 3600000); } catch (e) {}
+  return 'mode:' + (pwa ? 'pwa' : 'browser') + ';net:' + (navigator.onLine === false ? 'off' : 'on') +
+    ';hash:' + (location.hash || '-') + ';pf:' + pf + ';w:' + window.innerWidth + ';data_age_h:' + age;
+}
+(function () {
+  var sent = false;
+  function report(msg, where) {
+    if (sent) return; sent = true;
+    trackAnalytics('', '', String(msg || '').slice(0, 120) + (where ? ' @' + where : ''), 'error');
+  }
+  window.addEventListener('error', function (e) { report(e.message, e.lineno ? 'L' + e.lineno : ''); });
+  window.addEventListener('unhandledrejection', function (e) { report('promise: ' + (e.reason && e.reason.message || e.reason), ''); });
+})();
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('#personMail');
+  if (a && a.getAttribute('href') !== '#') trackAnalytics('', '', 'person:' + (document.getElementById('personName').textContent || ''), 'person_mail');
+});
 
 function trackPortalClick(portal, source) {
   try {
@@ -1499,6 +1532,7 @@ function syncTtViewButtons() {
 function setTtViewMode(mode) {
   if (mode !== 'cards' && mode !== 'grid') return;
   var isDay = isDayTtRange(ttRange);
+  trackAnalytics('', '', 'mode:' + mode + ';range:' + (isDay ? 'day' : 'week'), 'tt_view');
   ttViewPref[isDay ? 'day' : 'week'] = mode;
   var key = isDay ? 'tt_view_day' : 'tt_view_week';
   try { localStorage.setItem(key, mode); } catch(e) {}
@@ -1546,7 +1580,11 @@ function onStudentInput() {
   if (searchLogTimer) clearTimeout(searchLogTimer);
   if (val) {
     searchLogTimer = setTimeout(function() {
-      trackAnalytics('', '', val, 'search');
+      var hits = 0;
+      for (var k = 0; k < studentData.length; k++) {
+        if (studentData[k].name.toLowerCase().indexOf(val) >= 0 || String(studentData[k].roll).toLowerCase().indexOf(val) >= 0) hits++;
+      }
+      trackAnalytics('', '', 'q:' + val + ';matches:' + hits, hits ? 'search' : 'search_none');
     }, 900);
   }
   var dd = document.getElementById('studentDropdown');
@@ -1781,7 +1819,7 @@ function selectStudentAuto(el) {
   var s = matched[mi];
   if (!s) return;
   recordRecentStudent(s.name);
-  trackAnalytics(s.name, s.roll, '', 'select');
+  trackAnalytics(s.name, s.roll, 'from:' + (isRec ? 'recent' : 'search'), 'select');
   applySelectedStudent(s, true);
 }
 
@@ -2414,7 +2452,7 @@ function setExamTab(tab, btn) {
   var tabs = btn.parentNode.querySelectorAll('.exam-tab');
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i] === btn);
   renderExams();
-  trackAnalytics('', '', 'tab:' + tab + (selectedStudent ? ' :: ' + selectedStudent.name : ''), 'exam_tab');
+  trackAnalytics('', '', 'tab:' + tab, 'exam_tab');
 }
 
 function toggleExams(btn) {
@@ -2433,7 +2471,7 @@ function toggleExams(btn) {
   try { localStorage.setItem('examsSeen', '1'); } catch (e) {}
   var badge = btn.querySelector('.exam-badge');
   if (badge) badge.style.display = 'none';
-  trackAnalytics('', '', selectedStudent ? selectedStudent.name + ' :: tab:' + examTab : 'tab:' + examTab, open ? 'exam_open' : 'exam_close');
+  trackAnalytics('', '', 'tab:' + examTab, open ? 'exam_open' : 'exam_close');
 }
 
 function promptForName(msg) {
@@ -2847,7 +2885,7 @@ function addFreeFriend(name) {
   }
   if (!s) return;
   freeGroup.push(s);
-  trackAnalytics(name, s.roll, selectedStudent ? selectedStudent.name : '', 'free');
+  trackAnalytics('', '', 'friend:' + s.roll + ' ' + s.name + ';group:' + freeGroup.length, 'free');
   document.getElementById('freeSearch').value = '';
   document.getElementById('freeDropdown').classList.remove('open');
   freeSearchOpen = false;
@@ -2862,7 +2900,7 @@ function removeFreeFriend(name) {
     else n.push(freeGroup[i]);
   }
   freeGroup = n;
-  if (removed) trackAnalytics(removed.name, removed.roll, selectedStudent ? selectedStudent.name : '', 'free_remove');
+  if (removed) trackAnalytics('', '', 'friend:' + removed.roll + ' ' + removed.name + ';group:' + freeGroup.length, 'free_remove');
   renderFreeTogether();
 }
 
@@ -2997,7 +3035,7 @@ function selectFreeYou(name) {
   if (!s) return;
   selectedStudent = s;
   recordRecentStudent(s.name);
-  trackAnalytics(s.name, s.roll, '', 'select');
+  trackAnalytics(s.name, s.roll, 'from:free', 'select');
   var input = document.getElementById('studentSelect');
   if (input) input.value = s.name;
   updateStudentClear();
@@ -3112,7 +3150,7 @@ function setFacDropRange(range, btn) {
   if (!openEl) return;
   var head = openEl.parentNode.querySelector('.fac-head');
   var fName = head ? head.querySelector('.fac-name').textContent : '';
-  trackAnalytics(fName, '', 'fac_week:' + range, 'fac_week');
+  trackAnalytics('', '', 'fac:' + fName + ';week:' + range, 'fac_week');
   openEl.innerHTML = facDropHtml(fName);
 }
 
@@ -3304,7 +3342,7 @@ function onDontClick(){
   tx.innerHTML = '<span class="dntc-setup">' + he(parsed.setup) + '</span>' +
     '<span class="dntc-punch">' + he(parsed.punch) + '</span>';
   toast.classList.add('show');
-  trackAnalytics('__do_not_click__', '', 'quote#' + (pick + 1) + ' :: ' + DONT_CLICK_QUOTES[pick], 'click');
+  trackAnalytics('', '', 'quote#' + (pick + 1) + ';count:' + dntcCount, 'dont_click');
   clearDntcTimers();
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) {
@@ -3737,6 +3775,7 @@ window.addEventListener('popstate', openTabFromUrl);
 window.addEventListener('DOMContentLoaded', openTabFromUrl);
 window.addEventListener('DOMContentLoaded', function(){ var t = document.documentElement.getAttribute('data-theme'); var b = document.getElementById('themeBtn'); if (b) { b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); } });
 function showMainTab(id, btn) {
+  if (document.body.getAttribute('data-tab') !== id) trackAnalytics('', '', 'tab:' + id, 'view');
   var tabs = document.getElementById('mainNav').children;
   for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); tabs[i].removeAttribute('aria-current'); }
   btn.classList.add('active');
@@ -4264,7 +4303,7 @@ function sendSuggestion(){
 }
 attachSuggestionListeners();
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeSuggestion(); closeFreeBusy(); closeInstallGuide(); } });
-trackAnalytics('__page_view__', '', '', 'pageview');
+trackAnalytics('', '', openContext_(), 'pageview');
 
 var installPrompt = null;
 var installDismissed = false;
@@ -4349,7 +4388,7 @@ window.addEventListener('load', function() {
   }
   if (alreadyInstalled()) {
     try {
-      var today = new Date().toISOString().slice(0,10);
+      var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
       if (localStorage.getItem('tt_open_last') !== today) {
         localStorage.setItem('tt_open_last', today);
         trackAnalytics('', '', '', 'installed_open');
@@ -4767,8 +4806,7 @@ function onInstallClick() {
   installPrompt.userChoice.then(function(choice) {
     installPrompt = null;
     if (choice.outcome === 'accepted') {
-      hideInstallBtn();
-      trackAnalytics('', '', '', 'installed');
+      hideInstallBtn();  // 'installed' is logged once, by the appinstalled event
     } else {
       trackAnalytics('', '', '', 'install_dismissed');
       showInstallGuide();
@@ -4856,6 +4894,7 @@ document.addEventListener('keydown', function (e) {
 });
 
 function showPeopleView(v) {
+  if (peopleView !== v) trackAnalytics('', '', 'people:' + v, 'view');
   peopleView = v;
   var tabs = document.querySelectorAll('.ptab');
   for (var i = 0; i < tabs.length; i++) {
@@ -5011,7 +5050,7 @@ function openPerson(name) {
   document.body.classList.add('modal-open');
   var m = o.querySelector('.person-modal');
   if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
-  trackAnalytics('', '', 'person_open', 'person');
+  trackAnalytics('', '', 'person:' + (st ? st.roll + ' ' + st.name : name), 'person');
 }
 function closePerson() {
   var o = document.getElementById('personOverlay');
