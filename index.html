@@ -751,45 +751,29 @@ main{scroll-margin-top:84px}
 .love-heart::before{content:'';position:absolute;inset:0;margin:auto;width:26px;height:24px;background:#d9d0c4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .1 6.6.1c2 0 4 1 5.4 2.5C13.4 1.1 15.4.1 17.4.1 21 .1 23.8 2.9 23.8 6.5c0 4.4-4 8-10.1 13.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .1 6.6.1c2 0 4 1 5.4 2.5C13.4 1.1 15.4.1 17.4.1 21 .1 23.8 2.9 23.8 6.5c0 4.4-4 8-10.1 13.5Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:background .15s,transform .25s cubic-bezier(.3,1.6,.4,1)}
 .love-hearts.hov-1 .love-heart:nth-child(-n+1)::before,.love-hearts.hov-2 .love-heart:nth-child(-n+2)::before,.love-hearts.hov-3 .love-heart:nth-child(-n+3)::before,.love-hearts.hov-4 .love-heart:nth-child(-n+4)::before,.love-hearts.hov-5 .love-heart:nth-child(-n+5)::before{background:#e0475b;transform:scale(1.12)}
 .love-heart:active{transform:scale(.92)}
-.love-memes{display:flex;gap:8px;margin-top:14px}
-.love-meme{flex:1;min-height:42px;border:none;border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(74,58,44,.08);transition:transform .12s,background .15s}
-@media(hover:hover){.love-meme:hover{background:var(--accent-bg)}}
-.love-meme:active{transform:scale(.95)}
-.love-meme.wiggle{animation:memeWiggle .45s ease}
-@keyframes memeWiggle{0%,100%{transform:none}25%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
-.love-quip{min-height:0;font-size:13px;line-height:1.45;color:var(--text);font-weight:500;transition:opacity .2s}
-.love-quip:not(:empty){margin-top:10px;padding:9px 12px;border-radius:12px;background:#fbf0dc;color:#6d4812}
-.love-amt{display:flex;align-items:center;gap:6px;margin-top:12px;padding:0 14px;height:54px;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);cursor:text;transition:box-shadow .15s,background .15s}
-.love-amt:focus-within{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 4px rgba(89,76,64,.1)}
-.love-amt>span{font-size:22px;font-weight:700;color:var(--text-muted)}
-.love-amt input{flex:1;min-width:0;height:100%;border:none;background:none;outline:none;font-size:22px;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.love-amt input::placeholder{font-size:15px;font-weight:500;color:#a39a8f;letter-spacing:0}
-.love-pay{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.love-pay{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .love-pay-row{display:flex;gap:8px}
-.love-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 16px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .12s,opacity .15s}
+.love-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:0 16px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .12s,opacity .15s}
 .love-btn:active{transform:scale(.98)}
 .love-btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .love-btn.ghost{background:var(--surface-2);color:var(--text)}
-.love-pay-row .love-btn{font-size:13.5px;min-height:46px;padding:0 8px}
-.love-qr{display:flex;gap:14px;align-items:center}
-.love-qr img{width:132px;height:132px;padding:8px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);flex-shrink:0}
-.love-qr p{font-size:13px;line-height:1.45;color:var(--text-muted)}
+.love-upi-box{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px rgba(74,58,44,.08)}
+.love-upi-id{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.love-upi-copy{flex-shrink:0;min-height:40px;padding:0 14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:transform .12s,opacity .15s}
+.love-upi-copy:active{transform:scale(.97)}
+.love-steps{font-size:12.5px;line-height:1.5;color:var(--text-muted)}
+.love-qr{display:flex;gap:14px;align-items:center;padding:10px;border-radius:14px;background:var(--surface-2)}
+.love-qr img{width:96px;height:96px;padding:6px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);flex-shrink:0}
+.love-qr p{font-size:12.5px;line-height:1.45;color:var(--text-muted)}
 .love-qr p b{color:var(--ink)}
-.love-alt{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--surface-2);font-size:12.5px;line-height:1.45;color:var(--text-muted)}
-.love-alt[hidden]{display:none}
-.love-alt-row{display:flex;gap:12px;align-items:center}
-.love-alt-row img{width:92px;height:92px;padding:6px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);flex-shrink:0}
-.love-alt-actions{display:flex;gap:8px}
-.love-alt-actions .love-btn{min-height:44px;font-size:13px;padding:0 12px}
-.love-alt-trigger{width:100%;min-height:44px;padding:6px 10px;border:none;border-radius:10px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;text-align:center;transition:background-color .12s,color .12s}
-@media(hover:hover){.love-alt-trigger:hover{background:var(--surface-2);color:var(--ink)}}
-.love-fine{margin-top:12px;font-size:11.5px;color:var(--text-muted);text-align:center}
-.love-copy{border:none;background:none;padding:2px 4px;border-radius:6px;color:var(--text);font-weight:600;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.love-qr-save{display:inline-flex;align-items:center;margin-top:6px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.love-fine{margin-top:10px;font-size:11.5px;color:var(--text-muted);text-align:center}
 .love-actions{margin-top:14px}
 @media (max-width:639px){
   .love{left:10px;right:10px;width:auto;bottom:calc(var(--tabbar-h) + 10px + env(safe-area-inset-bottom))}
+  .love-upi-copy{min-height:44px}
 }
-@media (prefers-reduced-motion:reduce){.love,.love.out,.love-meme.wiggle{animation:none}.love-heart::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.love,.love.out{animation:none}.love-heart::before{transition:none}}
 
 .un-stack{position:relative;display:flex;min-width:0}
 .un-stack>.un-tile{padding-bottom:52px}
@@ -1668,17 +1652,12 @@ html[data-theme=dark] .theme-btn .th-moon{display:block}
   <div class="love-step" data-step="pay" hidden>
     <div class="love-title" id="lovePayTitle"></div>
     <div class="love-sub" id="lovePaySub"></div>
-    <div class="love-memes" role="group" aria-label="Joke amounts">
-      <button type="button" class="love-meme" data-m="67">&#8377;67</button><button type="button" class="love-meme" data-m="69">&#8377;69</button><button type="button" class="love-meme" data-m="420">&#8377;420</button>
-    </div>
-    <div class="love-quip" id="loveQuip" aria-live="polite"></div>
-    <label class="love-amt"><span aria-hidden="true">&#8377;</span><input id="loveAmt" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="Amount in rupees"></label>
     <div class="love-pay" id="lovePay"></div>
-    <div class="love-fine">Goes to Ronny Jacob &middot; <button type="button" class="love-copy" onclick="copyUpi(this)">ronnymj-1@okicici</button></div>
+    <div class="love-fine">Goes to Ronny Jacob &middot; Completely optional</div>
   </div>
   <div class="love-step" data-step="thanks" hidden>
     <div class="love-title" id="loveThanks"></div>
-    <div class="love-sub">If your UPI app didn&rsquo;t open, pay <b>ronnymj-1@okicici</b> from any UPI app.</div>
+    <div class="love-sub">Really grateful for the support &mdash; thank you for being part of this.</div>
     <div class="love-actions"><button type="button" class="love-btn ghost" onclick="dismissLove()">Close</button></div>
   </div>
 </section>
@@ -4810,13 +4789,13 @@ var LOVE_KEY = 'tt_love';
 var LOVE_DAYS_KEY = 'tt_love_days';
 var LOVE_TEXT = {
   rate: ['How much do you love this app?', 'Quick vibe check: how much do you love this thing?', 'Be honest. How much do you love this app?', 'Rate your relationship with this app.', 'On a scale of hearts, how is this app treating you?'],
-  payTitle: ['Glad it’s been useful', 'Thanks for using this', 'Hey, it’s Ronny'],
-  paySub: ['I made this so all of us could check our schedule and the food menu in a second. If you’d like to say thanks, any amount is lovely. Skipping is completely fine too.', 'The app works exactly the same whether you chip in or not. If you’d like to buy me a few chais anyway, this is the place.', 'Honestly just happy people use it. If you want to chip in, whatever you pick is perfect.'],
-  placeholder: ['any amount', 'type an amount', 'amount in ₹'],
-  thanks: ['Thank you, this made my day 🙏', 'Thanks a ton. Means a lot ❤️', 'Really appreciate it. Thank you.', 'Thank you. Chai’s on me next time ☕'],
-  '67': ['six-sevennn 🤷 that’s a vibe, not an amount. Type what you actually mean 👇', 'the brainrot tax is not accepted here. Real number below 👇', '6…7… *hand wave*… okay now type a real amount 👇', '67 is a meme, not a contribution. Try again below 👇', 'Your little cousin would be proud. Your accountant, not so much 👇', 'six seven? in this economy? Enter your amount 👇'],
-  '69': ['nice. but we both know this app is worth more 😏', '69? bold of you to assume I didn’t see that coming.', 'classic. now type what you actually mean 👇', 'the people’s choice. still not an amount though 👇', 'nice. now add a zero, I dare you 😏', 'every single one of you tapped this first. Type the real number 👇'],
-  '420': ['chaar sau bees? suspicious. Enter your amount below 👇', 'that number has a criminal record. Type your own 👇', '420 is a lifestyle, not a payment. Real amount below 👇', 'blaze it? no. pay it? yes. Your amount 👇', 'no chaar-sau-beesi allowed. Type an honest number 👇', 'Mr. Natwarlal approves. I don’t. Your amount 👇']
+  payTitle: ['Thank you for using this', 'Glad this has been helpful', 'A small note from Ronny'],
+  paySub: [
+    'I put this together so all of us could check our schedule and the food menu without digging through emails. It’s completely free and always will be — if it’s saved you a little time and you’d like to chip in whatever feels right, I’d genuinely appreciate it.',
+    'Just knowing our batch uses this every day already means a lot. There’s zero pressure at all — if you’d still like to buy me a chai, you can copy my UPI ID below and send whatever you’d like in your payment app.',
+    'Built this for our class to make checking timetables and menus a little easier. Skipping is completely fine, and nothing here is ever locked behind paying. If you feel like chipping in any small amount, thank you so much.'
+  ],
+  thanks: ['Thank you so much, really appreciate it 🙏', 'Means a lot — thank you ❤️', 'Thank you! Really grateful for the support.', 'Thank you so much. Chai’s on me next time ☕']
 };
 var loveLastPick = {};
 function lovePick(key) {
@@ -4865,10 +4844,6 @@ function loveShowStep(step) {
   if (step === 'pay') {
     document.getElementById('lovePayTitle').textContent = lovePick('payTitle');
     document.getElementById('lovePaySub').textContent = lovePick('paySub');
-    document.getElementById('loveQuip').textContent = '';
-    var inp = document.getElementById('loveAmt');
-    inp.value = '';
-    inp.placeholder = lovePick('placeholder');
     renderLovePay();
   }
   if (step === 'thanks') document.getElementById('loveThanks').textContent = lovePick('thanks');
@@ -4908,15 +4883,6 @@ function loveToSuggest() {
   closeLoveCard();
   setTimeout(openSuggestion, 250);
 }
-function loveAmount() {
-  var v = (document.getElementById('loveAmt').value || '').replace(/[^0-9]/g, '');
-  var n = v ? parseInt(v, 10) : 0;
-  return (n >= 1 && n <= 100000) ? n : 0;
-}
-function loveUpiQuery(amt) {
-  return 'pa=' + LOVE_UPI + '&pn=' + encodeURIComponent(LOVE_NAME) +
-    '&am=' + amt.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('NMIMS Class Companion');
-}
 function loveDevice() {
   var ua = navigator.userAgent || '';
   if (/android/i.test(ua)) return 'android';
@@ -4925,56 +4891,39 @@ function loveDevice() {
 }
 function renderLovePay() {
   var box = document.getElementById('lovePay');
-  var amt = loveAmount();
-  var dis = amt ? 'false' : 'true';
-  var label = amt ? '₹' + amt.toLocaleString('en-IN') : '';
-  var dev = loveDevice(), q = amt ? loveUpiQuery(amt) : '';
-  var altBox = '<div class="love-alt" id="loveAltQr" role="status" aria-live="polite" hidden>' +
-    '<div class="love-alt-row"><img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="92" height="92" loading="lazy" decoding="async">' +
-    '<div><b style="color:var(--ink)">UPI ID copied!</b><br>PhonePe blocks direct links to personal UPI IDs. Open PhonePe and paste <b translate="no">' + LOVE_UPI + '</b>, or save &amp; scan this QR' + (amt ? ' for <b>' + label + '</b>' : '') + '.</div></div>' +
-    '<div class="love-alt-actions">' +
-      '<a class="love-btn ghost" href="upi-qr.png" download="ronny-upi-qr.png">Save QR</a>' +
-      '<button type="button" class="love-btn" onclick="lovePaid(event,\'phonepe_manual\')">Done, I paid' + (label ? ' ' + label : '') + '</button>' +
-    '</div></div>';
-  if (dev === 'android') {
-    box.innerHTML = '<a class="love-btn" aria-disabled="' + dis + '" href="' + (amt ? 'upi://pay?' + q : '#') + '" onclick="return lovePaid(event,\'upi\')">' + (amt ? 'Pay ' + label + ' via UPI' : 'Enter an amount to pay') + '</a>' +
-      (amt ? '<button type="button" class="love-alt-trigger" onclick="lovePhonePeFallback()">Using PhonePe? Copy UPI ID &amp; QR instead</button>' + altBox : '');
-  } else if (dev === 'ios') {
-    box.innerHTML = (amt ? '' : '<a class="love-btn" aria-disabled="true" href="#">Enter an amount to pay</a>') +
-      (amt ? '<div class="love-pay-row">' +
-        '<a class="love-btn" href="gpay://upi/pay?' + q + '" onclick="return lovePaid(event,\'gpay\')">GPay</a>' +
-        '<a class="love-btn" href="paytmmp://pay?' + q + '" onclick="return lovePaid(event,\'paytm\')">Paytm</a>' +
-        '<button type="button" class="love-btn ghost" onclick="lovePhonePeFallback()">PhonePe</button></div>' + altBox : '');
-  } else {
-    box.innerHTML = '<div class="love-qr"><img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="132" height="132" loading="lazy" decoding="async"><p>Scan with any UPI app on your phone' + (amt ? ' and enter <b>' + label + '</b>' : '') + '.<br>Or pay to <b translate="no">' + LOVE_UPI + '</b>.</p></div>' +
-      '<button type="button" class="love-btn" aria-disabled="' + dis + '" onclick="lovePaid(event,\'qr\')">' + (amt ? 'Done, I paid ' + label : 'Enter an amount') + '</button>';
-  }
-}
-function lovePhonePeFallback() {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(LOVE_UPI).catch(function(){});
-  } else {
-    var ta = document.createElement('textarea');
-    ta.value = LOVE_UPI;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (er) {}
-    ta.remove();
-  }
-  var alt = document.getElementById('loveAltQr');
-  if (alt) alt.hidden = false;
-  loveTrack('love_phonepe_fallback', String(loveAmount() || ''));
+  var dev = loveDevice();
+  var isMob = dev === 'android' || dev === 'ios';
+  box.innerHTML =
+    '<div class="love-upi-box">' +
+      '<span class="love-upi-id" translate="no">' + LOVE_UPI + '</span>' +
+      '<button type="button" class="love-upi-copy" onclick="copyUpi(this)">Copy UPI ID</button>' +
+    '</div>' +
+    '<div class="love-steps">Copy the UPI ID above, open GPay, PhonePe, or Paytm, and enter whatever amount you&rsquo;d like.</div>' +
+    '<div class="love-qr">' +
+      '<img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="96" height="96" loading="lazy" decoding="async">' +
+      '<div><p>' + (isMob ? 'Or save this QR and scan it from your payment app.' : 'Or scan this QR directly from any UPI app on your phone.') + '</p>' +
+      (isMob ? '<a class="love-qr-save" href="upi-qr.png" download="ronny-upi-qr.png">Save QR image</a>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="love-pay-row">' +
+      '<button type="button" class="love-btn ghost" onclick="dismissLove()">Maybe later</button>' +
+      '<button type="button" class="love-btn" onclick="lovePaid(event,\'manual\')">I&rsquo;ve chipped in</button>' +
+    '</div>';
 }
 function lovePaid(e, via) {
-  if (!loveAmount()) { if (e) e.preventDefault(); return false; }
-  var st = loveState(); st.done = 'paid'; st.paidVia = via; saveLoveState(st);
+  var st = loveState(); st.done = 'paid'; st.paidVia = via || 'manual'; saveLoveState(st);
   renderUpNext();
-  loveTrack('love_pay_tap', via);
-  setTimeout(function() { loveShowStep('thanks'); }, via === 'qr' ? 0 : 900);
+  loveTrack('love_pay_tap', st.paidVia);
+  loveShowStep('thanks');
   return true;
 }
 function copyUpi(btn) {
-  var done = function() { var t = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(function() { btn.textContent = t; }, 1400); };
+  var done = function() {
+    var t = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    loveTrack('love_copy_upi', loveDevice());
+    setTimeout(function() { btn.textContent = t; }, 1800);
+  };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LOVE_UPI).then(done, function(){});
   else { var ta = document.createElement('textarea'); ta.value = LOVE_UPI; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (er) {} ta.remove(); }
 }
@@ -4989,20 +4938,6 @@ function initLove() {
     var v = +b.getAttribute('data-v');
     hearts.className = 'love-hearts hov-' + v;
     rateLove(v);
-  });
-  el.querySelector('.love-memes').addEventListener('click', function(e) {
-    var b = e.target.closest('.love-meme'); if (!b) return;
-    var m = b.getAttribute('data-m');
-    document.getElementById('loveQuip').textContent = lovePick(m);
-    b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
-    loveTrack('love_meme', m);
-    document.getElementById('loveAmt').focus();
-  });
-  var amtIn = document.getElementById('loveAmt');
-  amtIn.addEventListener('input', function() {
-    var clean = amtIn.value.replace(/[^0-9]/g, '').replace(/^0+/, '');
-    if (clean !== amtIn.value) amtIn.value = clean;
-    renderLovePay();
   });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !el.hidden) dismissLove(); });
 
