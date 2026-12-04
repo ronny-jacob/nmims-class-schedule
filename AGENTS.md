@@ -90,7 +90,7 @@ Treat every request as a product manager on a Google app team would. A request d
 
 | Destination | `showMainTab` id | Deep link | Contains |
 |---|---|---|---|
-| **Today** | `home` | (none) | Up next hero (current/next class, with the class after it), next or current meal, **Check attendance** chip (SAP), **Exam timetable** chip (only when exams are published), wall of love, Send feedback · Chip in. With no name chosen, the name search shows inline at the top. |
+| **Today** | `home` | (none) | Up next hero (current/next class, with the class after it), next or current meal, **portal chips: Check attendance (SAP), FMS Portal, Student Portal**, **Exam timetable** chip (only when exams are published), wall of love, Send feedback · Chip in. With no name chosen, the name search shows inline at the top. |
 | **Classes** | `tt` | `#tt` | Range segmented buttons (Today / Tomorrow / This week / Next week), day header, agenda cards or grid, exam timetable card, "updated" note. **Cards/Grid switch lives in the top bar** and is only visible on this tab. |
 | **Food** | `food` | `#food` | Today / Tomorrow / This week / Next week. A day view lists meals; a week view shows a grid. "This/Next week" map to the mess's alternating `week1`/`week2` menus through `getMenuWeekForDate()`. |
 | **Faculty** | `faculty` | `#faculty` | Search, an expandable list of faculty, and a This/Next week grid per person. |
@@ -98,9 +98,8 @@ Treat every request as a product manager on a Google app team would. A request d
 
 **Top app bar.** The title is set by `showMainTab` from `TAB_TITLES`. **Overflow menu (⋮)**, in this order:
 1. Theme (opens the Theme dialog: mode System / Light / Dark, plus colour swatches)
-2. FMS Portal, Student Portal
-3. Send feedback, Install app (hidden when already installed), Support this app
-4. Don't tap this (easter egg)
+2. Send feedback, Install app (hidden when already installed), Support this app
+3. Don't tap this (easter egg)
 
 **Avatar.** Shows the student's initials, or a person icon when no name is chosen. It opens the **profile sheet**: a bottom sheet on phones, a dialog on wider screens. The sheet holds the name search, roll/major/minor, the three portal links and the enrolled subjects.
 
@@ -109,7 +108,7 @@ Treat every request as a product manager on a Google app team would. A request d
 ### 3.1 Where things go: placement rules
 1. **Five destinations maximum** (M3 limit for navigation bars). A new feature goes *inside* an existing destination, usually as a tab, segment or card. It doesn't get a new destination.
 2. **Only the current tab's content goes under the top bar.** Nothing personal (identity, Up next, links) repeats across tabs.
-3. **Frequency decides distance.** Daily tasks are one tap away on Today. Weekly tasks get their own destination. Rare tasks (settings, feedback, install, support, portals other than Attendance) go in ⋮.
+3. **Frequency decides distance.** Daily tasks are one tap away on Today. Weekly tasks get their own destination. Rare tasks (settings, feedback, install, support) go in ⋮. The three college portals sit together on Today (owner's decision; see the decision log), and nowhere else except the profile sheet.
 4. **Contextual actions go in the top bar** of their own destination (e.g. Cards/Grid on Classes), never in a global row.
 5. **A floating action button (FAB) is only for a screen's single most important action.** No screen currently needs one; don't add one for install, feedback or support.
 6. **Seasonal features** (exams) show a chip or card on Today only while they're relevant, and live permanently in their home destination.
@@ -121,7 +120,7 @@ Treat every request as a product manager on a Google app team would. A request d
 |---|---|---|---|
 | 1 | Where's my next class, which room, who's teaching? | Several times a day | Open app → Today hero |
 | 2 | What's in the mess now or next? | Daily | Today meal card → Food |
-| 3 | Check my attendance | Most days | Today → Check attendance |
+| 3 | Check attendance / open FMS or the Student Portal | Most days | Today → portal chips |
 | 4 | My week / tomorrow | Weekly | Classes → range |
 | 5 | When is Prof X free / where? | Occasional | Faculty → search → expand |
 | 6 | Who's in my electives / compare with friends | Occasional | People → Classmates |
@@ -368,5 +367,6 @@ All five pass WCAG AA on the §4.7 pairs, with a minimum of 5.2:1 in light mode 
 | Food "This/Next week" | Students think in dates, not the mess's Week 1/Week 2 cycle. |
 | Theme: System / Light / Dark in ⋮ | The old toggle had no way back to following the phone's own setting. |
 | Multiple palettes follow §4.7 | Palettes are token sets only, so every screen stays consistent and dark mode keeps working. |
+| All three portals on Today, not in ⋮ | Owner's call: students use FMS and the Student Portal often enough that they belong next to Attendance. They're grouped as one row of assist chips so they read as a single "college links" set. |
 | Five palettes in a Theme dialog (mode + colour together) | More than four options don't fit a menu group; combining mode and colour mirrors Android's "Wallpaper & style". Subject, meal and status colours stay fixed so they keep their meaning. |
 | Install as a one-time snackbar | A FAB is reserved for a screen's main action. |
