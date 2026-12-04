@@ -2,6 +2,8 @@
 
 This file is for any person or AI assistant (ChatGPT, Claude, Gemini, Copilot, Cursor, Codex…) making changes to this repo. Read all of it before you change anything. It records what the product is, who it's for, how the code is put together, and the design rules the product team follows. **When a request conflicts with this guide, follow the guide and point out the conflict. If the owner then confirms the change, update this file in the same commit.**
 
+**Keep this guide true.** Any change that adds or alters a destination, a token, a colour job, a type level, a component, a `localStorage` key, a deep link or a user-facing setting must update the matching section of this file **in the same commit**. Code and guide must never disagree; if they do, fix whichever is wrong before doing anything else.
+
 ---
 
 ## 1. Product
@@ -230,7 +232,28 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
 | Progress | `.un-progress`, `.bb`/`.bf` | Linear progress: `primary` on a primary-tinted track |
 | Badge | `.exam-badge` | Large badge, `error` |
 
-### 4.6 Layout
+### 4.7 Multiple colour themes (how to add them)
+The app currently ships one palette (Amber). If more palettes are added, build them **this way only**:
+
+1. **A palette is only a set of colour tokens.** It may change `--md-sys-color-*` and `--md-custom-*` and nothing else. Type, shape, elevation, motion, layout, icons and the category colours (`--sub-*`, `--mk-*`) are shared by every palette.
+2. **Generate every palette** with `tools/gen-scheme.mjs` (tonal-spot method, warm or neutral surfaces at chroma about 4). Never pick role colours by hand. Check WCAG AA for `primary`/`surface`, `on-primary`/`primary`, `on-surface-variant`/`surface-container-high`, `on-secondary-container`/`secondary-container`, in both light and dark.
+3. **Token blocks:** the default palette stays on `:root` and `html[data-theme=dark]`. Each extra palette adds exactly two blocks:
+   ```css
+   html[data-palette=teal]{ /* light roles */ }
+   html[data-palette=teal][data-theme=dark]{ /* dark roles */ }
+   ```
+   No component rule may mention a palette name. If a component looks wrong in one palette, the component is using the wrong role.
+4. **State:** store the choice in `localStorage` key **`nmims-palette`** (absent = default). Apply it in the inline `<head>` script **before first paint**, next to `data-theme`, so there is no flash. Keep light/dark (`nmims-theme`) independent of the palette.
+5. **`<meta name="theme-color">`** must follow the active palette and mode. Read `--md-sys-color-surface` with `getComputedStyle` rather than using hard-coded hex values.
+6. **Where the user picks it:** in the ⋮ menu, as a second radio group "Colour" under "Theme", using `role="menuitemradio"` and `aria-checked`, with a colour swatch per item. With more than four palettes, use one "Theme…" menu item that opens a basic dialog with a swatch grid. Don't add a destination, a FAB or a footer control for it.
+7. **The manifest** keeps the default palette's colours (it can't change at runtime).
+8. **Update this file in the same commit:** add each palette to the table below, add a row to the decision log, and keep the §4.2 role table describing the default palette.
+
+| Palette | `data-palette` | Generator command | Status |
+|---|---|---|---|
+| Amber (default) | none (`:root`) | `node /tmp/g.mjs '#9a6a1f' 40 '#9a6a1f' 4 24` | Shipped |
+
+### 4.8 Layout
 - **Breakpoints:** compact `<600px` (navigation bar, 16px margins); medium `≥600px` (rail, 24px margins); expanded `≥840px` (Up next becomes two columns). JS uses `(max-width:599px)` for the same split.
 - **Content width:** max 1040px (1120px from 1240px). Vertical gap between blocks: 16px (20px from 600px).
 - **Touch targets:** at least 48×48dp. Visually smaller controls get an invisible hit area.
@@ -265,6 +288,8 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
    - [ ] No console errors. The script still parses (for example `node -e "new Function(<script contents>)"`).
    - [ ] The data markers in §2 are untouched; `extract.py` can still run
    - [ ] Contrast, 48dp targets, keyboard focus, reduced motion
+   - [ ] If the change touched any design-system or structural decision: `AGENTS.md` is updated in this commit (sections, tables, decision log)
+   - [ ] If palettes exist: every palette checked in light and dark
 5. **Commit messages:** an imperative subject line, then the why. One logical change per commit.
 
 ## 8. Do and don't (quick reference)
@@ -297,4 +322,5 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
 | Five destinations; Subjects and Free together inside People | M3 navigation limit; both are about classmates. |
 | Food "This/Next week" | Students think in dates, not the mess's Week 1/Week 2 cycle. |
 | Theme: System / Light / Dark in ⋮ | The old toggle had no way back to following the phone's own setting. |
+| Multiple palettes, if added, follow §4.7 | Palettes are token sets only, so every screen stays consistent and dark mode keeps working. |
 | Install as a one-time snackbar | A FAB is reserved for a screen's main action. |
