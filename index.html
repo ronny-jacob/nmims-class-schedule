@@ -762,6 +762,12 @@ main{scroll-margin-top:84px}
 .love-upi-copy{flex-shrink:0;min-height:40px;padding:0 14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:transform .12s,opacity .15s}
 .love-upi-copy:active{transform:scale(.97)}
 .love-steps{font-size:12.5px;line-height:1.5;color:var(--text-muted)}
+.love-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.love-app-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:none;border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(74,58,44,.08);transition:background-color .15s,transform .12s}
+@media(hover:hover){.love-app-btn:hover{background:var(--accent-bg)}}
+.love-app-btn:active{transform:scale(.97)}
+.love-copy-status{font-size:12px;font-weight:600;color:var(--suggest);min-height:0}
+.love-copy-status:empty{display:none}
 .love-qr{display:flex;gap:14px;align-items:center;padding:10px;border-radius:14px;background:var(--surface-2)}
 .love-qr img{width:96px;height:96px;padding:6px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgba(74,58,44,.1);flex-shrink:0}
 .love-qr p{font-size:12.5px;line-height:1.45;color:var(--text-muted)}
@@ -4784,6 +4790,7 @@ function initSpotlight() {
 
 /* ── Love rating + contribution ─────────────────────────────── */
 var LOVE_UPI = 'ronnymj-1@okicici';
+var LOVE_WA = '917403439075';
 var LOVE_NAME = 'Ronny Jacob';
 var LOVE_KEY = 'tt_love';
 var LOVE_DAYS_KEY = 'tt_love_days';
@@ -4893,15 +4900,29 @@ function renderLovePay() {
   var box = document.getElementById('lovePay');
   var dev = loveDevice();
   var isMob = dev === 'android' || dev === 'ios';
+  var gpayUrl = dev === 'android' ? 'intent://#Intent;package=com.google.android.apps.nbu.paisa.user;end' : 'gpay://';
+  var phonepeUrl = dev === 'android' ? 'intent://#Intent;package=com.phonepe.app;end' : 'phonepe://';
+  var paytmUrl = dev === 'android' ? 'intent://#Intent;package=net.one97.paytm;end' : 'paytmmp://';
+  var waUrl = 'https://wa.me/' + LOVE_WA;
+  var appRow = isMob
+    ? '<div class="love-steps">Tap an app below &mdash; it copies the UPI ID and opens the app (or opens WhatsApp chat directly to pay via &#8377;):</div>' +
+      '<div class="love-apps">' +
+        '<a class="love-app-btn" href="' + gpayUrl + '" onclick="loveCopyAndOpen(\'gpay\',\'GPay\')">GPay</a>' +
+        '<a class="love-app-btn" href="' + phonepeUrl + '" onclick="loveCopyAndOpen(\'phonepe\',\'PhonePe\')">PhonePe</a>' +
+        '<a class="love-app-btn" href="' + paytmUrl + '" onclick="loveCopyAndOpen(\'paytm\',\'Paytm\')">Paytm</a>' +
+        '<a class="love-app-btn" href="' + waUrl + '" onclick="loveOpenWa()">WhatsApp</a>' +
+      '</div>' +
+      '<div class="love-copy-status" id="loveCopyStatus" role="status" aria-live="polite"></div>'
+    : '<div class="love-steps">Copy the UPI ID above, scan the QR below from any UPI app, or <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600" onclick="loveOpenWa()">open WhatsApp</a> to pay directly.</div>';
   box.innerHTML =
     '<div class="love-upi-box">' +
       '<span class="love-upi-id" translate="no">' + LOVE_UPI + '</span>' +
-      '<button type="button" class="love-upi-copy" onclick="copyUpi(this)">Copy UPI ID</button>' +
+      '<button type="button" class="love-upi-copy" onclick="copyUpi(this)">Copy ID</button>' +
     '</div>' +
-    '<div class="love-steps">Copy the UPI ID above, open GPay, PhonePe, or Paytm, and enter whatever amount you&rsquo;d like.</div>' +
+    appRow +
     '<div class="love-qr">' +
       '<img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="96" height="96" loading="lazy" decoding="async">' +
-      '<div><p>' + (isMob ? 'Or save this QR and scan it from your payment app.' : 'Or scan this QR directly from any UPI app on your phone.') + '</p>' +
+      '<div><p>' + (isMob ? 'Prefer QR? Save this image and scan it inside your payment app.' : 'Scan this QR directly from any UPI app on your phone.') + '</p>' +
       (isMob ? '<a class="love-qr-save" href="upi-qr.png" download="ronny-upi-qr.png">Save QR image</a>' : '') +
       '</div>' +
     '</div>' +
@@ -4909,6 +4930,32 @@ function renderLovePay() {
       '<button type="button" class="love-btn ghost" onclick="dismissLove()">Maybe later</button>' +
       '<button type="button" class="love-btn" onclick="lovePaid(event,\'manual\')">I&rsquo;ve chipped in</button>' +
     '</div>';
+}
+function loveCopyRaw() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(LOVE_UPI).catch(function(){});
+    return true;
+  }
+  var ta = document.createElement('textarea');
+  ta.value = LOVE_UPI;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (er) {}
+  ta.remove();
+  return true;
+}
+function loveCopyAndOpen(via, label) {
+  loveCopyRaw();
+  var st = document.getElementById('loveCopyStatus');
+  if (st) st.textContent = 'UPI ID copied \u2014 opening ' + label + '\u2026';
+  loveTrack('love_open_app', via);
+}
+function loveOpenWa() {
+  var st = document.getElementById('loveCopyStatus');
+  if (st) st.textContent = 'Opening WhatsApp chat\u2026';
+  loveTrack('love_open_app', 'whatsapp');
 }
 function lovePaid(e, via) {
   var st = loveState(); st.done = 'paid'; st.paidVia = via || 'manual'; saveLoveState(st);
