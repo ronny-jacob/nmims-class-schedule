@@ -4900,9 +4900,9 @@ function renderLovePay() {
   var box = document.getElementById('lovePay');
   var dev = loveDevice();
   var isMob = dev === 'android' || dev === 'ios';
-  var gpayUrl = dev === 'android' ? 'intent://#Intent;package=com.google.android.apps.nbu.paisa.user;end' : 'gpay://';
-  var phonepeUrl = dev === 'android' ? 'intent://#Intent;package=com.phonepe.app;end' : 'phonepe://';
-  var paytmUrl = dev === 'android' ? 'intent://#Intent;package=net.one97.paytm;end' : 'paytmmp://';
+  var gpayUrl = dev === 'android' ? 'intent://upi/#Intent;scheme=tez;package=com.google.android.apps.nbu.paisa.user;end' : 'gpay://';
+  var phonepeUrl = dev === 'android' ? 'intent://#Intent;scheme=phonepe;package=com.phonepe.app;end' : 'phonepe://';
+  var paytmUrl = dev === 'android' ? 'intent://#Intent;scheme=paytmmp;package=net.one97.paytm;end' : 'paytmmp://';
   var waUrl = 'https://wa.me/' + LOVE_WA;
   var appRow = isMob
     ? '<div class="love-steps">Tap an app below &mdash; it copies the UPI ID and opens the app (or opens WhatsApp chat directly to pay via &#8377;):</div>' +
