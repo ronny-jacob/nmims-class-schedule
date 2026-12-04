@@ -749,7 +749,7 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 }
 
 /* ══ Heading hierarchy (M3 type roles) ══
-   L1 hero ............ headline-medium 28 (headline-large 32 ≥600)  regular
+   L1 hero ............ headline-medium 28 (headline-large 32 ≥600)  emphasized 500
    L2 screen section .. headline-small 24                          regular
    L3 card / group .... title-large 22  ·  dialogs headline-small 24 regular
    L4 item ............ title-medium 16 / title-small 14            medium (500)
@@ -760,6 +760,9 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .cls-fac{margin-left:auto;font:var(--md-sys-typescale-body-small);letter-spacing:.4px;color:var(--md-sys-color-on-surface-variant)}
 .cls-names{display:flex;flex-wrap:wrap;gap:4px}
 .si2-name{flex-shrink:0;font-weight:500}
+/* Hero uses the M3 Expressive emphasized headline (Medium 500) */
+.un-title{font-weight:500;letter-spacing:-.2px}
+.un-meal .un-title{font-weight:400;letter-spacing:0}
 </style>
 </head>
 <body>
