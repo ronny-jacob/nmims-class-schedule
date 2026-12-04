@@ -70,9 +70,9 @@ Treat every request as a product manager on a Google app team would. A request d
 - **No build step, no frameworks, no CDNs.** The Content-Security-Policy in `<head>` only allows `'self'` (plus `script.google.com` for analytics). Fonts, icons and images must be self-hosted or inline. Don't add `<link>` or `<script src>` to other hosts.
 - **Stay in one file.** CSS goes in the single `<style>` block; JS in the main `<script>`. Inline `style=""` is only for data-driven values such as `--h` (subject hue) and grid template columns.
 - **Old-browser-safe JS.** The script uses `var` and plain functions so it runs on old Android WebViews. Match that style.
-- **`localStorage` keys in use:** `tt_saved_roll` (chosen student), `nmims-theme` (`light`/`dark`; absent = follow system), `tt_view_day`/`tt_view_week`, `examsSeen`, `freeSeen`, `tt_love`, `tt_love_days`, recent searches. Don't rename them, or returning users lose their settings.
+- **`localStorage` keys in use:** `tt_saved_roll` (chosen student), `nmims-theme` (`light`/`dark`; absent = follow system), `nmims-palette` (`teal`/`rose`/`slate`/`moss`; absent = Amber), `tt_view_day`/`tt_view_week`, `examsSeen`, `freeSeen`, `tt_love`, `tt_love_days`, recent searches. Don't rename them, or returning users lose their settings.
 
-**Main JS entry points:** `showMainTab(id, btn)` switches destinations; `goMainTab(id)` does the same from code; `openTabFromUrl()` handles deep links; `applySelectedStudent()` / `clearStudent()` set and clear identity; `syncIdentity()`, `openProfile()`, `closeProfile()` handle the avatar and sheet; `toggleOverflow()` / `closeOverflow()` and `setThemeMode('system'|'light'|'dark')` drive the menu and theme. The rest: `showPeopleView('classmates'|'subjects'|'free')`, `renderTimetable()`, `renderFoodMenu()`, `renderFacultyTimetable()`, `renderUpNext()`, `rT()`/`rMx()` (rosters, matrix), `rSu()` (subjects table), `renderFreeTogether()`, `renderExams()`, `goExams()`, `openSuggestion()`, `openLove()`, `onDontClick()`, `onInstallClick()`.
+**Main JS entry points:** `showMainTab(id, btn)` switches destinations; `goMainTab(id)` does the same from code; `openTabFromUrl()` handles deep links; `applySelectedStudent()` / `clearStudent()` set and clear identity; `syncIdentity()`, `openProfile()`, `closeProfile()` handle the avatar and sheet; `toggleOverflow()` / `closeOverflow()` drive the menu; `openThemeDialog()`, `setThemeMode('system'|'light'|'dark')`, `setPalette(id)`, `paletteName()` and `syncThemeUi()` drive themes. The rest: `showPeopleView('classmates'|'subjects'|'free')`, `renderTimetable()`, `renderFoodMenu()`, `renderFacultyTimetable()`, `renderUpNext()`, `rT()`/`rMx()` (rosters, matrix), `rSu()` (subjects table), `renderFreeTogether()`, `renderExams()`, `goExams()`, `openSuggestion()`, `openLove()`, `onDontClick()`, `onInstallClick()`.
 
 ---
 
@@ -97,7 +97,7 @@ Treat every request as a product manager on a Google app team would. A request d
 | **People** | `students` | `#students` (`#subjects` opens the Subjects tab) | Primary tabs: **Classmates** (compare with classmates; Trim IV / V / VI / Matrix rosters), **Subjects** (sortable table of every class with rosters), **Free together** (find common free slots). Placement stats sit at the bottom. |
 
 **Top app bar.** The title is set by `showMainTab` from `TAB_TITLES`. **Overflow menu (⋮)**, in this order:
-1. Theme: System default / Light / Dark
+1. Theme (opens the Theme dialog: mode System / Light / Dark, plus colour swatches)
 2. FMS Portal, Student Portal
 3. Send feedback, Install app (hidden when already installed), Support this app
 4. Don't tap this (easter egg)
@@ -247,6 +247,7 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
 | Suggestions | `.sd` | Menu / docked search results, 56dp two-line items |
 | Ranges / sorts | `.pill-group:not(#mainNav)`, `.fac-seg`, `.love-by` | Segmented buttons, 40dp; check icon on the selected segment from 600px |
 | View switch | `.tt-view-toggle` | Icon segmented buttons in the top bar |
+| Theme dialog | `#themeOverlay`, `.th-mode`, `.sw-btn`/`.sw` | Basic dialog; segmented buttons for mode; swatch radio group (48dp circles that morph to a rounded square when selected, with a check) |
 | Sub-pages | `.ptabs` (People), `#mainTabs` (trims), `.exam-tabs` | Primary tabs (People); secondary tabs (inside cards) |
 | Hero | `.un-tile` | Large card, `surface-container-high`; category colour only in `.un-code` |
 | Cards | `.card`, `.fm-single`, `.tt-ag-day`, `.exam-card`, `.free-card` | Filled card on `surface-container-low`, radius 16 |
@@ -262,7 +263,7 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
 | Badge | `.exam-badge` | Large badge, `error` |
 
 ### 4.7 Multiple colour themes (how to add them)
-The app currently ships one palette (Amber). If more palettes are added, build them **this way only**:
+The app ships **five palettes** (table below; Amber is the default). Add, change or remove palettes **this way only**:
 
 1. **A palette is only a set of colour tokens.** It may change `--md-sys-color-*` and `--md-custom-*` and nothing else. Type, shape, elevation, motion, layout, icons and the category colours (`--sub-*`, `--mk-*`) are shared by every palette.
 2. **Generate every palette** with `tools/gen-scheme.mjs` (tonal-spot method, warm or neutral surfaces at chroma about 4). Never pick role colours by hand. Check WCAG AA for `primary`/`surface`, `on-primary`/`primary`, `on-surface-variant`/`surface-container-high`, `on-secondary-container`/`secondary-container`, in both light and dark.
@@ -274,7 +275,7 @@ The app currently ships one palette (Amber). If more palettes are added, build t
    No component rule may mention a palette name. If a component looks wrong in one palette, the component is using the wrong role.
 4. **State:** store the choice in `localStorage` key **`nmims-palette`** (absent = default). Apply it in the inline `<head>` script **before first paint**, next to `data-theme`, so there is no flash. Keep light/dark (`nmims-theme`) independent of the palette.
 5. **`<meta name="theme-color">`** must follow the active palette and mode. Read `--md-sys-color-surface` with `getComputedStyle` rather than using hard-coded hex values.
-6. **Where the user picks it:** in the ⋮ menu, as a second radio group "Colour" under "Theme", using `role="menuitemradio"` and `aria-checked`, with a colour swatch per item. With more than four palettes, use one "Theme…" menu item that opens a basic dialog with a swatch grid. Don't add a destination, a FAB or a footer control for it.
+6. **Where the user picks it:** ⋮ → **Theme** opens a basic dialog (`#themeOverlay`). It has a **Mode** segmented button (System / Light / Dark) and a **Colour** radio group of swatches (`.sw-btn`, `role="radio"`, arrow keys move between them). The palette list lives in two places, `PALETTES` in the `<head>` script and the swatch buttons in the dialog, and they must stay in the same order with the default first. Don't add a destination, a FAB or a footer control for it.
 7. **The manifest** keeps the default palette's colours (it can't change at runtime).
 8. **Update this file in the same commit:** add each palette to the table below, add a row to the decision log, and keep the §4.2 role table describing the default palette.
 9. **How the picker should feel** (the product brief for this feature is already decided):
@@ -289,6 +290,12 @@ The app currently ships one palette (Amber). If more palettes are added, build t
 | Palette | `data-palette` | Generator command | Status |
 |---|---|---|---|
 | Amber (default) | none (`:root`) | `node /tmp/g.mjs '#9a6a1f' 40 '#9a6a1f' 4 24` | Shipped |
+| Teal | `teal` | `node /tmp/g.mjs '#006a60' 36 '#006a60' 4 24` | Shipped |
+| Rose | `rose` | `node /tmp/g.mjs '#a8485f' 40 '#a8485f' 4 24` | Shipped |
+| Slate | `slate` | `node /tmp/g.mjs '#3d5f9a' 36 '#3d5f9a' 4 24` | Shipped |
+| Moss | `moss` | `node /tmp/g.mjs '#56702a' 36 '#56702a' 4 24` | Shipped |
+
+All five pass WCAG AA on the §4.7 pairs, with a minimum of 5.2:1 in light mode and 7.2:1 in dark. In the CSS, each palette's blocks sit right after `html[data-theme=light]{…}`, followed by the swatch colours (`.sw[data-p=…]{--s1 primary; --s2 secondary-container; --s3 tertiary}`) for light and dark. A palette change cross-fades through `html.theme-fade` (200ms, `standard`; skipped under reduced motion). To add a palette: generate it, add its two token blocks and two swatch rules, add its id to `PALETTES` and its swatch button to the dialog, check contrast, and add a row here.
 
 ### 4.8 Layout
 - **Breakpoints:** compact `<600px` (navigation bar, 16px margins); medium `≥600px` (rail, 24px margins); expanded `≥840px` (Up next becomes two columns). JS uses `(max-width:599px)` for the same split.
@@ -360,5 +367,6 @@ The app currently ships one palette (Amber). If more palettes are added, build t
 | Five destinations; Subjects and Free together inside People | M3 navigation limit; both are about classmates. |
 | Food "This/Next week" | Students think in dates, not the mess's Week 1/Week 2 cycle. |
 | Theme: System / Light / Dark in ⋮ | The old toggle had no way back to following the phone's own setting. |
-| Multiple palettes, if added, follow §4.7 | Palettes are token sets only, so every screen stays consistent and dark mode keeps working. |
+| Multiple palettes follow §4.7 | Palettes are token sets only, so every screen stays consistent and dark mode keeps working. |
+| Five palettes in a Theme dialog (mode + colour together) | More than four options don't fit a menu group; combining mode and colour mirrors Android's "Wallpaper & style". Subject, meal and status colours stay fixed so they keep their meaning. |
 | Install as a one-time snackbar | A FAB is reserved for a screen's main action. |
