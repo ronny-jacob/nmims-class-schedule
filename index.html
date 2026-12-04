@@ -11,7 +11,9 @@
 <meta name="description" content="Timetable, food menu, classmates, and placement announcements for the NMIMS class.">
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#594c40">
+<meta name="theme-color" content="#594c40" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15110e" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1318,6 +1320,40 @@ main:focus{outline:none}
 .celeb{transition-property:opacity,border-color,box-shadow}
 .si-more{height:1px}
 .un-progress span{width:100%;transform-origin:left center;transition:transform .6s cubic-bezier(.32,.72,0,1)}
+/* ══ Dark mode: follows the system setting ══ */
+@media (prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#15110e;--surface:#1e1a16;--surface-2:#27221d;--border:#3a332c;--border-light:#2c2620;--ink:#f1ebe4;--text:#ece5dd;--text-muted:#b9afa4;--text-light:#b9afa4;--c1:#f1ebe4;--c2:#b9afa4;--c3:#a0968b;--accent:#7a6653;--accent-bg:#2a241e;--accent-active:#3a3128;--suggest:#8ec3b3;--suggest-bg:#1d2a26;--suggest-line:#2e463f;--ring:rgba(255,255,255,.08);--tray:rgba(255,255,255,.04);--hl:inset 0 1px 1px rgba(255,255,255,.06);--lift:0 18px 40px -18px rgba(0,0,0,.65);--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow:0 6px 18px -6px rgba(0,0,0,.5);--shadow-md:0 16px 36px -10px rgba(0,0,0,.6)}
+body{background:#15110e;background-image:radial-gradient(900px 560px at 6% -8%,hsl(28 30% 15% / .9),transparent 64%)}
+body::before{opacity:.06}
+.mt th,.st th{background:#27221d}
+.cal-sessions,.tt-ag-day-count,.fac-count,.rn.ru{background:#2e2822;color:var(--text)}
+.id-chips .id-chip.subj{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px #3a332c}
+.id-chips .id-chip.subj::before{background:hsl(var(--h),60%,62%)}
+.un-class{background:hsl(var(--h),26%,17%)}
+.un-class .un-title,.un-class .un-meta b,.un-class .un-later b{color:hsl(var(--h),55%,90%)}
+.un-class .un-code{background:hsl(var(--h),32%,28%);color:hsl(var(--h),60%,92%)}
+.un-class .un-progress{background:hsl(var(--h),18%,27%)}
+.un-class .un-progress span{background:hsl(var(--h),58%,62%)}
+.un-class .un-eyebrow,.un-class .un-meta,.un-class .un-later,.un-class .un-time{color:hsl(var(--h),20%,78%)}
+.un-class .un-live{color:#8fe0b3}
+.un-class .un-count,.un-count{background:rgba(255,255,255,.1);color:var(--text)}
+.fm-brk{--fm-ink:#f3d58a;--fm-bg:60,48,20}
+.fm-lun{--fm-ink:#f5b49e;--fm-bg:64,34,26}
+.fm-snk{--fm-ink:#a6dcab;--fm-bg:28,50,32}
+.fm-din{--fm-ink:#c9bff7;--fm-bg:42,38,70}
+.tt-ag-card{box-shadow:inset 3px 0 0 hsl(var(--h),55%,58%),inset 0 0 0 1px #3a332c}
+.dntc-btn{color:#e0a999;box-shadow:var(--shadow-sm),inset 0 0 0 1px #4a342e}
+.dntc-toast,.love,.sf-modal,.free-tooltip{background:var(--surface);color:var(--text)}
+.sd,.sl{background:var(--surface)}
+.skip-link{background:#7a6653}
+#mainNav{background:rgba(30,26,22,.8)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),inset 0 1px 1px rgba(255,255,255,.06),0 18px 40px -14px rgba(0,0,0,.7)!important}
+#mainNav>.seg-ind{background:#6e5b49}
+.un-love span{color:#f0a898}
+.love-link span{color:#e6d3bd;text-decoration-color:rgba(230,211,189,.4)}
+.exam-badge{background:#2f6b5a;color:#fff}
+.love-link:hover{background:rgba(255,255,255,.06)}
+.tb[style*="background:var(--accent)"]{color:#fff!important}
+}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 </style>
 </head>
