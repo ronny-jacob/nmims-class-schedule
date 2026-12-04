@@ -52,14 +52,14 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .id-chip-ppo{background:#f6e7c8;color:#8a5a14;box-shadow:0 1px 2px rgba(138,90,20,.12),inset 0 1px 0 rgba(255,255,255,.5)}
 .id-chip-final{background:var(--accent-bg);color:var(--accent);box-shadow:0 1px 2px rgba(44,42,38,.08),inset 0 1px 0 rgba(255,255,255,.5)}
 .id-actions{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
-.id-att-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;min-height:38px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:var(--font);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--shadow-sm);transition:all .12s ease;-webkit-tap-highlight-color:transparent}
+.id-att-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;min-height:38px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:var(--font);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s,transform .12s;-webkit-tap-highlight-color:transparent}
 @media(hover:hover){.id-att-btn:hover{background:var(--accent-bg);border-color:var(--text-muted);color:var(--text)}}
 .id-att-btn:active{transform:scale(.97);background:var(--accent-active)}
 .id-att-btn svg{width:12px;height:12px;flex-shrink:0;color:var(--text-muted);transition:transform .12s,color .12s}
 @media(hover:hover){.id-att-btn:hover svg{transform:translate(1px,-1px);color:var(--text)}}
 .pill-group{position:relative;display:flex;gap:3px;padding:3px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
 .pill-group::after{content:'';position:absolute;top:0;right:0;bottom:0;width:24px;pointer-events:none;background:linear-gradient(to right,transparent 0%,color-mix(in srgb,var(--bg) 88%,transparent) 65%,var(--bg) 100%);border-radius:0 var(--radius-sm) var(--radius-sm) 0;z-index:1}
-.pill{flex-shrink:0;border:none;padding:11px 16px;min-height:38px;border-radius:8px;font-size:12px;font-weight:550;cursor:pointer;background:transparent;color:var(--text-muted);-webkit-tap-highlight-color:transparent;transition:all .12s;white-space:nowrap}
+.pill{flex-shrink:0;border:none;padding:11px 16px;min-height:38px;border-radius:8px;font-size:12px;font-weight:550;cursor:pointer;background:transparent;color:var(--text-muted);-webkit-tap-highlight-color:transparent;transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s,transform .12s;white-space:nowrap}
 @media(hover:hover){.pill:hover{color:var(--text);background:var(--accent-bg)}}
 .pill:active{background:var(--accent-active)}.pill.active{background:var(--accent);color:var(--surface);box-shadow:0 1px 3px rgba(44,42,38,.15)}@media(hover:hover){.pill.active:hover{background:var(--accent)}}.pill.active:active{background:var(--accent)}
 .pill.sm{padding:9px 14px;min-height:36px;font-size:11px}
@@ -93,7 +93,7 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .tt-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tt-controls .pill-group{flex:1;min-width:210px}
 .tt-view-toggle{display:inline-flex;gap:2px;padding:3px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);flex-shrink:0}
-.tt-vt-btn{display:inline-flex;align-items:center;gap:5px;border:none;padding:7px 11px;min-height:36px;border-radius:7px;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:11.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .12s;white-space:nowrap}
+.tt-vt-btn{display:inline-flex;align-items:center;gap:5px;border:none;padding:7px 11px;min-height:36px;border-radius:7px;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:11.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s,transform .12s;white-space:nowrap}
 .tt-vt-btn svg{width:13px;height:13px;flex-shrink:0}
 @media(hover:hover){.tt-vt-btn:hover{color:var(--text);background:var(--accent-bg)}}
 .tt-vt-btn.active{background:var(--accent);color:var(--surface);box-shadow:0 1px 3px rgba(44,42,38,.15)}
@@ -1297,6 +1297,22 @@ body{min-height:100vh;min-height:100dvh}
 .id-att-btn svg{box-sizing:content-box;width:12px;height:12px;padding:5px;border-radius:50%;background:rgba(0,0,0,.06)}
 .id-att-btn:hover svg{background:hsl(24,46%,32%);color:#fff}
 #mainNav .pill{min-height:40px}
+/* ══ UI guideline pass: targets, touch, skip link, scroll margin ══ */
+button,a,input,select,textarea,.pill,[role=button]{touch-action:manipulation}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:90;padding:10px 16px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;transition:top .3s cubic-bezier(.32,.72,0,1)}
+.skip-link:focus{top:12px}
+h1,h2,h3,[id^=panel-]{scroll-margin-top:80px}
+main:focus{outline:none}
+.rm{position:relative;border:none;background:none;padding:0 2px;font:inherit;color:inherit;cursor:pointer}
+.rm::after,.free-chip-x::after,.sd-x::after{content:'';position:absolute;inset:-14px}
+.free-chip-x{position:relative}
+@media(max-width:639px){
+ .pill,.id-att-btn,.tt-vt-btn,.sf-btn,.dntc-btn,.love-btn,.exam-tab,.rt-btn,.un-love,.exam-hd,.sd-x,.celeb-x,.sf-x,.love-x,.id-clear{min-height:44px!important}
+ .tt-vt-btn,.pill.sm,.sd-x,.id-clear,.celeb-x,.sf-x,.love-x,.dntc-x{min-width:44px!important}
+ .love-link{min-height:44px!important;display:inline-flex;align-items:center;gap:.3em}
+ .rt-btn{min-width:44px!important}
+ .love{min-height:0}
+}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 </style>
 </head>
@@ -1309,14 +1325,15 @@ body{min-height:100vh;min-height:100dvh}
   <button type="button" class="celeb-x" onclick="dismissCelebration()" aria-label="Dismiss">&#215;</button>
 </div>
 <div id="celebConfetti" class="celeb-confetti" aria-hidden="true"></div>
-<h1 class="sr-only">NMIMS Class Companion</h1>
+<a class="skip-link" href="#main">Skip to content</a>
+<h1 class="sr-only"><span translate="no">NMIMS</span> Class Companion</h1>
 <div class="wrap">
   <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite" hidden>Offline &mdash; showing cached schedule</div>
   <div class="id-bar">
     <div class="id-row">
       <span class="id-greeting">You:</span>
       <div style="position:relative;flex:1;min-width:160px">
-        <input id="studentSelect" class="id-select" type="text" placeholder="Search by name or roll&hellip;" aria-label="Search your name or roll number" autocomplete="off" oninput="onStudentInput()" onkeydown="onStudentKeydown(event)" onblur="onStudentBlur(event)" onfocus="onStudentFocus()">
+        <input id="studentSelect" class="id-select" name="student" type="text" inputmode="search" spellcheck="false" autocapitalize="words" placeholder="Search by name or roll&hellip;" aria-label="Search your name or roll number" autocomplete="off" oninput="onStudentInput()" onkeydown="onStudentKeydown(event)" onblur="onStudentBlur(event)" onfocus="onStudentFocus()">
         <button type="button" class="id-clear" id="studentClear" onclick="clearStudent()" aria-label="Clear name">&#215;</button>
         <div id="studentDropdown" class="sd"></div>
       </div>
@@ -1359,7 +1376,7 @@ body{min-height:100vh;min-height:100dvh}
     <button class="pill" onclick="showMainTab('students',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.6 1.2 5 4.4"/></svg></span><span class="nl-full">Classmates</span><span class="nl-short" aria-hidden="true">People</span></button>
     <button class="pill" onclick="showMainTab('subjects',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg></span><span class="nl-full">All Subjects</span><span class="nl-short" aria-hidden="true">Subjects</span></button>
   </nav>
-  <main>
+  <main id="main" tabindex="-1">
   <div id="panel-home" class="panel active">
     <h2 class="sr-only">Home</h2>
     <section id="reviewWall" class="rw" aria-label="Wall of love"></section>
@@ -1442,7 +1459,7 @@ body{min-height:100vh;min-height:100dvh}
           </div>
           <div class="sr" style="flex:1">
             <div style="position:relative;flex:1;min-width:160px">
-              <input id="freeSearch" class="si" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Add a friend&hellip;" oninput="onFreeInput()" onkeydown="onFreeKeydown(event)" onblur="onFreeBlur()" onfocus="onFreeFocus()">
+              <input id="freeSearch" class="si" name="friend" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Add a friend&hellip;" oninput="onFreeInput()" onkeydown="onFreeKeydown(event)" onblur="onFreeBlur()" onfocus="onFreeFocus()">
               <div id="freeDropdown" class="sd"></div>
             </div>
           </div>
@@ -1482,7 +1499,7 @@ body{min-height:100vh;min-height:100dvh}
     </div>
     <div id="facMailNote" class="tt-mail-note"></div>
     <div class="sr">
-      <input id="facSearch" class="si" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search faculty&hellip;" oninput="renderFacultyTimetable()">
+      <input id="facSearch" class="si" name="faculty" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search faculty&hellip;" oninput="renderFacultyTimetable()">
     </div>
     <div id="facultyList"></div>
     <div id="facNoData"></div>
@@ -1494,7 +1511,7 @@ body{min-height:100vh;min-height:100dvh}
         <summary style="font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;min-height:36px;display:flex;align-items:center">Select students to highlight in rosters</summary>
         <div style="margin-top:10px">
           <div class="sr">
-            <input id="sIn" class="si" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search by name or roll&hellip;" oninput="fL()" onkeydown="if(event.key==='Enter'){var e=document.getElementById('stList').querySelector('.si2');if(e)e.click()}">
+            <input id="sIn" class="si" name="classmate" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search by name or roll&hellip;" oninput="fL()" onkeydown="if(event.key==='Enter'){var e=document.getElementById('stList').querySelector('.si2');if(e)e.click()}">
             <button class="pill sm" onclick="selAll()">All</button>
           </div>
           <div class="sl" id="stList"></div>
@@ -3757,7 +3774,7 @@ function rB(){
   lb.textContent=so.length+' selected';
   if(ca)ca.style.display=so.length?'inline':'none';
   var o=[];for(var i=0;i<so.length;i++){var nm=so[i],ix=ni[nm];
-    o.push('<span class="bdg">'+he(nm)+'<span class="rm" onclick="ti('+ix+')">&#215;</span></span>');}
+    o.push('<span class="bdg">'+he(nm)+'<button type="button" class="rm" aria-label="Remove '+he(nm)+'" onclick="ti('+ix+')">&#215;</button></span>');}
   be.innerHTML=o.join('');}
 function rT(tk){
   var p=document.getElementById('panel-'+tk);
@@ -4016,6 +4033,17 @@ function focusStudentSearch() {
   input.scrollIntoView({ block: 'center', behavior: 'smooth' });
   input.focus();
 }
+function openTabFromUrl() {
+  var id = location.hash.slice(1) || 'home';
+  if (['home','tt','faculty','food','students','subjects'].indexOf(id) < 0) id = 'home';
+  var map = { home: 0, food: 1, tt: 2, faculty: 3, students: 4, subjects: 5 };
+  var btn = document.getElementById('mainNav').querySelectorAll('.pill')[map[id]];
+  if (!btn || btn.classList.contains('active')) return;
+  window.__tabFromHistory = true;
+  try { showMainTab(id, btn); } finally { window.__tabFromHistory = false; }
+}
+window.addEventListener('popstate', openTabFromUrl);
+window.addEventListener('DOMContentLoaded', openTabFromUrl);
 function showMainTab(id, btn) {
   var tabs = document.getElementById('mainNav').children;
   for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); tabs[i].removeAttribute('aria-current'); }
@@ -4025,6 +4053,10 @@ function showMainTab(id, btn) {
     var el = document.getElementById('panel-'+pid);
     if (el) el.classList.toggle('active', pid === id);
   });
+  if (!window.__tabFromHistory) {
+    var h = id === 'home' ? location.pathname + location.search : '#' + id;
+    if (location.hash.slice(1) !== (id === 'home' ? '' : id)) history.pushState({ tab: id }, '', h);
+  }
   if (id === 'food') renderFoodMenu();
   if (id === 'subjects') rSu();
   if (id === 'tt') renderTimetable();
