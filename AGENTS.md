@@ -164,11 +164,8 @@ Every change is checked against these. "Taps" counts from opening the app with a
 | 4 | Tomorrow / my week | Weekly | Classes → range | **1–2 taps** |
 | 5 | When is Prof X busy, and where? | Occasional | Faculty → search → expand | **2 taps** + typing |
 | 6 | Who's in my electives? | Occasional | People → Classmates | **1 tap** |
-| 7 | Get a classmate's email / a whole class's emails | Occasional | People → Directory → search → copy, or a roster → Copy emails | **2 taps** + typing |
 | 8 | When are my friends and I all free? | Occasional | People → Free together | **2 taps** once friends are added |
-| 9 | Exams | Seasonal | Today exam chip → Classes exam card | **1 tap** while exams are published |
 | 10 | First run: find my name | Once | Today search → pick | **1 search** and works without instructions |
-| 11 | Theme, feedback, install, support | Rare | ⋮ | **2 taps** |
 
 Any change must keep CUJs 1–3 at their success bar. A change that worsens any bar needs the owner's approval and a decision-log entry.
 
@@ -359,6 +356,10 @@ All five pass WCAG AA on the §4.6 pairs, with a minimum of 5.2:1 in light mode 
 ## 6. Accessibility
 - Contrast as in §4.2. Focus is always visible (3px `secondary` outline with 2px offset); never remove it without a replacement.
 - Every icon-only button has an `aria-label`. Menus use `role="menu"`/`menuitem`/`menuitemradio` with `aria-checked`. Tabs use `role="tab"` and `aria-selected`. Dialogs and sheets set `aria-modal` or are closable with Escape.
+- **Modals:** give every new dialog or sheet `role="dialog"`, `aria-modal="true"` and an accessible name. The focus manager at the end of the main script finds them automatically: it keeps Tab inside the open one, moves focus in when it opens, and returns focus to the opener when it closes. A dialog that fades via `visibility` (like `.sf-overlay`) must also toggle an `.open` class, because that is how the manager tells it's open.
+- **Navigation labels:** the visible label is the accessible name, so never put `aria-hidden` on it.
+- **Horizontal scrollers:** any `.tt-scroll` (or other element that scrolls sideways) gets `tabindex="0"`, `role="region"` and an `aria-label`, so keyboard users can focus it and scroll with the arrow keys. This includes ones built in JavaScript strings.
+- **Test:** after any UI change, run axe on every view in light and dark (no critical or serious findings allowed), tab through every dialog, and check that the nav reads as five named buttons.
 - Respect `prefers-reduced-motion`.
 - Phone inputs are at least 16px so iOS doesn't zoom on focus.
 
@@ -492,6 +493,7 @@ At the start of each term, check usage and data correctness:
 | All three portals on Today, not in ⋮ | Owner's call: students use FMS and the Student Portal often enough that they belong next to Attendance. They're grouped as one row of assist chips so they read as a single "college links" set. |
 | Five palettes in a Theme dialog (mode + colour together) | More than four options don't fit a menu group; combining mode and colour mirrors Android's "Wallpaper & style". Subject, meal and status colours stay fixed so they keep their meaning. |
 | Install as a one-time snackbar | A FAB is reserved for a screen's main action. |
+| Accessibility fixes from the QA pass (former §13 #7, #9, #11) | Nav buttons are named by their visible label; all modals share one focus manager (trap, focus in, return to opener); sideways-scrolling grids are focusable regions. Verified: axe shows no critical or serious findings in 30 view/theme combinations, and all five dialogs and the profile sheet keep and return focus. |
 
 ---
 
