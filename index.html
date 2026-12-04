@@ -10,6 +10,7 @@
 <title>NMIMS Class Companion</title>
 <meta name="description" content="Timetable, food menu, classmates, and placement announcements for the NMIMS class.">
 <link rel="manifest" href="manifest.json">
+<link rel="preload" href="fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#594c40">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -979,6 +980,179 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 }
 @media (min-width:1060px){
   .id-actions{margin-left:auto}
+}
+/* ══ Vanguard skin (Dec 2026): Soft Structuralism × Asymmetrical Bento ══
+   Pure CSS layer. No DOM, ID, handler or data-pipeline changes.
+   Double-bezel is built from concentric box-shadow rings so JS-rendered nodes need no extra wrappers. */
+@font-face{font-family:"Geist";src:url("fonts/geist-latin-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--font:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+:root{
+  --spring:cubic-bezier(.32,.72,0,1);
+  --ring:rgba(74,58,44,.07);
+  --tray:rgba(74,58,44,.045);
+  --hl:inset 0 1px 1px rgba(255,255,255,.9);
+  --lift:0 1px 1px rgba(74,58,44,.03),0 18px 40px -18px rgba(74,58,44,.16),0 40px 80px -40px rgba(74,58,44,.12);
+  --bezel:0 0 0 6px var(--tray),0 0 0 7px var(--ring);
+  --display:"Geist",-apple-system,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+body{background:#efebe3;background-image:radial-gradient(900px 520px at 12% -8%,rgba(255,246,228,.95),transparent 65%),radial-gradient(760px 480px at 100% 0,rgba(224,232,222,.7),transparent 62%);background-repeat:no-repeat}
+/* paper grain: fixed, inert, below systemic layers */
+body::before{content:'';position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* macro-whitespace */
+.wrap{gap:32px;padding-top:max(28px,env(safe-area-inset-top))}
+.panel.active{gap:20px}
+.upnext{gap:18px}
+@media(min-width:900px){.wrap{padding-top:36px;padding-bottom:96px;gap:40px}}
+
+/* ── Double-bezel surfaces: tray ring + hairline + inner highlight ── */
+.id-bar,.un-tile,.card,.fm-single,.tt-ag-day,.exam-card,.free-card,.fac-item{border:none;border-radius:26px;background:var(--surface);box-shadow:var(--bezel),var(--hl),var(--lift)}
+.fac-item{margin-bottom:16px;border-radius:22px}
+.fac-head,.fac-head.open{border-radius:inherit}
+.tt-grid{border-radius:20px;box-shadow:var(--bezel),var(--lift)}
+.tt-ag-card{border-radius:16px;background:var(--surface-2);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 0 0 1px rgba(74,58,44,.05)}
+.fm-meal{border-radius:18px;box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
+.un-class{background:linear-gradient(150deg,hsl(var(--h),62%,94%) 0%,var(--surface) 64%)}
+.un-tile{padding:22px 22px 20px}
+.un-stack>.un-tile{padding-bottom:62px}
+@media(hover:hover){.un-tile:hover{transform:translateY(-3px);box-shadow:var(--bezel),var(--hl),0 2px 2px rgba(74,58,44,.04),0 28px 56px -20px rgba(74,58,44,.24)}}
+.un-tile{transition:transform .7s var(--spring),box-shadow .7s var(--spring)}
+.un-tile:active{transform:scale(.98)}
+
+.un-class::before,.un-meal::before,.un-free::before,.un-pick::before{display:none}
+.tt-ag-card{border-left-width:0}
+/* ── Typography: eyebrow + commanding display ── */
+.un-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--c2)}
+.un-eyebrow>:first-child:not(.un-count){padding:5px 10px;border-radius:999px;background:rgba(74,58,44,.06);box-shadow:inset 0 0 0 1px rgba(74,58,44,.05)}
+.un-live::before{margin-right:0}
+.un-count{letter-spacing:0;text-transform:none;font-size:var(--fs-foot);background:#fff;box-shadow:inset 0 0 0 1px rgba(74,58,44,.08),0 2px 6px -2px rgba(74,58,44,.12)}
+.un-title{font-family:var(--display);font-size:clamp(26px,7vw,34px);line-height:1.04;font-weight:700;letter-spacing:-.04em;margin:10px 0 6px}
+.un-meal .un-title{font-size:clamp(20px,5.2vw,24px);letter-spacing:-.025em;line-height:1.1}
+.un-meta{font-size:15px}
+.un-meta b,.un-time,.tt-ag-time,.cal-hdr-dates,.cal-sessions{font-variant-numeric:tabular-nums}
+.cal-hdr-dates,.fm-single-hdr{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.05;font-weight:650;letter-spacing:-.035em}
+.tt-count{margin:8px 4px 4px}
+.tt-ag-day-title{font-family:var(--display);font-size:20px;letter-spacing:-.02em;font-weight:650}
+.fm-meal-label{font-family:var(--display);letter-spacing:-.015em}
+.exam-title,.free-title{font-family:var(--display);letter-spacing:-.015em}
+@media(min-width:720px){.un-title{font-size:40px}.un-meal .un-title{font-size:26px}}
+
+/* ── Asymmetrical bento for Up next on wide screens ── */
+@media(min-width:720px){
+  .upnext{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch}
+  .upnext>*{min-width:0}
+  .un-tile{min-height:220px;justify-content:flex-start}
+  .un-meal{justify-content:flex-start}
+}
+
+/* ── Button-in-button: pill CTA with nested kinetic icon island ── */
+.un-cta{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:6px 6px 6px 20px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;box-shadow:0 10px 20px -10px rgba(74,58,44,.6),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .6s var(--spring)}
+.un-cta::after{content:'';flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .6s var(--spring),background-color .4s}
+.un-tile:hover .un-cta::after{transform:translate(2px,-1px) scale(1.06);background-color:rgba(255,255,255,.24)}
+.un-tile:active .un-cta{transform:scale(.97)}
+.id-att-btn{gap:10px;padding:5px 6px 5px 14px;min-height:40px;background:rgba(74,58,44,.05);box-shadow:inset 0 0 0 1px rgba(74,58,44,.06);transition:transform .6s var(--spring),background-color .4s var(--spring)}
+.id-att-btn svg{order:2;box-sizing:border-box;width:28px;height:28px;padding:8px;border-radius:50%;background:rgba(74,58,44,.07);color:var(--ink);transition:transform .6s var(--spring),background-color .4s}
+@media(hover:hover){.id-att-btn:hover{background:rgba(74,58,44,.08)}.id-att-btn:hover svg{transform:translate(2px,-1px) scale(1.08);background:var(--accent);color:#fff}}
+.id-att-btn:active{transform:scale(.97)}
+.id-att-btn{font-weight:600;color:var(--ink)}
+.sf-btn,.dntc-btn{transition:transform .6s var(--spring),box-shadow .6s var(--spring)}
+.sf-btn:active,.dntc-btn:active{transform:scale(.97)}
+
+/* identity card: calmer, deeper */
+.id-bar{padding:18px}
+.id-select{height:48px;border-radius:16px;background-color:rgba(74,58,44,.045);box-shadow:inset 0 1px 2px rgba(74,58,44,.05)}
+.id-select:focus{box-shadow:0 0 0 4px rgba(89,76,64,.12),inset 0 1px 2px rgba(74,58,44,.04)}
+.id-chip{border-radius:999px}
+.id-chips .id-chip.subj{background:rgba(74,58,44,.05);box-shadow:inset 0 0 0 1px rgba(74,58,44,.05)}
+.bdg,.tc,.tb,.exam-sub,.rn,.cp{border-radius:999px}
+
+/* ── Fluid island nav: floating glass pill, detached from the edge ── */
+#mainNav{border-radius:999px;padding:5px;background:rgba(255,253,249,.72);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 0 0 1px rgba(74,58,44,.08),inset 0 1px 1px rgba(255,255,255,.9),0 18px 40px -14px rgba(74,58,44,.28)}
+#mainNav .pill{border-radius:999px;transition:color .5s var(--spring),transform .5s var(--spring)}
+#mainNav>.seg-ind{border-radius:999px;box-shadow:0 8px 18px -8px rgba(74,58,44,.55),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .7s var(--spring),width .7s var(--spring),opacity .3s}
+@media(min-width:640px){
+  #mainNav{width:max-content;max-width:calc(100% - 24px);align-self:center;margin-top:-8px;top:max(14px,env(safe-area-inset-top))}
+  #mainNav .pill{padding:10px 20px}
+}
+@media(max-width:639px){
+  #mainNav{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;border-radius:30px;background:rgba(255,253,249,.78);box-shadow:0 0 0 1px rgba(74,58,44,.08),inset 0 1px 1px rgba(255,255,255,.9),0 24px 48px -16px rgba(74,58,44,.4)}
+  #mainNav .pill{min-height:52px;border-radius:24px}
+  #mainNav>.seg-ind{border-radius:999px}
+  .wrap{padding-bottom:calc(var(--tabbar-h) + 52px + env(safe-area-inset-bottom))}
+  .inst-btn,.dntc-toast,.love{bottom:calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
+}
+
+/* secondary segmented controls: tray + floating thumb */
+.pill-group:not(#mainNav),.tt-view-toggle{border-radius:999px;padding:4px;background:rgba(74,58,44,.06);box-shadow:inset 0 1px 2px rgba(74,58,44,.06)}
+.pill-group:not(#mainNav) .pill,.tt-vt-btn{border-radius:999px;transition:color .5s var(--spring),background-color .5s var(--spring),transform .5s var(--spring)}
+.seg-ind{border-radius:999px;transition:transform .7s var(--spring),width .7s var(--spring),height .4s var(--spring),opacity .2s}
+.pill:active,.tt-vt-btn:active,.exam-tab:active,.fac-head:active{transform:scale(.98)}
+.fac-range .pill{border-radius:999px}
+.si,.free-you-sr .si{border-radius:16px;height:44px}
+.exam-tab{border-radius:999px}
+.fac-head{transition:background-color .5s var(--spring),transform .5s var(--spring)}
+.rt{transition:transform .6s var(--spring),color .3s}
+
+/* ── Entry choreography: heavy fade-up with blur resolve ── */
+@keyframes itemIn{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.panel.active{animation:panelIn .8s var(--spring)}
+.upnext .un-tile{animation:itemIn .9s var(--spring) both}
+.upnext .un-tile+.un-tile{animation-delay:.1s}
+.tt-ag-card,.fm-meal,.tt-ag-day{animation:itemIn .85s var(--spring) both}
+.tt-ag-list>:nth-child(2),.fm-single>.fm-meal:nth-of-type(2),.tt-agenda>:nth-child(2){animation-delay:.08s}
+.tt-ag-list>:nth-child(3),.fm-single>.fm-meal:nth-of-type(3),.tt-agenda>:nth-child(3){animation-delay:.16s}
+.tt-ag-list>:nth-child(4),.fm-single>.fm-meal:nth-of-type(4),.tt-agenda>:nth-child(4){animation-delay:.24s}
+.tt-ag-list>:nth-child(n+5),.tt-agenda>:nth-child(n+5){animation-delay:.3s}
+/* browsers with scroll-driven animations: reveal as each card enters the viewport, no scroll listeners */
+@supports (animation-timeline:view()){
+  .tt-ag-day,.fm-single,.fac-item,.exam-card,.free-card,.card{animation:itemIn linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+  .tt-ag-day .tt-ag-card,.fm-single .fm-meal{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .tt-ag-day,.fm-single,.fac-item,.exam-card,.free-card,.card{animation:none!important}
+  body::before{display:none}
+}
+/* ══ Audit fixes (Dec 2026) ══ */
+/* 1. Contrast: every secondary text colour >= 4.5:1 on cream, tray and tile surfaces */
+:root{--text-muted:#5f5953;--text-light:#5f5953;--c2:#5f5953;--c3:#5f5953}
+body{background-color:#f3f0ea}
+.id-select::placeholder{color:var(--c2)}
+/* 2. Touch targets >= 40px */
+.pill.sm,.pill-group:not(#mainNav) .pill.sm,.tt-controls .pill-group:not(#mainNav) .pill.sm,.free-pills .pill-group:not(#mainNav) .pill.sm,.fac-range .pill,.exam-tab{min-height:40px}
+.pill-group:not(#mainNav) .pill{min-width:40px}
+.tt-vt-btn,.tt-controls .tt-vt-btn{min-width:40px;min-height:40px;justify-content:center}
+.rt-btn{width:40px;height:40px}
+.love-link{min-height:40px}
+.id-clear{min-width:40px}
+/* 3. Smallest text is 11px */
+.un-eyebrow{font-size:11px;letter-spacing:.14em}
+.un-eyebrow .un-live,.un-eyebrow>*{font-size:11px}
+.un-count{font-size:12px}
+/* 4. Give the vertical space back: tab content must start higher than before the skin */
+.wrap{gap:24px}
+.upnext{gap:16px}
+.id-bar{padding:14px}
+.id-select{height:44px}
+.un-tile{padding:18px 18px 16px}
+.un-stack>.un-tile{padding-bottom:56px}
+.un-title{margin:6px 0 4px}
+.un-meta{font-size:14px}
+@media(max-width:639px){
+  .id-actions{gap:6px}
+  .id-att-btn{min-height:40px;padding:3px 5px 3px 12px;gap:8px;font-size:13px}
+  .id-att-btn svg{width:26px;height:26px;padding:7px}
+  .id-chips{margin-top:6px;gap:5px}
+  .un-title{font-size:clamp(24px,6.6vw,30px)}
+}
+@media(min-width:900px){.wrap{gap:32px}}
+.pill.sm,.fac-range .pill{min-width:44px}
+.rt-btn{min-width:42px;min-height:42px}
+@media(max-width:639px){.wrap{padding-top:max(14px,env(safe-area-inset-top))}}
+/* 5. Reduced motion: wins over every animation declared above */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .celeb-confetti,.celeb-burst{display:none!important}
 }
 </style>
 </head>
