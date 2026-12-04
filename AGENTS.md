@@ -347,11 +347,33 @@ All five pass WCAG AA on the §4.6 pairs, with a minimum of 5.2:1 in light mode 
 ---
 
 ## 5. Content and copy
-- Sentence case, short and direct. Write "Choose your name" rather than "Please select your name from the list".
-- Times use the en dash and no spaces (`8:00–9:30`). Dates read "Friday, 4 Dec". Use IST throughout.
+- Sentence case, short and direct. Write "Choose your name" rather than "Please select your name from the list". Proper names keep their capitals (FMS Portal, Student Portal, Trim IV).
 - Buttons say what they do ("Check attendance", "Install", "Send feedback").
-- No spatial references ("above", "below", "on the left").
-- Keep the batch's in-jokes (Up next sign-offs, "Do not click" quotes) out of primary actions.
+- No spatial references ("above", "below", "top right"). Name the control instead.
+- Keep the batch's in-jokes (Up next sign-offs, "Don't tap this" quotes, the support flow) out of primary actions. The class card on Today may show a sign-off line, but never an ask.
+- The voice is Ronny's. Say "Ronny reads every one", not "we".
+- Empty states say what's empty and how to fix it: "No one matches 'xyz'. Try part of the name or a roll number."
+
+### 5.1 Glossary: one name for each thing
+| Use | Not | Notes |
+|---|---|---|
+| **Choose your name** | Find / search / pick / select your name, select a student, select yourself | The one phrase for identifying yourself, in prompts, buttons and empty states |
+| **class / classes** | session(s), lecture(s) | Counts: "1 class", "8 classes", "No classes" |
+| **classmates** | people, students | Use "students" only in placement stats ("81 of 145 students placed") |
+| **Send feedback** | Suggestion Box, Send | Menu item, dialog title and button |
+| **Install the app** | Add to Home Screen (as our title) | Quote the browser's own menu names inside steps |
+| **No college email** | No college email on file | |
+| **Free together**, **End-term exams** | Free Together, End Term Exam Timetable | Sentence case |
+| **tap** | click | It's a phone app |
+| Destination names | Timetable, Food Menu, Faculty Timetable | Headings use the nav labels: Today, Classes, Food, Faculty, People |
+
+### 5.2 Dates, times and codes
+- **Dates:** "Friday, 4 Dec". Week ranges: "30 Nov–6 Dec", or "1–7 Dec" in one month. IST throughout.
+- **Times:** en dash, no spaces, no leading zero, lowercase am/pm: `8:00–9:30`, `11:00 am–1:00 pm`. The timetable email writes times every which way, so render anything from it through `normTimes()`.
+- **"Updated" line:** "Updated 30 Nov, 1:53 pm by <name>".
+- **Subject codes:** show them through `dispCode()` ("SBM A", not "SBM_A"). In grids, show the matched code (`entry.subject`), not the email's spelling ("GOS", "CT-B").
+- **Mess menu text:** render through `tidyMenu()`, which fixes comma spacing. Leave the mess's own spelling alone.
+- **Names:** `extract.py` fixes ALL-CAPS and all-lowercase names (`tidy_name`) and "Prof."/"Dr." (`tidy_title`). Name matching (placements, search) is case-insensitive.
 
 ## 6. Accessibility
 - Contrast as in §4.2. Focus is always visible (3px `secondary` outline with 2px offset); never remove it without a replacement.
@@ -525,6 +547,7 @@ At the start of each term, check usage and data correctness:
 | Five palettes in a Theme dialog (mode + colour together) | More than four options don't fit a menu group; combining mode and colour mirrors Android's "Wallpaper & style". Subject, meal and status colours stay fixed so they keep their meaning. |
 | Install as a one-time snackbar | A FAB is reserved for a screen's main action. |
 | Analytics attributed to named students, including who plans free time with whom (former §13 #1) | Owner's call: he wants to know who uses the app most and to see a friendship chart. No in-app notice or opt-out (owner's call). Mitigations: the data lives only in his private sheet and is never published; anonymous reviews carry no identity; no emails or free text beyond submitted feedback. Revisit when India's DPDP Rules' notice and consent duties apply (13 May 2027). |
+| Copy audit applied (2026-12-04; also fixes former §13 #12 and #13) | One term per thing (§5.1), one date/time format (§5.2), no spatial references, Ronny's voice, honest empty states. The donation ask was removed from the Today class card, leaving the footer as the only ask. "1st/2nd week menu" was removed, per the Food decision. |
 | Accessibility fixes from the QA pass (former §13 #7, #9, #11) | Nav buttons are named by their visible label; all modals share one focus manager (trap, focus in, return to opener); sideways-scrolling grids are focusable regions. Verified: axe shows no critical or serious findings in 30 view/theme combinations, and all five dialogs and the profile sheet keep and return focus. |
 
 ---
@@ -544,7 +567,5 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | 9 | **Dialogs and sheets don't trap focus** (Theme, profile, person, suggestion, install) | Keyboard users tab into the page behind a modal | Add a focus trap and restore focus on close |
 | 10 | **The hidden celebration "Dismiss" button is first in the tab order**, before "Skip to content" | Keyboard and screen-reader users hit an invisible control first | Make the banner `inert`/`hidden` while it isn't shown |
 | 11 | **Timetable grids can't be scrolled by keyboard** (axe: serious) | Keyboard users can't reach later time slots | `tabindex="0"`, `role="region"` and a label on `.tt-scroll` |
-| 12 | **On a holiday, Classes still says "1 session"** while showing the holiday | Contradictory information (§0.1 #9) | Count 0 sessions on holidays |
-| 13 | **With no name chosen, Classes shows "Friday, 4"** (no month, no day header), unlike the named view | Inconsistent date format (§5) | Use the same header in both states |
 | 14 | **Touch targets below 48dp:** segmented buttons 40px, roster name chips 28px | M3 asks for 48dp targets; WCAG 2.2's 24px minimum is met | Add invisible hit areas to segments; roster chips stay dense |
 | 15 | **Dead code with hard-coded colours** (`PAL` table in JS) and one inline `font-size:12px` in the student list | Breaks the token rule in §4 | Delete `PAL`; move the inline style to a class |

@@ -141,6 +141,23 @@ FOOD_DAY_KEYS = {
 DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 
+def tidy_name(n):
+    """Fix names typed in ALL CAPS or all lowercase ("HARMIT SINGH", "umang gupta").
+    Mixed-case words and initials ("P.", "S") are left alone."""
+    def word(w):
+        if len(w) <= 1 or '.' in w:
+            return w
+        if w.isupper() or w.islower():
+            return w[0].upper() + w[1:].lower()
+        return w
+    return ' '.join(word(w) for w in n.split(' '))
+
+
+def tidy_title(line):
+    """'Prof. Vittal' -> 'Prof Vittal', matching the other faculty names."""
+    return re.sub(r'\b(Prof|Dr)\. (?=[A-Z])', r'\1 ', line)
+
+
 def normalize(s, underscores=False):
     s = re.sub(r'\s+', ' ', s).strip()
     if underscores:
@@ -414,7 +431,7 @@ def parse_timetable(filepath):
                 # Skip decorative cells (e.g. vertical LUNCH BREAK text)
                 if all(len(l) <= 1 for l in raw_lines):
                     continue
-                lines = [normalize(l) for l in raw_lines]
+                lines = [tidy_title(normalize(l)) for l in raw_lines]
                 if not lines:
                     continue
                 time_label = cell_time_label(
@@ -554,7 +571,7 @@ def parse_students():
         if not canonical and not sap and not roll_raw:
             continue
 
-        name = normalize(canonical) if canonical else normalize(name_caps)
+        name = tidy_name(normalize(canonical) if canonical else normalize(name_caps))
         roll = normalize(roll_raw)
         major = normalize(str(row[7])) if row[7] else ''
         minor = str(row[8]).replace('\xa0', ' ').strip() if row[8] else ''
