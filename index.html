@@ -759,7 +759,8 @@ main{scroll-margin-top:84px}
 .love-btn.ghost{background:var(--surface-2);color:var(--text)}
 .love-upi-box{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px rgba(74,58,44,.08)}
 .love-upi-id{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.love-upi-copy{flex-shrink:0;min-height:40px;padding:0 14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:transform .12s,opacity .15s}
+.love-upi-copy{flex-shrink:0;min-height:40px;padding:0 14px;border:none;border-radius:10px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:transform .12s,background-color .15s}
+@media(hover:hover){.love-upi-copy:hover{background:var(--accent-bg)}}
 .love-upi-copy:active{transform:scale(.97)}
 .love-steps{font-size:12.5px;line-height:1.5;color:var(--text-muted)}
 .love-qr{display:flex;gap:14px;align-items:center;padding:10px;border-radius:14px;background:var(--surface-2)}
@@ -4897,20 +4898,20 @@ function renderLovePay() {
   var isMob = dev === 'android' || dev === 'ios';
   var waUrl = 'https://wa.me/' + LOVE_WA;
   box.innerHTML =
-    '<a class="love-btn" href="' + waUrl + '"' + (isMob ? '' : ' target="_blank" rel="noopener noreferrer"') + ' onclick="loveOpenWa()">Pay on WhatsApp</a>' +
-    '<div class="love-steps">Opens my WhatsApp chat &mdash; just tap the <b>&#8377;</b> icon in the chat bar to send whatever feels right.</div>' +
     '<div class="love-upi-box">' +
       '<span class="love-upi-id" translate="no">' + LOVE_UPI + '</span>' +
       '<button type="button" class="love-upi-copy" onclick="copyUpi(this)">Copy ID</button>' +
     '</div>' +
+    '<a class="love-btn ghost" href="' + waUrl + '"' + (isMob ? '' : ' target="_blank" rel="noopener noreferrer"') + ' onclick="loveOpenWa()">Open WhatsApp</a>' +
+    '<div class="love-steps">Opens my chat &mdash; tap the <b>&#8377;</b> icon in WhatsApp if you&rsquo;d like to send anything, or use the UPI ID / QR below.</div>' +
     '<div class="love-qr">' +
       '<img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="96" height="96" loading="lazy" decoding="async">' +
-      '<div><p>' + (isMob ? 'Or use any UPI app with the ID above, or save this QR to scan.' : 'Or scan this QR directly from GPay, PhonePe, or Paytm.') + '</p>' +
+      '<div><p>' + (isMob ? 'Save this QR to scan in any UPI app.' : 'Scan this QR from any UPI app on your phone.') + '</p>' +
       (isMob ? '<a class="love-qr-save" href="upi-qr.png" download="ronny-upi-qr.png">Save QR image</a>' : '') +
       '</div>' +
     '</div>' +
     '<div class="love-pay-row">' +
-      '<button type="button" class="love-btn ghost" onclick="dismissLove()">Maybe later</button>' +
+      '<button type="button" class="love-btn ghost" onclick="dismissLove()">Not now</button>' +
       '<button type="button" class="love-btn ghost" onclick="lovePaid(event,\'manual\')">I&rsquo;ve chipped in</button>' +
     '</div>';
 }
