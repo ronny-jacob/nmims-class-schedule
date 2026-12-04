@@ -1264,6 +1264,27 @@ body{background-image:
 .fac-item:nth-child(6n+4){--fd:60}.fac-item:nth-child(6n+5){--fd:208}.fac-item:nth-child(6n+6){--fd:356}
 .rn.ru{background:hsl(var(--th),50%,92%);color:hsl(var(--th),30%,20%)}
 .bf{opacity:.95}
+/* ══ Restraint pass: one warm accent; colour only as small functional marks (per design guidelines) ══ */
+body:has(#panel-food.active),body:has(#panel-tt.active),body:has(#panel-faculty.active),body:has(#panel-students.active),body:has(#panel-subjects.active){--th:24}
+body{background-image:radial-gradient(900px 560px at 6% -8%,hsl(28 55% 93% / .9),transparent 64%)}
+#mainNav .pill:nth-of-type(n){--ph:24}
+#mainNav .pill:not(.active) .nav-ic{color:var(--text-light,#5f5953)}
+.id-bar,.tt-ag-day,.fm-single,.fac-item,.card,.fac-head.open,.mt th,.st th{background:var(--surface)}
+.mt th,.st th{background:hsl(30 25% 95%)}
+.cal-hdr-dates,.fm-single-hdr,.pill-group:not(#mainNav) .pill.active,.tt-vt-btn.active{color:var(--text)}
+.cal-sessions,.tt-ag-day-count,.fac-count,.rn.ru{background:hsl(30 25% 93%);color:var(--text)}
+.rt{color:var(--text-light,#5f5953)}
+.id-chips .id-chip.subj{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px hsl(30 15% 86%)}
+.id-chips .id-chip.subj .id-chip-n{color:var(--text-light,#5f5953)}
+.un-class{background:hsl(var(--h),38%,95%)}
+.un-class .un-code{background:hsl(var(--h),45%,86%)}
+.un-class .un-progress{background:hsl(var(--h),25%,86%)}
+.un-meal{background:rgba(var(--fm-bg,250,241,225),.55)}
+.fm-meal.fm-brk,.fm-meal.fm-lun,.fm-meal.fm-snk,.fm-meal.fm-din{background:rgba(var(--fm-bg),.5)}
+.fm-cell.fm-brk,.fm-cell.fm-lun,.fm-cell.fm-snk,.fm-cell.fm-din{background:rgba(var(--fm-bg),.4)}
+.tt-ag-card{background:var(--surface)!important;box-shadow:inset 3px 0 0 hsl(var(--h),55%,45%),inset 0 0 0 1px hsl(30 15% 88%)}
+.tt-ag-time,.tt-ag-subj{color:var(--text)}
+.tt-ag-meta{color:var(--text-light,#5f5953)}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 </style>
 </head>
