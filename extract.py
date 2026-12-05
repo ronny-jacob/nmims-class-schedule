@@ -373,6 +373,39 @@ def match_subject(text, key):
     return False
 
 
+def apply_manual_sessions(timetable, week_start_iso):
+    """Merge hand-entered sessions (sources/manual_sessions.json) for this
+    week, e.g. a rescheduled class announced outside the timetable xlsx.
+    Entries are added only when the same day/time/subject is not already
+    present, so a later xlsx that includes them wins."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "sources", "manual_sessions.json")
+    if not os.path.isfile(path):
+        return timetable
+    try:
+        with open(path) as f:
+            batches = json.load(f)
+    except Exception as e:
+        print(f"⚠️ Could not read manual_sessions.json: {e}")
+        return timetable
+    for b in batches:
+        if b.get("week_start") != week_start_iso:
+            continue
+        for e in b.get("entries", []):
+            if any(t["day"] == e["day"] and t["time"] == e["time"]
+                   and t["subject"] == e["subject"] for t in timetable):
+                continue
+            raw = e["subject"] + "\nRescheduled class" + (
+                "\n" + e["room"] if e.get("room") else "") + (
+                "\n" + e["professor"] if e.get("professor") else "")
+            timetable.append({
+                "day": e["day"], "time": e["time"], "subject": e["subject"],
+                "raw_text": raw, "professor": e.get("professor", ""),
+                "room": e.get("room", ""), "div": e.get("div", ""),
+            })
+    return timetable
+
+
 def parse_timetable(filepath):
     """Trim V single-sheet timetable (sheet 'TT', day labels in column A)."""
     wb = openpyxl.load_workbook(filepath)
@@ -732,6 +765,7 @@ def main():
         if not week_start_iso:
             week_start_iso = monday.strftime("%Y-%m-%d")
             week_end_iso = (monday + timedelta(days=6)).strftime("%Y-%m-%d")
+        timetable = apply_manual_sessions(timetable, week_start_iso)
         date_range = parse_date_range(TIMETABLE) or (
             monday.strftime("%a %-d %b") + " – "
             + (monday + timedelta(days=6)).strftime("%a %-d %b %Y")

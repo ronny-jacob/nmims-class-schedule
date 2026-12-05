@@ -2509,6 +2509,33 @@
       "professor": "Prof Murtuza",
       "room": "L06, 2nd floor",
       "div": ""
+    },
+    {
+      "day": "Sun",
+      "time": "10:10-11:40",
+      "subject": "SBM_A",
+      "raw_text": "SBM_A\nRescheduled class\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "",
+      "div": "Div A"
+    },
+    {
+      "day": "Sun",
+      "time": "11:50-1:20",
+      "subject": "SBM_B",
+      "raw_text": "SBM_B\nRescheduled class\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "",
+      "div": "Div B"
+    },
+    {
+      "day": "Sun",
+      "time": "2:00-3:30",
+      "subject": "SM",
+      "raw_text": "SM\nRescheduled class\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "",
+      "div": ""
     }
   ],
   "timetable_next": [],
