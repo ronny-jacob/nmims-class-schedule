@@ -1103,6 +1103,12 @@ button.tb,button.rn{height:32px}
 #mainTabs.pill-group:not(#mainNav) .pill{height:48px;min-height:48px}
 @media(max-width:359px){.top-bar .tt-vt-btn{min-width:40px;padding:0 8px}.top-bar .tt-view-toggle{margin-right:0}.top-title{font:var(--md-sys-typescale-title-medium)}.pill-group:not(#mainNav) .pill{padding:0 8px}}
 .love-pay-row .love-btn{height:auto;min-height:40px;padding-block:8px;line-height:1.25}
+/* Header during a page change: two titles cross-fade (M3 fade-through) while sliding a little
+   with the page; the back arrow and the Classes view toggle grow or shrink into place. */
+#appTitle{position:relative}
+#appTitle .hd-a{display:inline-block}
+#appTitle .hd-b{position:absolute;left:0;top:0;white-space:nowrap}
+#appTitle .hd-a,#appTitle .hd-b{will-change:opacity,transform}
 </style>
 </head>
 <body data-tab="home">
@@ -4204,6 +4210,7 @@ function showMainTab(id, btn) {
   btn.setAttribute('aria-current', 'page');
   document.body.setAttribute('data-tab', id);
   var ttl = document.getElementById('appTitle'); if (ttl) ttl.textContent = TAB_TITLES[id] || '';
+  if (prevTab && prevTab !== id && document.body.getAttribute('data-nav') !== 'swipe' && window.HDR) HDR.tween(prevTab, id);
   closeOverflow();
   ['home','tt','faculty','food','students','subjects'].forEach(function(pid) {
     var el = document.getElementById('panel-'+pid);
@@ -4791,6 +4798,75 @@ window.addEventListener('offline', updateOfflineBanner);
    - At the first and last page it doesn't move at all: no rubber band.
    - The nav bar and title change the moment the swipe commits, not when it finishes.
    - Reduced motion: no settle animation. */
+/* Top app bar transitions between pages. Drives the title, the back arrow and the Classes
+   view toggle from a progress value p (0 = the page you're on, 1 = the next page):
+   - Title: M3 fade-through. The old title fades out over the first half while drifting 16px
+     with the page; the new one fades in over the second half from 16px on the other side.
+   - Back arrow (all pages except Today) and the view toggle (Classes) grow/shrink in width
+     and fade, so the title slides over smoothly instead of jumping.
+   Swipes set p from the finger; taps on the nav bar run a short tween (M3 medium2, 300ms,
+   emphasized-decelerate). */
+var HDR = (function () {
+  var st = null, raf = null;
+  function hasBack(id) { return !!id && id !== 'home'; }
+  function hasToggle(id) { return id === 'tt' && document.body.getAttribute('data-classes') !== 'free'; }
+  function title(id) { return (window.TAB_TITLES && TAB_TITLES[id]) || ''; }
+  function begin(from, to, dir) {
+    end();
+    var t = document.getElementById('appTitle'), b = document.getElementById('backBtn'), v = document.getElementById('ttViewToggle');
+    if (!t || from === to) return;
+    t.textContent = '';
+    var a = document.createElement('span'); a.className = 'hd-a'; a.textContent = title(from);
+    var c = document.createElement('span'); c.className = 'hd-b'; c.textContent = title(to); c.style.opacity = '0';
+    t.appendChild(a); t.appendChild(c);
+    st = { from: from, to: to, dir: dir || -1, t: t, a: a, c: c, b: b, v: v,
+           back: [hasBack(from) ? 1 : 0, hasBack(to) ? 1 : 0], tog: [hasToggle(from) ? 1 : 0, hasToggle(to) ? 1 : 0], vw: 0 };
+    if (v && st.tog[0] !== st.tog[1]) { v.style.display = 'flex'; v.style.width = ''; st.vw = v.scrollWidth; }
+    set(0);
+  }
+  function set(p) {
+    if (!st) return;
+    p = Math.max(0, Math.min(1, p));
+    var s = st.dir; // -1: going to the next page (content moves left)
+    st.a.style.opacity = String(Math.max(0, 1 - 2 * p));
+    st.a.style.transform = 'translateX(' + (s * 16 * p) + 'px)';
+    st.c.style.opacity = String(Math.max(0, 2 * p - 1));
+    st.c.style.transform = 'translateX(' + (-s * 16 * (1 - p)) + 'px)';
+    if (st.b && st.back[0] !== st.back[1]) {
+      var k = st.back[0] + (st.back[1] - st.back[0]) * p, b = st.b.style;
+      b.display = 'inline-flex'; b.overflow = 'hidden'; b.width = (48 * k) + 'px';
+      b.marginLeft = (-8 * k) + 'px'; b.marginRight = (-4 * (1 - k)) + 'px'; b.opacity = String(k);
+    }
+    if (st.v && st.tog[0] !== st.tog[1]) {
+      var m = st.tog[0] + (st.tog[1] - st.tog[0]) * p, v = st.v.style;
+      v.display = 'flex'; v.overflow = 'hidden'; v.width = (st.vw * m) + 'px'; v.marginRight = (4 * m) + 'px';
+      v.opacity = String(m); v.transform = 'scale(' + (0.85 + 0.15 * m) + ')';
+    }
+  }
+  function end() {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    if (!st) return;
+    ['display', 'overflow', 'width', 'marginLeft', 'marginRight', 'opacity', 'transform'].forEach(function (k) {
+      if (st.b) st.b.style[k] = ''; if (st.v) st.v.style[k] = '';
+    });
+    st.t.textContent = title(document.body.getAttribute('data-tab'));
+    st = null;
+  }
+  function tween(from, to) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var order = ['home', 'tt', 'food', 'faculty', 'students', 'subjects'];
+    begin(from, to, order.indexOf(to) > order.indexOf(from) ? -1 : 1);
+    if (!st) return;
+    var t0 = performance.now(), D = 300;
+    function step(now) {
+      var x = Math.min(1, (now - t0) / D);
+      set(1 - Math.pow(1 - x, 3)); // decelerating, close to M3 emphasized-decelerate
+      if (x < 1) raf = requestAnimationFrame(step); else { raf = null; end(); }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  return { begin: begin, set: set, end: end, tween: tween };
+})();
 var TAB_ORDER = ['home', 'tt', 'food', 'faculty', 'students'];
 var TAB_SCROLL = {};
 function bindTabSwipe() {
@@ -4817,15 +4893,16 @@ function bindTabSwipe() {
   function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
   function setX(x) {
     g.cur.style.transform = 'translate3d(' + x + 'px,0,0)';
-    if (g.peek) g.peek.style.transform = 'translate3d(' + (x + (g.dir < 0 ? g.W : -g.W)) + 'px,0,0)';
+    if (g.peek) { g.peek.style.transform = 'translate3d(' + (x + (g.dir < 0 ? g.W : -g.W)) + 'px,0,0)'; HDR.set(Math.abs(x) / g.W); }
   }
   function setPeek(dir) {
     if (g.dir === dir && (g.peek || g.edge)) return;
     if (g.peek) { g.peek.classList.remove('pg-peek'); g.peek.style.transform = ''; g.peek.style.removeProperty('--pg-top'); }
     g.dir = dir; g.peek = null; g.edge = false;
     var j = g.idx + (dir < 0 ? 1 : -1);
-    if (j < 0 || j >= TAB_ORDER.length) { g.edge = true; g.j = -1; return; }
+    if (j < 0 || j >= TAB_ORDER.length) { g.edge = true; g.j = -1; HDR.end(); return; }
     g.j = j;
+    HDR.begin(TAB_ORDER[g.idx], TAB_ORDER[j], dir);
     g.peek = panelOf(j);
     // Show the incoming page where it was last left, aligned to the viewport.
     var saved = TAB_SCROLL[TAB_ORDER[j]] || 0;
@@ -4840,7 +4917,6 @@ function bindTabSwipe() {
     if (!btn) return;
     for (var i = 0; i < nav.children.length; i++) { nav.children[i].classList.remove('active'); nav.children[i].removeAttribute('aria-current'); }
     btn.classList.add('active'); btn.setAttribute('aria-current', 'page');
-    var ttl = document.getElementById('appTitle'); if (ttl && window.TAB_TITLES) ttl.textContent = TAB_TITLES[id] || '';
   }
   function land(targetId) {
     var gg = g; g = null; anim = null;
@@ -4857,6 +4933,7 @@ function bindTabSwipe() {
       if (bt) showMainTab(targetId, bt); else goMainTab(targetId);
       window.scrollTo(0, saved);
     }
+    HDR.end();
   }
   function cleanupFor(gg) {
     [gg.cur, gg.peek].forEach(function (el) {
