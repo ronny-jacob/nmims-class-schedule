@@ -1157,6 +1157,9 @@ button.tb,button.rn{height:32px}
 @media(hover:hover){.love-app:hover{box-shadow:0 4px 0 color-mix(in srgb,var(--md-sys-color-secondary-container) 55%,#000)}}
 .love-app:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
 @media (prefers-reduced-motion:reduce){.love-app:active{transform:none}}
+#boredTx{display:inline-block}
+#boredTx.bored-pop{animation:bored-pop var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized-decelerate)}
+@keyframes bored-pop{from{transform:scale(.9);opacity:.4}}
 </style>
 </head>
 <body data-tab="home">
@@ -1192,7 +1195,8 @@ button.tb,button.rn{height:32px}
       <button type="button" class="menu-item" role="menuitem" onclick="closeOverflow();openSuggestion()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M270-400h81q5.57 0 10.78-2 5.22-2 10.22-7l189.83-190.56q9.08-9.13 13.63-20.78Q580-632 580-643t-4-22q-4-11-13-20l-36.8-37.19Q517-731 506-735.5t-23-4.5q-11 0-22 4t-20.18 13.14L249-532q-5 5-7 10.22-2 5.21-2 10.78v81q0 12.75 8.63 21.37Q257.25-400 270-400Zm250-243-37-37 37 37ZM300-460v-38l102-101 19 18 18 19-101 102h-38Zm121-121 18 19-37-37 19 18Zm14 181h255q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H495l-60 60ZM240-240 131-131q-14 14-32.5 6.34Q80-132.31 80-152v-668q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240Zm-26-60h606v-520H140v600l74-80Zm-74 0v-520 520Z"/></svg>Send feedback</button>
       <button type="button" class="menu-item" role="menuitem" id="menuInstall" onclick="closeOverflow();onInstallClick()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M260-40q-24.75 0-42.37-17.63Q200-75.25 200-100v-760q0-24 18-42t42-18h438q24.75 0 42.38 17.62Q758-884.75 758-860v150q18 3 30 16.95 12 13.96 12 31.63V-587q0 19-12 33t-30 17v437q0 24.75-17.62 42.37Q722.75-40 698-40H260Zm0-60h438v-760H260v760Zm0 0v-760 760Zm231-232q5-2 10-7l113-113q9-9 9-21.5t-9-21.5q-9-9-21.5-9t-21.5 9l-61 61v-164q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v164l-61-61q-9-9-21-8.5t-21 9.5q-9 9-9 21.5t9 21.5l112 112q5 5 10.13 7 5.14 2 11 2 5.87 0 10.87-2Z"/></svg>Install app</button>
       <button type="button" class="menu-item" role="menuitem" onclick="closeOverflow();openLove('menu')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M458.19-144Q447-148 439-156l-53-49Q262-320 171-424.5T80-643q0-90.15 60.5-150.58Q201-854 290-854q51 0 101 24.5t89 80.5q44-56 91-80.5t99-24.5q89 0 149.5 60.42Q880-733.15 880-643q0 114-91 218.5T574-205l-53 49q-8.25 8.38-19.12 12.19Q491-140 480.19-140q-10.8 0-22-4ZM454-683q-27-49-71-80t-93-31q-66 0-108 42.5t-42 108.93q0 57.57 38.88 121.22 38.88 63.66 93 123.5Q326-338 384-286.5q58 51.5 96 86.5 38-34 96-86t112-112.5q54-60.5 93-124.19T820-643q0-66-42.5-108.5T670-794q-50 0-93.5 30.5T504-683q-5 8-11 11.5t-14 3.5q-8 0-14.5-3.5T454-683Zm26 186Z"/></svg>Buy Ronny a chai</button>
-      <button type="button" class="menu-item dntc-btn" role="menuitem" id="dontClickBtn" onclick="onDontClick();setTimeout(closeOverflow,700)"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M780-278v-492q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v492q0 15-9.32 22.5t-20.5 7.5q-11.18 0-20.68-7.68-9.5-7.69-9.5-22.32ZM280-770v-60q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v60q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37Zm167 159v-279q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v280q0 12.64-9 20.82T477-581q-12 0-21-9t-9-21Zm167 121v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37Zm137 367L340-534v192q0 19-16.5 27t-31.5-3l-126-92 195 288q7 11 17.5 16.5T402-100h288q16.9 0 32.95-6Q739-112 751-123ZM402-40q-27 0-51.5-12.5T311-88L68-446q-6-9-4-20t10-18q17-15 39.5-19t44.57 13.19L280-397v-197L47-827q-9-9.07-9-21.53Q38-861 47.05-870q9.06-9 21.5-9Q81-879 90-870l765 765q9 9 9 21t-9.05 21q-9.06 9-21.5 9Q821-54 812-63l-19-18q-20 19-46.56 30Q719.88-40 690-40H402Zm144-289Zm20-151Z"/></svg>Don&rsquo;t tap this</button>
+      <button type="button" class="menu-item dntc-btn" role="menuitem" id="dontClickBtn" onclick="onDontClick()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M780-278v-492q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v492q0 15-9.32 22.5t-20.5 7.5q-11.18 0-20.68-7.68-9.5-7.69-9.5-22.32ZM280-770v-60q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v60q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37Zm167 159v-279q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v280q0 12.64-9 20.82T477-581q-12 0-21-9t-9-21Zm167 121v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37Zm137 367L340-534v192q0 19-16.5 27t-31.5-3l-126-92 195 288q7 11 17.5 16.5T402-100h288q16.9 0 32.95-6Q739-112 751-123ZM402-40q-27 0-51.5-12.5T311-88L68-446q-6-9-4-20t10-18q17-15 39.5-19t44.57 13.19L280-397v-197L47-827q-9-9.07-9-21.53Q38-861 47.05-870q9.06-9 21.5-9Q81-879 90-870l765 765q9 9 9 21t-9.05 21q-9.06 9-21.5 9Q821-54 812-63l-19-18q-20 19-46.56 30Q719.88-40 690-40H402Zm144-289Zm20-151Z"/></svg>Don&rsquo;t tap this</button>
+      <button type="button" class="menu-item" role="menuitem" id="boredBtn" onclick="onBored()"><svg class="msi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.2"/><circle cx="15" cy="10" r="1.2"/><rect x="8.5" y="14.6" width="7" height="1.8" rx=".9"/></svg><span id="boredTx" aria-live="polite">I&rsquo;m bored</span></button>
     </div>
   </header>
     <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite" hidden>You&rsquo;re offline. Showing the last saved timetable.</div>
@@ -3759,6 +3763,30 @@ function onDontClick(){
     dntcDismiss = setTimeout(dismissDontClick, 5600);
   }, 700);
 }
+// "I'm bored": an easter egg. Every tap just says "Okay." (menu stays open). Ten taps in a row,
+// each within 2.5s of the last, open jinxed.party. No counter or hint on purpose.
+var boredN = 0, boredLast = 0, boredReset = null;
+var BORED_URL = 'https://jinxed.party/';
+function onBored() {
+  var now = Date.now();
+  if (now - boredLast > 2500) boredN = 0;
+  boredLast = now; boredN++;
+  var tx = document.getElementById('boredTx');
+  clearTimeout(boredReset);
+  if (boredN >= 10) {
+    boredN = 0;
+    tx.textContent = 'Okay. Fine.';
+    trackAnalytics('', '', 'bored:10', 'easter_egg');
+    // Open inside the tap itself, or popup blockers stop it; same tab if a new one is refused.
+    var w = window.open(BORED_URL, '_blank');
+    if (w) { try { w.opener = null; } catch (e) {} } else { location.href = BORED_URL; return; }
+    boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; closeOverflow(); }, 1200);
+    return;
+  }
+  tx.textContent = 'Okay.';
+  tx.classList.remove('bored-pop'); void tx.offsetWidth; tx.classList.add('bored-pop');
+  boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; }, 2500);
+}
 function dismissDontClick(){
   var toast = document.getElementById('dontClickToast');
   toast.classList.remove('show');
@@ -5091,13 +5119,16 @@ function bindTabSwipe() {
   if (nav) nav.addEventListener('click', function () { var id = document.body.getAttribute('data-tab'); if (id) TAB_SCROLL[id] = window.scrollY; }, true);
 }
 
+// Swiping needs only the page structure, not images, fonts or outside scripts: switch it on as soon
+// as the page is parsed. Waiting for 'load' left swipes dead for a few seconds after a refresh.
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindTabSwipe);
+else bindTabSwipe();
 window.addEventListener('load', function() {
   try { initSegIndicators(); initCountUp(); initSpotlight(); } catch (e) {}
   try { initLove(); initReviewStep(); renderReviewWall(); fetchReviews(); } catch (e) {}
   updateStudentClear();
   updateOfflineBanner();
   syncTtViewButtons();
-  bindTabSwipe();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function(){});
   }
