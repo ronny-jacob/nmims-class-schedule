@@ -2529,7 +2529,7 @@ function renderTimetable() {
             var rawW = enW2.raw_text ? enW2.raw_text.split('\n') : [enW2.subject];
             htmlW += '<div class="slot preview" style="--h:' + hW + '" title="' + (DATA.subjects[enW2.subject] ? DATA.subjects[enW2.subject].name : enW2.subject) + '">';
             for (var riW = 0; riW < rawW.length; riW++) {
-              htmlW += '<span class="' + (riW === 0 ? 'subj' : 'det') + '">' + he(riW === 0 ? dispCode(enW2.subject) : normTimes(rawW[riW])) + '</span>';
+              htmlW += '<span class="' + (riW === 0 ? 'subj' : 'det') + '">' + he(riW === 0 ? dispCode(enW2.subject) : gridLine(enW2, normTimes(rawW[riW]))) + '</span>';
             }
             htmlW += '</div>';
           }
@@ -2652,7 +2652,7 @@ function renderTimetable() {
               var rawLines = entry.raw_text ? entry.raw_text.split('\n') : [entry.subject];
               html += '<div class="slot" style="--h:' + h + '" title="' + (DATA.subjects[entry.subject] ? DATA.subjects[entry.subject].name : entry.subject) + '">';
               for (var ri = 0; ri < rawLines.length; ri++) {
-                html += '<span class="' + (ri === 0 ? 'subj' : 'det') + '">' + he(ri === 0 ? dispCode(entry.subject) : normTimes(rawLines[ri])) + '</span>';
+                html += '<span class="' + (ri === 0 ? 'subj' : 'det') + '">' + he(ri === 0 ? dispCode(entry.subject) : gridLine(entry, normTimes(rawLines[ri]))) + '</span>';
               }
               html += '</div>';
             } else {
@@ -3485,7 +3485,7 @@ function facGridHtml(entries, wk, dayNums, weekISOs, holidays, TIME_ORDER) {
           var rawLines = sl.raw_text ? sl.raw_text.split('\n') : [sl.subject];
           html += '<div class="slot" style="--h:' + h + '" title="' + (DATA.subjects[sl.subject] ? DATA.subjects[sl.subject].name : sl.subject) + '">';
           for (var ri = 0; ri < rawLines.length; ri++) {
-            html += '<span class="' + (ri === 0 ? 'subj' : 'det') + '">' + he(ri === 0 ? dispCode(sl.subject) : normTimes(rawLines[ri])) + '</span>';
+            html += '<span class="' + (ri === 0 ? 'subj' : 'det') + '">' + he(ri === 0 ? dispCode(sl.subject) : gridLine(sl, normTimes(rawLines[ri]))) + '</span>';
           }
           html += '</div>';
         }
@@ -3987,6 +3987,20 @@ function upNextClassHtml() {
     dayNote + laterHtml + unGo('All classes') + '</button>';
 }
 // Display helpers (AGENTS.md §5): codes without underscores, times as 5:40–7:10, tidy menu commas.
+// Timetable grid: show the professor as title + first name ("Dr Dileep Kumar" -> "Dr Dileep").
+function shortProf(full) {
+  var f = String(full || '').trim();
+  var m = f.match(/^((?:Dr|Prof|Mr|Ms|Mrs|CA|CS)\.?\s+)?(.+)$/i);
+  if (!m) return f;
+  var title = (m[1] || '').trim(), toks = m[2].trim().split(/\s+/), out = [];
+  for (var i = 0; i < toks.length; i++) { out.push(toks[i]); if (!/^[A-Za-z]\.?$/.test(toks[i])) break; }
+  return (title ? title + ' ' : '') + out.join(' ');
+}
+function gridLine(entry, line) {
+  var prof = entry && entry.professor ? String(entry.professor).trim() : '';
+  if (!prof || String(line).indexOf(prof) < 0) return line;
+  return String(line).split(prof).join(shortProf(prof));
+}
 function dispCode(c) { return String(c == null ? '' : c).replace(/_/g, ' '); }
 function normTimes(s) {
   return String(s == null ? '' : s).replace(/(\d{1,2}[:.]\d{2})\s*(am|pm)?\s*(?:to|-|\u2013)\s*(\d{1,2}[:.]\d{2})\s*(am|pm)?/gi,
