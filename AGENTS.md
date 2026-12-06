@@ -34,7 +34,7 @@ You are acting as the product manager, designer and engineer of a Google app tea
 4. **Explore at least two options**, always including "smaller" and "don't build it". Recommend one.
 5. **Run the second-order review (0.4).** This is where most product mistakes are caught.
 6. **Get approval, then build the smallest complete version**, with every state (§10) and the guide updated in the same commit.
-7. **Launch through staging** (dogfood), then promote (`GITHUB_FLOW.md`).
+7. **Launch** by pushing to `main` (`GITHUB_FLOW.md`). Test locally or on a branch first.
 8. **Measure and prune.** Check the metric after real use. Improve it, or propose removing it (§9.3).
 
 ### 0.3 Product brief template
@@ -99,9 +99,9 @@ The owner decides. You recommend, plainly, with the trade-off. If a request conf
 | `sw.js`, `manifest.json` | Service worker (network-first, offline fallback) and PWA manifest. |
 | `fonts/google-sans-flex-latin-wght.woff2` | The only font file (OFL licence). |
 | `google-apps-script/`, `mail-watch/` | Analytics, suggestions, reviews and the timetable mail watcher (Apps Script). |
-| `.github/workflows/` | `check-timetable.yml` (bot rebuild), `deploy-pages.yml`, `promote-to-production.yml`, Apps Script deploys. |
+| `.github/workflows/` | `check-timetable.yml` (bot rebuild), `deploy-pages.yml`, Apps Script deploys. |
 | `tools/gen-scheme.mjs` | Generates the colour tokens (see §4.6). |
-| `GITHUB_FLOW.md`, `SETUP.md` | Repo and deployment flow. **Edit on the staging repo, then promote.** |
+| `GITHUB_FLOW.md`, `SETUP.md` | Repo and deployment flow. **Edit on `main`; the staging repo is retired.** |
 
 **Hard rules for the code**
 - **Never touch the data markers.** `extract.py` finds `/* DATA_INSERT_HERE */`, `var STUDENTS = `, `var CLASSES = `, `var SUBJECTS = ` and `var MX = ` inside `index.html` and replaces the data between them. Renaming, moving or wrapping them breaks the hourly bot.
@@ -491,7 +491,7 @@ At the start of each term, check usage and data correctness:
 
 ## 10. Launch checklist (how to make a change)
 
-1. **Work on the staging repo** (`nmims-class-schedule-staging`), then run "Promote to Production" (see `GITHUB_FLOW.md`). Don't hand-edit production unless it's urgent.
+1. **Work directly on `main`** (see `GITHUB_FLOW.md`). Preview locally or on a branch first. The staging repo is retired.
 2. **Find the right place:** the placement rules (§3.1), colour job (§4.2), type level (§4.3) and component (§4.5). Reuse existing classes before adding new ones.
 3. **Edit `index.html` directly.** CSS goes in the `<style>` block next to its component section; JS goes in the main script in the same style.
 4. **Check before committing:**
@@ -571,7 +571,7 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | 3 | **Today shows only the current/next class and the one after** | CUJ 1 and 4: students want the rest of today at a glance | A compact "Later today" list under the hero |
 | 4 | **The timetable sender's email** sits in the page data (`last_updated.sender`) | Not needed; only the name is shown (§7) | Strip the address in `extract.py` |
 | 5 | **Earlier versions published all emails**, personal ones included, and they remain in git history and old deploys | Can't be fully undone; publishing is a one-way door | Owner to decide whether to rewrite history (disruptive) or accept it |
-| 6 | **Load metrics (LCP / INP / CLS) not yet measured** on a real mid-range phone | Performance budget in §8 is unverified | Measure once on staging with Chrome DevTools throttling |
+| 6 | **Load metrics (LCP / INP / CLS) not yet measured** on a real mid-range phone | Performance budget in §8 is unverified | Measure once on the live site with Chrome DevTools throttling |
 | 8 | **First run shows the portal chips twice** on Today (in the inline name search and in the portal row) | Redundancy (§0.1 #3) introduced when the portals moved to Today | Show the portal links only in the profile sheet once it's a sheet, and hide them inline |
 | 10 | **The hidden celebration "Dismiss" button is first in the tab order**, before "Skip to content" | Keyboard and screen-reader users hit an invisible control first | Make the banner `inert`/`hidden` while it isn't shown |
 | 14 | **Touch targets below 48dp:** segmented buttons 40px, roster name chips 28px | M3 asks for 48dp targets; WCAG 2.2's 24px minimum is met | Add invisible hit areas to segments; roster chips stay dense |

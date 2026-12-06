@@ -72,35 +72,3 @@ jobs:
           else
             echo "No changes pushed by bot; skipping Pages deploy"
           fi
-
-      - name: Mirror update to staging
-        if: success()
-        env:
-          STAGING_PUSH_TOKEN: ${{ secrets.STAGING_PUSH_TOKEN }}
-        run: |
-          if [ -z "${STAGING_PUSH_TOKEN}" ]; then
-            echo "STAGING_PUSH_TOKEN not set — skipping staging mirror"
-            exit 0
-          fi
-          HEAD_AFTER="$(git rev-parse HEAD)"
-          if [ "${HEAD_AFTER}" = "${GITHUB_SHA}" ]; then
-            echo "No changes pushed by bot; skipping staging mirror"
-            exit 0
-          fi
-          echo "Bot pushed ${HEAD_AFTER}; mirroring to staging"
-          git remote add staging "https://x-access-token:${STAGING_PUSH_TOKEN}@github.com/ronny-jacob/nmims-class-schedule-staging.git"
-          if git -c http.https://github.com/.extraheader="" push staging main 2>push_err.txt; then
-            echo "Staging mirror pushed OK"
-          else
-            echo
-            echo "============================================================"
-            echo "  ⚠️  STAGING MIRROR FAILED — staging has diverged from"
-            echo "  ⚠️  production. This is almost always caused by unpromoted"
-            echo "  ⚠️  manual edits on staging. Either:"
-            echo "  ⚠️    (a) promote staging → production to converge, or"
-            echo "  ⚠️    (b) reset staging to origin/main on the staging clone."
-            echo "============================================================"
-            cat push_err.txt
-            echo
-            echo "::warning::Staging mirror failed — staging has diverged. New timetable reaches production but NOT staging until the divergence is resolved."
-          fi
