@@ -3763,8 +3763,9 @@ function onDontClick(){
     dntcDismiss = setTimeout(dismissDontClick, 5600);
   }, 700);
 }
-// "I'm bored": an easter egg. Every tap just says "Okay." (menu stays open). Ten taps in a row,
-// each within 2.5s of the last, open jinxed.party. No counter or hint on purpose.
+// "I'm bored": an easter egg (menu stays open). Taps 1-5 say "Okay.", 6-9 "Okay, fine.", the 10th
+// dares one more, and the 11th opens jinxed.party. Taps count only if each comes within 2.5s of the
+// last. No counter on purpose.
 var boredN = 0, boredLast = 0, boredReset = null;
 var BORED_URL = 'https://jinxed.party/';
 function onBored() {
@@ -3773,9 +3774,9 @@ function onBored() {
   boredLast = now; boredN++;
   var tx = document.getElementById('boredTx');
   clearTimeout(boredReset);
-  if (boredN >= 10) {
+  if (boredN >= 11) {
     boredN = 0;
-    tx.textContent = 'Okay. Fine.';
+    tx.textContent = 'Fine. Go play.';
     trackAnalytics('', '', 'bored:10', 'easter_egg');
     // Open inside the tap itself, or popup blockers stop it; same tab if a new one is refused.
     var w = window.open(BORED_URL, '_blank');
@@ -3783,7 +3784,7 @@ function onBored() {
     boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; closeOverflow(); }, 1200);
     return;
   }
-  tx.textContent = 'Okay.';
+  tx.textContent = boredN >= 10 ? 'One more. I dare you.' : boredN >= 6 ? 'Okay, fine.' : 'Okay.';
   tx.classList.remove('bored-pop'); void tx.offsetWidth; tx.classList.add('bored-pop');
   boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; }, 2500);
 }
@@ -4316,7 +4317,10 @@ function showMainTab(id, btn) {
       }
     });
   }
-  renderTabContent(id);
+  // A page that just slid in from a swipe was already built when it peeked: rebuilding it here
+  // would replace the element under the finger, and a touch that started on it (the next quick
+  // swipe) would then go to a detached node and never reach the pager.
+  if (window.__pgBuilt === id) window.__pgBuilt = null; else renderTabContent(id);
   var mainEl = document.querySelector('main');
   if (mainEl && mainEl.getBoundingClientRect().top < 0) {
     mainEl.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -5019,7 +5023,9 @@ function bindTabSwipe() {
       // lands is exactly the page that slid in.
       var nb = document.getElementById('mainNav');
       var bt = nb ? nb.querySelector('[onclick*="\'' + targetId + '\'"]') : null;
+      window.__pgBuilt = targetId;
       if (bt) showMainTab(targetId, bt); else goMainTab(targetId);
+      window.__pgBuilt = null;
       window.scrollTo(0, saved);
       // The page is already on screen: jump its entrance (and its cards' stagger) to the end
       // in this same frame, so nothing rises or fades in after the swipe.
