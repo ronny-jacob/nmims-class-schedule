@@ -915,7 +915,8 @@ body:not(.has-student) .today-search{display:none}
 .assist-chip::after{content:'';position:absolute;inset:-8px 0}
 .assist-chip .msi{width:18px;height:18px;color:var(--md-sys-color-primary)}
 @media(hover:hover){.assist-chip:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
-.today-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding-top:8px}
+.today-foot{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:4px;padding-top:8px}
+.today-foot>*{white-space:nowrap}
 .today-foot .love-link{display:inline-flex;margin:0}
 .text-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 12px;border:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-primary);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;cursor:pointer}
 @media(hover:hover){.text-btn:hover{background:color-mix(in srgb,var(--md-sys-color-primary) 8%,transparent)}}
@@ -1150,7 +1151,7 @@ body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimet
       <button type="button" class="assist-chip" id="todayExam" hidden onclick="goExams()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm130 210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h340q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Zm0 180q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h219q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Z"/></svg>Exam timetable</button>
     </div>
     <section id="reviewWall" class="rw" aria-label="Wall of love"></section>
-    <div class="today-foot"><button type="button" class="text-btn" onclick="openSuggestion()">Send feedback</button><button type="button" class="love-link" onclick="openLove('footer')">Love this app? <span>Buy Ronny a chai</span> &#9749;</button></div>
+    <div class="today-foot"><button type="button" class="text-btn" onclick="openSuggestion()">Send feedback</button><button type="button" class="love-link" onclick="openLove('footer')"><span>Buy Ronny a chai</span> &#9749;</button></div>
   </div>
   <div id="panel-food" class="panel">
     <h2 class="sr-only">Food</h2>
