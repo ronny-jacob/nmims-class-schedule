@@ -1167,6 +1167,19 @@ button.tb,button.rn{height:32px}
 .hd-spc{background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary);font-weight:700;letter-spacing:1.2px}
 .hd-placed{flex:0 1 auto;min-width:40px;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
 .hd-pill-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:840px){
+  body[data-tab=home] #appTitle,#appTitle .hd-a,#appTitle .hd-b{flex-wrap:wrap;align-content:center;row-gap:0}
+  #appTitle .hd-a{width:100%}
+  #appTitle .hd-b{right:0}
+  .hd-name{max-width:none}
+}
+.hd-brief{flex:1 0 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px;color:var(--md-sys-color-on-surface-variant)}
+.jv-r{visibility:hidden}
+.jv-c{display:inline-block;width:2px;height:1.1em;margin:0 1px -0.2em;background:var(--md-sys-color-primary);animation:jv-blink 1s steps(1) infinite}
+.hd-brief.jv-done .jv-c{animation:jv-blink 1s steps(1) 2,jv-out 300ms 2s forwards}
+@keyframes jv-blink{50%{opacity:0}}
+@keyframes jv-out{to{opacity:0;width:0;margin:0}}
+#appTitle.hd-in .hd-brief{animation:hd-rise 400ms var(--md-sys-motion-easing-emphasized-decelerate) 200ms both}
 #appTitle.hd-in .hd-name{animation:hd-rise var(--md-sys-motion-duration-medium4,400ms) var(--md-sys-motion-easing-emphasized-decelerate) both}
 #appTitle.hd-in .hd-pill{animation:hd-pop 450ms var(--md-sys-motion-easing-emphasized-decelerate) both;animation-delay:120ms}
 #appTitle.hd-in .hd-pill+.hd-pill{animation-delay:200ms}
@@ -4843,6 +4856,7 @@ rL();rB();rT('iv');rT('v');rT('vi');
 renderFoodMenu();
 renderUpNext();
 setInterval(renderUpNext, 60000);
+setInterval(function () { try { syncHeaderTitle(true); } catch (e) {} }, 60000);
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) { renderUpNext(); if (foodRange === 'today') renderFoodMenu(); } });
  renderPlacedMetric();
  buildCelebration();
@@ -5724,6 +5738,7 @@ var TAB_TITLES = { home: 'Today', tt: 'Classes', food: 'Food', faculty: 'Faculty
 // then where you're placed. Everything else keeps its tab name. Used by tab changes, the swipe tween and identity changes.
 function titleHtml(id) {
   var t = TAB_TITLES[id] || '';
+  if (id === 'home' && hdWide()) return titleHtmlWide();
   if (id !== 'home' || !selectedStudent) return he(t);
   var s = selectedStudent, first = String(s.name).trim().split(/\s+/)[0], pl = placedMatch(s.name);
   var h = '<span class="hd-name">' + he(first) + '</span>';
@@ -5731,8 +5746,81 @@ function titleHtml(id) {
   if (pl) h += '<span class="hd-pill hd-placed" title="' + he((pl.type === 'final' ? 'Placed at ' : 'PPO at ') + pl.company) + '"><span aria-hidden="true">&#127881;</span><span class="hd-pill-t">' + (pl.type === 'final' ? '' : 'PPO &#183; ') + he(pl.company) + '</span></span>';
   return h;
 }
+// ── Laptop header: a Jarvis-style greeting and a one-line briefing ──
+// Wide screens have room, so Today's header becomes "Good evening, Jay. [SPC] [🎉 ADP]" with a short
+// briefing under it, built from the same data as the Up next cards. Phones keep the compact title.
+var HD_WIDE = window.matchMedia ? matchMedia('(min-width: 840px)') : { matches: false };
+function hdWide() { return typeof HD_WIDE !== 'undefined' && !!HD_WIDE.matches; }
+if (HD_WIDE.addEventListener) HD_WIDE.addEventListener('change', function () { HD_LAST = null; try { syncHeaderTitle(true); } catch (e) {} });
+function jarvisGreeting(first) {
+  var hr = Math.floor(istNowMinutes() / 60);
+  if (hr >= 23 || hr < 5) return first ? 'Still up, ' + first + '?' : 'Still up?';
+  var g = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  return first ? g + ', ' + first + '.' : g + '.';
+}
+function placedCount() {
+  var n = {}; (DATA.placements || []).forEach(function (p) { n[String(p.name).toLowerCase().trim()] = 1; });
+  return Object.keys(n).length;
+}
+function jarvisBrief() {
+  if (!selectedStudent) return 'I don\u2019t believe we\u2019ve met. Choose your name and I\u2019ll take it from there.';
+  var now = istNowMinutes(), hr = Math.floor(now / 60), parts = [];
+  var room = function (it) { return it.entry.room ? ' in ' + String(it.entry.room).split(',')[0] : ''; };
+  var subj = function (it) { return subjectName(it.entry.subject); };
+  var tmr = function () { var x = myClassesForOffset(1); return x && x.items.length ? x.items[0] : null; };
+  if (hr >= 23 || hr < 5) {
+    var f0 = tmr();
+    return f0 ? 'Tomorrow opens with ' + subj(f0) + ' at ' + fmtMinutes(f0.start) + '. Sleep is a valid strategy.' : 'Nothing early tomorrow. Sleep anyway.';
+  }
+  var t = myClassesForOffset(0) || { items: [] }, cur = null, next = null;
+  t.items.forEach(function (it) { if (it.start <= now && now < it.end && !cur) cur = it; else if (it.start > now && !next) next = it; });
+  if (t.holiday) parts.push('It\u2019s ' + t.holiday + ' today. Nothing scheduled. Enjoy it.');
+  else if (cur) parts.push('You\u2019re in ' + subj(cur) + room(cur) + ' until ' + fmtMinutes(cur.end) + '. ' + (next ? subj(next) + ' after that.' : 'Last one today.'));
+  else if (next) parts.push(subj(next) + ' is next, at ' + fmtMinutes(next.start) + room(next) + '. That\u2019s in ' + fmtDuration(next.start - now) + '.');
+  else if (t.unknown) parts.push('This week\u2019s timetable hasn\u2019t landed yet. I\u2019m watching for it.');
+  else { var f = tmr(); parts.push((t.items.length ? 'That\u2019s all for today.' : 'No classes today.') + (f ? ' Tomorrow opens with ' + subj(f) + ' at ' + fmtMinutes(f.start) + '.' : '')); }
+  if (!cur) {
+    var meals = DATA.food_meals || [];
+    for (var i = 0; i < meals.length; i++) {
+      var w = mealWindow(meals[i]), st = mealState(meals[i]);
+      if (st === 'now' && w) { parts.push(meals[i].label + (/s$/i.test(meals[i].label) ? ' are' : ' is') + ' being served till ' + fmtMinutes(w[1]) + '.'); break; }
+      if (st === 'upcoming' && w && w[0] - now <= 30) { parts.push(meals[i].label + ' in ' + fmtDuration(w[0] - now) + '.'); break; }
+    }
+  }
+  if (parts.length < 2 && isSPC()) parts.push('Placement desk: ' + placedCount() + ' of ' + DATA.students.length + ' placed.');
+  return parts.join(' ');
+}
+function titleHtmlWide() {
+  var s = selectedStudent, h;
+  if (!s) h = '<span class="hd-name">' + he(jarvisGreeting('')) + '</span>';
+  else {
+    var first = String(s.name).trim().split(/\s+/)[0], pl = placedMatch(s.name);
+    h = '<span class="hd-name">' + he(jarvisGreeting(first)) + '</span>';
+    if (isSPC(s)) h += '<span class="hd-pill hd-spc" title="Senior Placement Committee">SPC</span>';
+    if (pl) h += '<span class="hd-pill hd-placed" title="' + he((pl.type === 'final' ? 'Placed at ' : 'PPO at ') + pl.company) + '"><span aria-hidden="true">&#127881;</span><span class="hd-pill-t">' + (pl.type === 'final' ? '' : 'PPO &#183; ') + he(pl.company) + '</span></span>';
+  }
+  var b = he(jarvisBrief());
+  return h + '<span class="hd-brief" title="' + b + '">' + b + '</span>';
+}
+// Types the briefing in behind a caret. Space for the full line is held from the start (the untyped
+// part is invisible), so nothing shifts while it types.
+function jarvisType(el, delay) {
+  clearTimeout(jarvisType._d); clearInterval(jarvisType._i);
+  if (!el) return;
+  var text = el.textContent, n = 0;
+  if (!text) return;
+  el.innerHTML = '<span class="jv-t"></span><span class="jv-c" aria-hidden="true"></span><span class="jv-r">' + he(text) + '</span>';
+  var tEl = el.firstChild, rEl = el.lastChild, step = Math.max(14, Math.min(32, 1600 / text.length));
+  jarvisType._d = setTimeout(function () {
+    jarvisType._i = setInterval(function () {
+      n++;
+      tEl.textContent = text.slice(0, n); rEl.textContent = text.slice(n);
+      if (n >= text.length) { clearInterval(jarvisType._i); el.classList.add('jv-done'); }
+    }, step);
+  }, delay || 0);
+}
 var HD_LAST = null;
-function syncHeaderTitle() {
+function syncHeaderTitle(quiet) {
   var t = document.getElementById('appTitle');
   if (!t || document.body.getAttribute('data-tab') && document.body.getAttribute('data-tab') !== 'home') return;
   if (t.querySelector('.hd-a')) return; // a tab tween is running; it lands on the new title by itself
@@ -5741,9 +5829,13 @@ function syncHeaderTitle() {
   var first = HD_LAST === null;
   HD_LAST = h;
   t.innerHTML = h;
-  // Name rises in, pills pop in one after another. Not on first paint (nothing changed for the user), not with reduced motion.
-  if (first || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  // Name rises in, pills pop in one after another, and on laptops the briefing types itself in.
+  // Phones skip it on first paint (nothing changed for the user); laptops greet you on open.
+  // Never for the quiet minute refresh, never with reduced motion.
+  var wide = hdWide();
+  if (quiet || (first && !wide) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   t.classList.remove('hd-in'); void t.offsetWidth; t.classList.add('hd-in');
+  if (wide) jarvisType(t.querySelector('.hd-brief'), 420);
   clearTimeout(syncHeaderTitle._t);
   syncHeaderTitle._t = setTimeout(function () { t.classList.remove('hd-in'); }, 900);
 }
