@@ -889,7 +889,7 @@ body[data-classes=free] .top-bar .tt-view-toggle{display:none!important}
 .menu-divider{height:1px;margin:8px 0;background:var(--md-sys-color-outline-variant)}
 /* profile: inline search on Today until a name is chosen, then a sheet behind the avatar */
 .id-bar .sheet-hd{display:none}
-body.has-student .id-bar,body:not(.has-student):not([data-tab=home]) .id-bar{display:none}
+body .id-bar{display:none}
 .scrim{display:none}
 body.profile-open .scrim{display:block;position:fixed;inset:0;z-index:84;background:color-mix(in srgb,var(--md-sys-color-scrim) 32%,transparent);animation:m3-fade var(--md-sys-motion-duration-short4) linear}
 @keyframes m3-fade{from{opacity:0}}
@@ -3951,7 +3951,7 @@ var UN_CHEV = '<svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focu
 function unGo(label) { return '<span class="un-go">' + label + UN_CHEV + '</span>'; }
 function upNextClassHtml() {
   if (!selectedStudent) {
-    return '<button type="button" class="un-tile un-pick" onclick="focusStudentSearch()">' +
+    return '<button type="button" class="un-tile un-pick" onclick="openProfile()">' +
       '<span class="un-eyebrow">Up next</span>' +
       '<span class="un-title">See your next class</span>' +
       '<span class="un-meta">Choose your name once. Your classes, rooms and free time show up here.</span>' +
