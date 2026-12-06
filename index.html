@@ -384,6 +384,8 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 /* agenda */
 .tt-agenda{display:none;flex-direction:column;gap:12px}
 .tt-agenda.show{display:flex}
+/* Laptop: week cards in two columns so a week is not one 1900px column */
+@media (min-width:840px){.tt-agenda.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .tt-ag-day{padding:16px}
 .tt-ag-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:0 4px}
 .tt-agenda>.tt-ag-day:only-child .tt-ag-hdr{display:none}
@@ -515,6 +517,8 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .fac-top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 4px}
 .fac-hint{font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
 .fac-top-row .tt-count{margin:0}
+.fac-top-row .tt-mail-note{flex:1 1 220px;min-width:0;margin:0}
+.fac-top-row .tt-count{margin-left:auto}
 #facultyList{display:flex;flex-direction:column;gap:2px}
 .fac-item{overflow:hidden;border-radius:var(--md-sys-shape-corner-extra-small);background:var(--md-sys-color-surface-container-low);transition:border-radius var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized),margin var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized)}
 .fac-item:first-child{border-top-left-radius:var(--md-sys-shape-corner-large);border-top-right-radius:var(--md-sys-shape-corner-large)}
@@ -1251,9 +1255,9 @@ body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimet
     <h2 class="sr-only">Faculty</h2>
     <div class="fac-top-row">
       <div class="fac-hint">Select a faculty member to see when they are occupied.</div>
+      <div id="facMailNote" class="tt-mail-note"></div>
       <div id="facCount" class="tt-count"></div>
     </div>
-    <div id="facMailNote" class="tt-mail-note"></div>
     <div class="sr">
       <input id="facSearch" class="si" name="faculty" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search faculty&hellip;" oninput="renderFacultyTimetable()">
     </div>
