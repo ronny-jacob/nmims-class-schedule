@@ -675,6 +675,42 @@ html[data-theme=dark] .theme-btn .th-moon{display:block}
 .id-metric .im-rail{margin:0 6px;color:var(--md-sys-color-outline)}
 body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id-metric .im-lu{display:none}
 
+/* ══ SPC: senior placement committee — desk + seal ══ */
+.spc-seal{display:inline-block;flex:none;width:18px;height:18px;background:var(--md-sys-color-tertiary);-webkit-mask:var(--i-spc-seal) center/contain no-repeat;mask:var(--i-spc-seal) center/contain no-repeat}
+:root{--i-spc-seal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5l2.2 1.7 2.7-.5 1.1 2.5 2.5 1.1-.5 2.7 1.7 2.2-1.7 2.2.5 2.7-2.5 1.1-1.1 2.5-2.7-.5L12 22.5l-2.2-1.7-2.7.5-1.1-2.5-2.5-1.1.5-2.7L1.5 12l1.7-2.2-.5-2.7 2.5-1.1 1.1-2.5 2.7.5zM12 6.6l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 14.8l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z'/%3E%3C/svg%3E")}
+.avatar-btn{position:relative}
+.spc-seal.av{position:absolute;right:3px;bottom:3px;width:16px;height:16px;z-index:1;filter:drop-shadow(0 0 0 var(--md-sys-color-surface)) drop-shadow(0 0 1.5px var(--md-sys-color-surface)) drop-shadow(0 0 1px var(--md-sys-color-surface))}
+.spc-seal[hidden]{display:none}
+.spc-chip{border:none;cursor:pointer;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);font:var(--md-sys-typescale-label-large);gap:6px;padding:0 12px 0 8px}
+.spc-chip .spc-seal{background:currentColor}
+.spc-chip b{font-weight:700;letter-spacing:1.2px}
+.spc-chip.stamp .spc-seal{animation:spc-stamp 700ms var(--md-sys-motion-easing-emphasized-decelerate) both}
+@keyframes spc-stamp{0%{transform:scale(2.2) rotate(-35deg);opacity:0}55%{transform:scale(.88) rotate(6deg);opacity:1}100%{transform:none}}
+.spc-note{flex-basis:100%;margin:0;padding:0 4px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant);animation:m3-fade var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
+.spc-note[hidden]{display:none}
+/* everyone else: present, but quiet */
+.id-metric.dim .im-row{opacity:.42;font:var(--md-sys-typescale-label-small);letter-spacing:.5px}
+.id-metric.dim .im-row span{color:inherit!important;font-weight:400!important}
+/* the desk: only for SPC */
+.id-metric.desk{width:100%;max-width:560px;margin:8px auto 0;padding:16px;text-align:left;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-surface-container-low);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant)}
+.desk-hd{display:flex;align-items:center;gap:8px;margin-bottom:12px;font:var(--md-sys-typescale-label-large);letter-spacing:.1px;color:var(--md-sys-color-on-surface)}
+.desk-hd .spc-seal{width:20px;height:20px}
+.desk-hd .desk-up{margin-left:auto;font:var(--md-sys-typescale-label-small);color:var(--md-sys-color-on-surface-variant)}
+.desk-big{display:flex;align-items:baseline;gap:4px;color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium)}
+.desk-big .im-n{font:var(--md-sys-typescale-display-small);color:var(--md-sys-color-on-surface);font-variant-numeric:tabular-nums}
+.desk-big .desk-pct{margin-left:auto;font:var(--md-sys-typescale-title-large);color:var(--md-sys-color-tertiary);font-variant-numeric:tabular-nums}
+.desk-bar{position:relative;height:8px;margin:12px 0;border-radius:4px;background:var(--md-sys-color-surface-container-highest);overflow:hidden}
+.desk-bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--md-sys-color-tertiary);transform-origin:left;animation:desk-grow 1100ms var(--md-sys-motion-easing-emphasized-decelerate) both}
+.desk-bar i b{position:absolute;inset:0 0 0 auto;width:calc(var(--ppo) * 100%);background:color-mix(in srgb,var(--md-sys-color-tertiary) 55%,var(--md-sys-color-surface-container-highest))}
+@keyframes desk-grow{from{transform:scaleX(0)}}
+.desk-split{display:flex;flex-wrap:wrap;gap:4px 16px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
+.desk-split strong{color:var(--md-sys-color-on-surface);font-weight:500;font-variant-numeric:tabular-nums}
+.desk-k{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:2px;background:var(--md-sys-color-tertiary);vertical-align:middle}
+.desk-k.ppo{background:color-mix(in srgb,var(--md-sys-color-tertiary) 55%,var(--md-sys-color-surface-container-highest))}
+.desk-ft{margin-top:12px;padding-top:12px;border-top:1px solid var(--md-sys-color-outline-variant);font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
+.desk-ft strong{color:var(--md-sys-color-on-surface);font-weight:500}
+@media (prefers-reduced-motion:reduce){.desk-bar i,.spc-chip.stamp .spc-seal{animation:none}}
+
 /* ══ Banners, snackbars, FAB ══ */
 .offline-banner{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;border-radius:var(--md-sys-shape-corner-medium);background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium)}
 .offline-banner::before{content:'';flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i-wifi-off) center/contain no-repeat;mask:var(--i-wifi-off) center/contain no-repeat}
@@ -1189,7 +1225,7 @@ button.tb,button.rn{height:32px}
         </button>
       </div>
       <button type="button" class="icon-btn" id="overflowBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="overflowMenu" aria-label="More options" onclick="toggleOverflow(event)"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M479.86-160Q460-160 446-174.14t-14-34Q432-228 446.14-242t34-14Q500-256 514-241.86t14 34Q528-188 513.86-174t-34 14Zm0-272Q460-432 446-446.14t-14-34Q432-500 446.14-514t34-14Q500-528 514-513.86t14 34Q528-460 513.86-446t-34 14Zm0-272Q460-704 446-718.14t-14-34Q432-772 446.14-786t34-14Q500-800 514-785.86t14 34Q528-732 513.86-718t-34 14Z"/></svg></button>
-      <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Choose your name" onclick="openProfile()"><span id="avatarTxt"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-220v-34q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v34q0 25-17.5 42.5T740-160H220q-25 0-42.5-17.5T160-220Zm60 0h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></svg></span></button>
+      <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Choose your name" onclick="openProfile()"><i class="spc-seal av" aria-hidden="true" hidden></i><span id="avatarTxt"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-220v-34q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v34q0 25-17.5 42.5T740-160H220q-25 0-42.5-17.5T160-220Zm60 0h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></svg></span></button>
     </div>
     <div class="menu" id="overflowMenu" role="menu" aria-label="More options" hidden>
       <button type="button" class="menu-item" role="menuitem" onclick="closeOverflow();openThemeDialog()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-85 32-158t87.5-127q55.5-54 130-84.5T489-880q79 0 150 26.5T763.5-780q53.5 47 85 111.5T880-527q0 108-63 170.5T650-294h-75q-18 0-31 14t-13 31q0 27 14.5 46t14.5 44q0 38-21 58.5T480-80Zm0-400Zm-198 11q15-15 15-35t-15-35q-15-15-35-15t-35 15q-15 15-15 35t15 35q15 15 35 15t35-15Zm126-170q15-15 15-35t-15-35q-15-15-35-15t-35 15q-15 15-15 35t15 35q15 15 35 15t35-15Zm214 0q15-15 15-35t-15-35q-15-15-35-15t-35 15q-15 15-15 35t15 35q15 15 35 15t35-15Zm131 170q15-15 15-35t-15-35q-15-15-35-15t-35 15q-15 15-15 35t15 35q15 15 35 15t35-15ZM480-140q11 0 15.5-4.5T500-159q0-14-14.5-26T471-238q0-46 30-81t76-35h73q76 0 123-44.5T820-527q0-132-100-212.5T489-820q-146 0-247.5 98.5T140-480q0 141 99.5 240.5T480-140Z"/></svg>Theme</button>
@@ -1249,7 +1285,7 @@ button.tb,button.rn{height:32px}
       <button type="button" class="assist-chip" id="todayExam" hidden onclick="goExams()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm130 210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h340q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Zm0 180q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h219q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Z"/></svg>Exam timetable</button>
     </div>
     <section id="reviewWall" class="rw" aria-label="Wall of love"></section>
-    <div class="today-foot"><div class="tf-love"><span class="tf-lead">Love this app?</span><button type="button" class="text-btn" onclick="openLove('review')">Leave a review</button></div><div class="tf-love"><button type="button" class="love-link" onclick="openLove('footer')"><span class="sr-only">Buy Ronny a chai</span><span class="px-title sm" aria-hidden="true"><svg class="px-word" viewBox="0 0 15 5" width="30" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 25 5" width="50" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="21" y="1" width="1" height="1"/><rect x="23" y="1" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 4 5" width="8" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 18 5" width="36" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/></svg></span><svg class="love-px-cup mini" viewBox="0 0 8 8" width="16" height="16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect class="px-steam" x="1" y="0" width="1" height="1"/><rect class="px-steam" x="3" y="0" width="1" height="1"/><rect class="px-chai" x="1" y="3" width="4" height="3"/><rect x="0" y="2" width="6" height="1"/><rect x="0" y="3" width="1" height="3"/><rect x="5" y="3" width="1" height="3"/><rect x="1" y="6" width="4" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect class="px-dim" x="0" y="7" width="7" height="1"/></svg></button></div></div>
+    <div class="today-foot"><div class="tf-love"><span class="tf-lead">Love this app?</span><button type="button" class="text-btn" onclick="openLove('review')">Leave a review <span aria-hidden="true">&#10084;&#65039;</span></button></div><div class="tf-love"><button type="button" class="love-link" onclick="openLove('footer')"><span class="sr-only">Buy Ronny a chai</span><span class="px-title sm" aria-hidden="true"><svg class="px-word" viewBox="0 0 15 5" width="30" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 25 5" width="50" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="21" y="1" width="1" height="1"/><rect x="23" y="1" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 4 5" width="8" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 18 5" width="36" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/></svg></span><svg class="love-px-cup mini" viewBox="0 0 8 8" width="16" height="16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect class="px-steam" x="1" y="0" width="1" height="1"/><rect class="px-steam" x="3" y="0" width="1" height="1"/><rect class="px-chai" x="1" y="3" width="4" height="3"/><rect x="0" y="2" width="6" height="1"/><rect x="0" y="3" width="1" height="3"/><rect x="5" y="3" width="1" height="3"/><rect x="1" y="6" width="4" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect class="px-dim" x="0" y="7" width="7" height="1"/></svg></button></div></div>
   </div>
   <div id="panel-food" class="panel">
     <h2 class="sr-only">Food</h2>
@@ -2164,7 +2200,24 @@ function buildStudentResults(val) {
 
 function studentSummaryHtml(s, placed) {
   var minorTxt = s.minor ? s.minor.replace(/;+\s*$/,'').replace(/;/g,', ') : '';
-  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'');
+  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'')+(isSPC(s)?spcChipHtml():'');
+}
+/* Senior Placement Committee. Rolls, not names, so a renamed roster row can't drop anyone. */
+var SPC_ROLLS = { H007:1, H002:1, H101:1, H144:1, H011:1, H146:1, H060:1, H160:1, H170:1, H058:1 };
+function isSPC(s) { s = s || selectedStudent; return !!(s && SPC_ROLLS[s.roll]); }
+function spcChipHtml() {
+  var first = false;
+  try { first = !localStorage.getItem('spc_seen'); localStorage.setItem('spc_seen', '1'); } catch (e) {}
+  return '<button type="button" class="id-chip spc-chip' + (first ? ' stamp' : '') + '" aria-expanded="false" aria-controls="spcNote" onclick="spcToggleNote(this)"><i class="spc-seal" aria-hidden="true"></i><b>SPC</b><span>Senior Placement Committee</span></button>'
+    + '<p class="spc-note" id="spcNote" hidden>' + he(SPC_NOTE) + '</p>';
+}
+var SPC_NOTE = 'Every name in a Congrats banner here had you somewhere behind it. Thank you. The placement desk on People is yours.';
+function spcToggleNote(b) {
+  var n = document.getElementById('spcNote');
+  if (!n) return;
+  n.hidden = !n.hidden;
+  b.setAttribute('aria-expanded', String(!n.hidden));
+  if (!n.hidden) trackAnalytics(selectedStudent ? selectedStudent.name : '', '', 'spc_note', 'easter_egg');
 }
 function applySelectedStudent(s, autoSwitchTab) {
   if (!s) return;
@@ -4684,24 +4737,43 @@ return null;
     var pl = DATA.placements || [];
     var total = (DATA.students || []).length;
     if (!pl.length || !total) return;
-var names = {};
-     var finals = 0;
-     for (var i = 0; i < pl.length; i++) {
-       names[String(pl[i].name).toLowerCase().trim()] = 1;
-       if (pl[i].type === 'final') finals++;
-     }
-     var placed = Object.keys(names).length;
-     var ppo = placed - finals;
-     var pct = Math.round(placed / total * 100);
-     var lu = DATA.last_updated;
-     var lu_html = '';
-     if (lu && lu.received_at) {
-       lu_html = '<div class="im-lu">Timetable updated ' + he(lu.received_at) + '</div>';
-     }
-     m.innerHTML = lu_html +
-       '<div><span class="im-n" data-count="' + placed + '">' + placed + '</span><span class="im-t">/' + total + ' placed</span><span class="im-pct">&nbsp;<span data-count="' + pct + '">' + pct + '</span>&#37;</span></div><div><span class="im-p">PPO ' + ppo + '</span><span class="im-rail">&#183;</span><span class="im-f">FP ' + finals + '</span></div>';
-     m.style.display = 'block';
-     m.title = placed + ' of ' + total + ' students placed \u2014 ' + finals + ' final placements, ' + ppo + ' via PPO';
+    var names = {}, cos = {}, finals = 0, week = {}, latest = '', latestCos = {};
+    var weekAgo = isoForOffset(-7);
+    for (var i = 0; i < pl.length; i++) {
+      var nm = String(pl[i].name).toLowerCase().trim();
+      names[nm] = 1;
+      cos[String(pl[i].company).trim()] = 1;
+      if (pl[i].type === 'final') finals++;
+      var d = pl[i].date || '';
+      if (d > weekAgo) week[nm] = 1;
+      if (d > latest) { latest = d; latestCos = {}; }
+      if (d === latest) latestCos[String(pl[i].company).trim()] = 1;
+    }
+    var placed = Object.keys(names).length;
+    var ppo = placed - finals;
+    var pct = Math.round(placed / total * 100);
+    var lu = DATA.last_updated;
+    var lu_html = (lu && lu.received_at) ? '<div class="im-lu">Timetable updated ' + he(lu.received_at) + '</div>' : '';
+    m.title = placed + ' of ' + total + ' students placed \u2014 ' + finals + ' final placements, ' + ppo + ' via PPO';
+    m.style.display = 'block';
+    var spc = isSPC();
+    m.classList.toggle('desk', spc);
+    m.classList.toggle('dim', !spc);
+    if (!spc) {
+      // Everyone else: the numbers are there for whoever looks, but they don't shout.
+      m.innerHTML = lu_html + '<div class="im-row">' + placed + '/' + total + ' placed &#183; PPO ' + ppo + ' &#183; FP ' + finals + '</div>';
+      return;
+    }
+    var wk = Object.keys(week).length, nCos = Object.keys(cos).length, togo = total - placed;
+    var lat = Object.keys(latestCos), latTxt = lat.slice(0, 2).join(', ') + (lat.length > 2 ? ' +' + (lat.length - 2) : '');
+    var latDate = latest ? new Date(latest + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
+    var first = (selectedStudent && selectedStudent.name || '').split(/\s+/)[0];
+    m.innerHTML = '<div class="desk-hd"><i class="spc-seal" aria-hidden="true"></i><span>Placement desk</span>' + (latDate ? '<span class="desk-up">Latest ' + he(latDate) + '</span>' : '') + '</div>'
+      + '<div class="desk-big"><span class="im-n" data-count="' + placed + '">' + placed + '</span><span>/' + total + ' placed</span><span class="desk-pct"><span data-count="' + pct + '">' + pct + '</span>%</span></div>'
+      + '<div class="desk-bar" role="img" aria-label="' + pct + ' percent placed"><i style="width:' + (placed / total * 100).toFixed(1) + '%;--ppo:' + (placed ? (ppo / placed).toFixed(3) : 0) + '"><b></b></i></div>'
+      + '<div class="desk-split"><span><i class="desk-k" aria-hidden="true"></i>Final <strong>' + finals + '</strong></span><span><i class="desk-k ppo" aria-hidden="true"></i>PPO <strong>' + ppo + '</strong></span><span>Companies <strong>' + nCos + '</strong></span></div>'
+      + '<div class="desk-ft">' + (wk ? '<strong>+' + wk + '</strong> this week' + (latTxt ? ', latest at ' + he(latTxt) : '') + '. ' : (latTxt ? 'Latest at ' + he(latTxt) + '. ' : ''))
+      + (togo > 0 ? '<strong>' + togo + '</strong> to go' + (first ? ', ' + he(first) : '') + '.' : 'Everyone&rsquo;s placed. Take a bow.') + '</div>';
   }
  reshapeClassesForTrim();initStudentSelect();
 rL();rB();rT('iv');rT('v');rT('vi');
@@ -5201,7 +5273,7 @@ function initCountUp() {
       requestAnimationFrame(step);
     });
   }, { threshold: 0.6 });
-  els.forEach(function(el) { io.observe(el); });
+  els.forEach(function(el) { if (el.getAttribute('data-cu')) return; el.setAttribute('data-cu', '1'); io.observe(el); });
 }
 function initSpotlight() {
   if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
@@ -5600,6 +5672,11 @@ function syncIdentity() {
   if (btn) btn.setAttribute('aria-label', has ? 'You: ' + selectedStudent.name + '. Open profile' : 'Choose your name');
   var stt = document.querySelector('#idBar .sheet-title');
   if (stt) stt.textContent = has ? 'You' : 'Choose your name';
+  var seal = btn && btn.querySelector('.spc-seal');
+  if (seal) seal.hidden = !isSPC();
+  if (btn && isSPC()) btn.setAttribute('aria-label', 'You: ' + selectedStudent.name + ', Senior Placement Committee. Open profile');
+  document.body.classList.toggle('spc', isSPC());
+  try { renderPlacedMetric(); initCountUp(); } catch (e) {}
 }
 function openProfile() {
   closeOverflow();
