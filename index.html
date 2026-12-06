@@ -682,13 +682,27 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .avatar-btn{position:relative}
 .spc-seal.av{position:absolute;right:3px;bottom:3px;width:16px;height:16px;z-index:1;filter:drop-shadow(0 0 0 var(--md-sys-color-surface)) drop-shadow(0 0 1.5px var(--md-sys-color-surface)) drop-shadow(0 0 1px var(--md-sys-color-surface))}
 .spc-seal[hidden]{display:none}
-.spc-chip{border:none;cursor:pointer;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);font:var(--md-sys-typescale-label-large);gap:6px;padding:0 12px 0 8px}
+.spc-chip{height:40px;border:none;cursor:pointer;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);font:var(--md-sys-typescale-label-large);gap:6px;padding:0 12px 0 8px}
 .spc-chip .spc-seal{background:currentColor}
 .spc-chip b{font-weight:700;letter-spacing:1.2px}
 .spc-chip.stamp .spc-seal{animation:spc-stamp 700ms var(--md-sys-motion-easing-emphasized-decelerate) both}
 @keyframes spc-stamp{0%{transform:scale(2.2) rotate(-35deg);opacity:0}55%{transform:scale(.88) rotate(6deg);opacity:1}100%{transform:none}}
 .spc-note{flex-basis:100%;margin:0;padding:0 4px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant);animation:m3-fade var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
 .spc-note[hidden]{display:none}
+
+/* engraved SPC seal, where there's room (>=28px): rosette, minted ring, blocky SPC cut into it */
+.spc-badge{display:inline-block;flex:none;width:32px;height:32px;vertical-align:middle;overflow:visible;filter:drop-shadow(0 1px 1px color-mix(in srgb,#000 22%,transparent))}
+.spcb-disc{fill:color-mix(in srgb,var(--md-sys-color-tertiary) 58%,#fff)}
+html[data-theme=dark] .spcb-disc{fill:var(--md-sys-color-tertiary)}
+.spcb-lo{fill:color-mix(in srgb,var(--md-sys-color-tertiary) 34%,#000)}
+.spcb-hi{fill:color-mix(in srgb,var(--md-sys-color-tertiary) 45%,#fff)}
+.spcb-lo-s{fill:none;stroke:color-mix(in srgb,var(--md-sys-color-tertiary) 42%,#000);stroke-width:1.4}
+.spcb-hi-s{fill:none;stroke:color-mix(in srgb,var(--md-sys-color-tertiary) 45%,#fff);stroke-width:1.4}
+.spc-chip .spc-badge{width:32px;height:32px;margin-left:-4px}
+.spc-chip.stamp .spc-badge{animation:spc-stamp 700ms var(--md-sys-motion-easing-emphasized-decelerate) both}
+.desk-hd .spc-badge{width:36px;height:36px}
+#personName .spc-badge{width:32px;height:32px;margin-left:8px;vertical-align:-8px}
+@media (prefers-reduced-motion:reduce){.spc-chip.stamp .spc-badge{animation:none}}
 /* seal beside an SPC member's name, for everyone */
 .spc-mark{width:14px;height:14px;margin-left:4px;vertical-align:-2px;background:currentColor}
 .sd-name .spc-mark,.si2 .spc-mark,.dir-name .spc-mark,#personName .spc-mark,.rn.ru .spc-mark,.tb[style*="accent-bg"] .spc-mark{background:var(--md-sys-color-tertiary)}
@@ -2220,12 +2234,13 @@ function isSPCName(n) {
   }
   return !!SPC_NAMES[String(n || '').toLowerCase().trim()];
 }
+var SPC_BADGE = '<svg class="spc-badge" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="spcb-disc" d="M24.00 3.40Q28.41 -1.01 31.05 4.64Q36.70 2.00 37.24 8.22Q43.46 7.67 41.84 13.70Q47.87 15.31 44.29 20.42Q49.40 24.00 44.29 27.58Q47.87 32.69 41.84 34.30Q43.46 40.33 37.24 39.78Q36.70 46.00 31.05 43.36Q28.41 49.01 24.00 44.60Q19.59 49.01 16.95 43.36Q11.30 46.00 10.76 39.78Q4.54 40.33 6.16 34.30Q0.13 32.69 3.71 27.58Q-1.40 24.00 3.71 20.42Q0.13 15.31 6.16 13.70Q4.54 7.67 10.76 8.22Q11.30 2.00 16.95 4.64Q19.59 -1.01 24.00 3.40Z"/><circle class="spcb-hi-s" cx="24" cy="24.7" r="18.4"/><circle class="spcb-lo-s" cx="24" cy="24" r="18.4"/><path class="spcb-hi" transform="translate(0 .9)" d="M9.15 17.25h8.10v2.70h-8.10zM9.15 19.95h2.70v2.70h-2.70zM9.15 22.65h8.10v2.70h-8.10zM14.55 25.35h2.70v2.70h-2.70zM9.15 28.05h8.10v2.70h-8.10zM19.95 17.25h8.10v2.70h-8.10zM19.95 19.95h2.70v2.70h-2.70zM25.35 19.95h2.70v2.70h-2.70zM19.95 22.65h8.10v2.70h-8.10zM19.95 25.35h2.70v2.70h-2.70zM19.95 28.05h2.70v2.70h-2.70zM30.75 17.25h8.10v2.70h-8.10zM30.75 19.95h2.70v2.70h-2.70zM30.75 22.65h2.70v2.70h-2.70zM30.75 25.35h2.70v2.70h-2.70zM30.75 28.05h8.10v2.70h-8.10z"/><path class="spcb-lo" d="M9.15 17.25h8.10v2.70h-8.10zM9.15 19.95h2.70v2.70h-2.70zM9.15 22.65h8.10v2.70h-8.10zM14.55 25.35h2.70v2.70h-2.70zM9.15 28.05h8.10v2.70h-8.10zM19.95 17.25h8.10v2.70h-8.10zM19.95 19.95h2.70v2.70h-2.70zM25.35 19.95h2.70v2.70h-2.70zM19.95 22.65h8.10v2.70h-8.10zM19.95 25.35h2.70v2.70h-2.70zM19.95 28.05h2.70v2.70h-2.70zM30.75 17.25h8.10v2.70h-8.10zM30.75 19.95h2.70v2.70h-2.70zM30.75 22.65h2.70v2.70h-2.70zM30.75 25.35h2.70v2.70h-2.70zM30.75 28.05h8.10v2.70h-8.10z"/></svg>';
 var SPC_MARK = '<i class="spc-seal spc-mark" role="img" aria-label="Senior Placement Committee" title="Senior Placement Committee"></i>';
 function spcMark(n) { return isSPCName(n) ? SPC_MARK : ''; }
 function spcChipHtml() {
   var first = false;
   try { first = !localStorage.getItem('spc_seen'); localStorage.setItem('spc_seen', '1'); } catch (e) {}
-  return '<button type="button" class="id-chip spc-chip' + (first ? ' stamp' : '') + '" aria-expanded="false" aria-controls="spcNote" onclick="spcToggleNote(this)"><i class="spc-seal" aria-hidden="true"></i><b>SPC</b><span>Senior Placement Committee</span></button>'
+  return '<button type="button" class="id-chip spc-chip' + (first ? ' stamp' : '') + '" aria-expanded="false" aria-controls="spcNote" onclick="spcToggleNote(this)">' + SPC_BADGE + '<span>Senior Placement Committee</span></button>'
     + '<p class="spc-note" id="spcNote" hidden>' + he(SPC_NOTE) + '</p>';
 }
 var SPC_NOTE = 'Every name in a Congrats banner here had you somewhere behind it. Thank you. The placement desk on People is yours.';
@@ -4785,7 +4800,7 @@ return null;
     var lat = Object.keys(latestCos), latTxt = lat.slice(0, 2).join(', ') + (lat.length > 2 ? ' +' + (lat.length - 2) : '');
     var latDate = latest ? new Date(latest + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
     var first = (selectedStudent && selectedStudent.name || '').split(/\s+/)[0];
-    m.innerHTML = '<div class="desk-hd"><i class="spc-seal" aria-hidden="true"></i><span>Placement desk</span>' + (latDate ? '<span class="desk-up">Latest ' + he(latDate) + '</span>' : '') + '</div>'
+    m.innerHTML = '<div class="desk-hd">' + SPC_BADGE + '<span>Placement desk</span>' + (latDate ? '<span class="desk-up">Latest ' + he(latDate) + '</span>' : '') + '</div>'
       + '<div class="desk-big"><span class="im-n" data-count="' + placed + '">' + placed + '</span><span>/' + total + ' placed</span><span class="desk-pct"><span data-count="' + pct + '">' + pct + '</span>%</span></div>'
       + '<div class="desk-bar" role="img" aria-label="' + pct + ' percent placed"><i style="width:' + (placed / total * 100).toFixed(1) + '%;--ppo:' + (placed ? (ppo / placed).toFixed(3) : 0) + '"><b></b></i></div>'
       + '<div class="desk-split"><span><i class="desk-k" aria-hidden="true"></i>Final <strong>' + finals + '</strong></span><span><i class="desk-k ppo" aria-hidden="true"></i>PPO <strong>' + ppo + '</strong></span><span>Companies <strong>' + nCos + '</strong></span></div>'
@@ -5889,7 +5904,7 @@ function openPerson(name) {
   PERSON_OPEN = st;
   var minor = st.minor ? st.minor.replace(/;+\s*$/, '').replace(/;/g, ', ') : '';
   document.getElementById('personAv').textContent = initialsOf(st.name);
-  document.getElementById('personName').innerHTML = he(st.name) + spcMark(st.name);
+  document.getElementById('personName').innerHTML = he(st.name) + (isSPCName(st.name) ? SPC_BADGE.replace('aria-hidden="true"', 'role="img" aria-label="Senior Placement Committee"') : '');
   document.getElementById('personSub').textContent = [st.roll, st.major, minor ? minor + ' minor' : ''].filter(Boolean).join(' · ');
   var e = collegeEmail(st);
   document.getElementById('personEmail').textContent = e;
