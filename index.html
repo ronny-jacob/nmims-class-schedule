@@ -1122,6 +1122,23 @@ button.tb,button.rn{height:32px}
   body.profile-open.pf-search .sd{position:static;flex:0 1 auto;min-height:0;max-height:none;margin-top:8px;padding:0 0 8px;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-surface-container);box-shadow:none;animation:none}
   body.profile-open.pf-search .id-greeting,body.profile-open.pf-search .id-info,body.profile-open.pf-search .id-actions,body.profile-open.pf-search .id-chips{display:none!important}
 }
+/* Chai card: a subtle retro-game touch (owner, Dec 2026). An 8-bit cup with stepped steam, an arcade
+   press on the main button, a "+1" pop on Copy. Body type and layout stay M3. */
+.love-px-cup{display:inline-block;vertical-align:-2px;margin-left:2px;fill:var(--md-sys-color-on-surface);overflow:visible}
+.love-px-cup .px-chai{fill:var(--md-sys-color-primary)}
+.love-px-cup .px-shine{fill:var(--md-sys-color-on-primary);opacity:.55}
+.love-px-cup .px-dim{opacity:.4}
+.love-px-cup .px-steam{fill:var(--md-sys-color-on-surface-variant);animation:px-steam 1.8s steps(3) infinite}
+.love-px-cup .px-steam:nth-child(2){animation-delay:-.6s}
+.love-px-cup .px-steam:nth-child(3){animation-delay:-1.2s}
+@keyframes px-steam{0%{transform:translateY(2px);opacity:0}30%{opacity:1}100%{transform:translateY(-2px);opacity:0}}
+.love-main{margin-bottom:4px;box-shadow:0 4px 0 color-mix(in srgb,var(--md-sys-color-primary) 55%,#000);transition:transform 80ms steps(2),box-shadow 80ms steps(2),background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
+@media(hover:hover){.love-main:hover{box-shadow:0 4px 0 color-mix(in srgb,var(--md-sys-color-primary) 55%,#000)}}
+.love-main:active{transform:translateY(4px);box-shadow:0 0 0 color-mix(in srgb,var(--md-sys-color-primary) 55%,#000)}
+.love-upi-copy{position:relative}
+.love-plus{position:absolute;left:50%;top:-6px;font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;color:var(--md-sys-color-primary);pointer-events:none;animation:love-plus .8s steps(5) forwards}
+@keyframes love-plus{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-22px)}}
+@media (prefers-reduced-motion:reduce){.love-px-cup .px-steam{animation:none;opacity:.6}.love-main:active{transform:none}.love-plus{display:none}}
 </style>
 </head>
 <body data-tab="home">
@@ -1438,7 +1455,7 @@ button.tb,button.rn{height:32px}
     <div class="love-actions"><button type="button" class="love-btn ghost" onclick="closeLoveCard()">Close</button></div>
   </div>
   <div class="love-step" data-step="pay" hidden>
-    <div class="love-title" id="lovePayTitle">Buy Ronny a chai &#9749;</div>
+    <div class="love-title" id="lovePayTitle">Buy Ronny a chai <svg class="love-px-cup" viewBox="0 0 14 12" width="28" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect class="px-steam" x="4" y="1" width="1" height="1"/><rect class="px-steam" x="6" y="0" width="1" height="1"/><rect class="px-steam" x="8" y="1" width="1" height="1"/><rect class="px-chai" x="3" y="5" width="7" height="4"/><rect class="px-shine" x="4" y="6" width="1" height="1"/><rect x="2" y="4" width="9" height="1"/><rect x="2" y="5" width="1" height="4"/><rect x="10" y="5" width="1" height="4"/><rect x="3" y="9" width="7" height="1"/><rect x="11" y="5" width="2" height="1"/><rect x="12" y="6" width="1" height="2"/><rect x="11" y="8" width="2" height="1"/><rect x="1" y="10" width="12" height="1"/><rect class="px-dim" x="3" y="11" width="8" height="1"/></svg></div>
     <div class="love-sub love-note" id="lovePaySub"><p>I built this so our batch can check the timetable and menu without digging through emails. It&rsquo;s free, and always will be. If it saved you some time, a chai means a lot.</p></div>
     <div class="love-pay" id="lovePay"></div>
   </div>
@@ -5271,7 +5288,13 @@ function loveStep(btn) {
 function loveAfterCopy() {
   loveCopied = true;
   var st = document.getElementById('loveIdState'), main = document.getElementById('loveMain'), hint = document.getElementById('loveHint');
-  if (st) st.textContent = 'Copied ✓';
+  if (st) {
+    st.textContent = 'Copied ✓';
+    var plus = document.createElement('span');
+    plus.className = 'love-plus'; plus.setAttribute('aria-hidden', 'true'); plus.textContent = '+1';
+    st.appendChild(plus);
+    setTimeout(function () { plus.remove(); }, 900);
+  }
   if (hint) hint.textContent = main ? 'ID copied. If your app doesn\u2019t fill it in, paste it in \u201cPay to UPI ID\u201d.' : 'ID copied. Paste it in any UPI app on your phone.';
 }
 function loveOpenUpi() {
