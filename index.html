@@ -352,6 +352,7 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .un-stack>.un-tile{padding-bottom:72px}
 .un-love{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:48px;padding:0 12px;border:none;border-top:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium);text-align:left;cursor:pointer;z-index:1}
 .un-signoff{pointer-events:none}
+@media (min-width:840px){.un-stack .un-signoff{display:none}}
 /* Done-for-today tile: the sign-off and "All classes" share the bottom row instead of stacking */
 .un-stack .un-go{position:absolute;right:24px;bottom:20px;margin:0;align-self:auto;z-index:1}
 .un-stack .un-signoff{right:132px}
@@ -921,7 +922,6 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .top-title{flex:1;min-width:0;font:var(--md-sys-typescale-title-large);color:var(--md-sys-color-on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-actions{display:flex;align-items:center;gap:0}
 @media (min-width:600px){.top-bar{margin:0 -24px;padding-left:24px;padding-right:12px}}
-@media (min-width:840px){.top-bar{min-height:96px;padding-top:16px;padding-bottom:8px}body[data-tab=home] #appTitle .hd-name,#appTitle .hd-a .hd-name,#appTitle .hd-b .hd-name{font:var(--md-sys-typescale-headline-small)}}
 .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-on-surface-variant);cursor:pointer;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
 @media(hover:hover){.icon-btn:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 8%,transparent)}}
 .icon-btn:active,.icon-btn[aria-expanded="true"]{background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 10%,transparent)}
@@ -1165,7 +1165,7 @@ button.tb,button.rn{height:32px}
 .hd-name{flex:0 0 auto;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* squircle pills: 24px tall, 8px corners */
 .hd-pill{display:inline-flex;align-items:center;gap:4px;flex:none;height:24px;padding:0 8px;border-radius:var(--md-sys-shape-corner-small);font:var(--md-sys-typescale-label-medium);letter-spacing:.5px;white-space:nowrap}
-.hd-spc{background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary);font-weight:700;letter-spacing:1.2px}
+.hd-spc{background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary)}
 .hd-placed{flex:0 1 auto;min-width:40px;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
 .hd-pill-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:840px){
@@ -1174,19 +1174,15 @@ button.tb,button.rn{height:32px}
   #appTitle .hd-b{right:0}
   .hd-name{max-width:none}
 }
-.hd-brief{flex:1 0 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px;color:var(--md-sys-color-on-surface-variant)}
-.jv-r{visibility:hidden}
-.jv-c{display:inline-block;width:2px;height:1.1em;margin:0 1px -0.2em;background:var(--md-sys-color-primary);animation:jv-blink 1s steps(1) infinite}
-.hd-brief.jv-done .jv-c{animation:jv-blink 1s steps(1) 2,jv-out 300ms 2s forwards}
-@keyframes jv-blink{50%{opacity:0}}
-@keyframes jv-out{to{opacity:0;width:0;margin:0}}
-#appTitle.hd-in .hd-brief{animation:hd-rise 400ms var(--md-sys-motion-easing-emphasized-decelerate) 200ms both}
-#appTitle.hd-in .hd-name{animation:hd-rise var(--md-sys-motion-duration-medium4,400ms) var(--md-sys-motion-easing-emphasized-decelerate) both}
-#appTitle.hd-in .hd-pill{animation:hd-pop 450ms var(--md-sys-motion-easing-emphasized-decelerate) both;animation-delay:120ms}
-#appTitle.hd-in .hd-pill+.hd-pill{animation-delay:200ms}
-@keyframes hd-rise{from{opacity:0;transform:translateY(8px)}}
-@keyframes hd-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.06)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){#appTitle.hd-in .hd-name,#appTitle.hd-in .hd-pill{animation:none}}
+.hd-brief{flex:1 0 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--md-sys-typescale-label-medium);letter-spacing:.5px;color:var(--md-sys-color-on-surface-variant)}
+#appTitle.hd-in .hd-brief{animation:hd-fade var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized-decelerate) 120ms both}
+#appTitle.hd-in .hd-name{animation:hd-rise var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized-decelerate) both}
+#appTitle.hd-in .hd-pill{animation:hd-chip var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) 40ms both}
+#appTitle.hd-in .hd-pill+.hd-pill{animation-delay:80ms}
+@keyframes hd-rise{from{opacity:0;transform:translateY(4px)}}
+@keyframes hd-fade{from{opacity:0}}
+@keyframes hd-chip{from{opacity:0;transform:scale(.92)}}
+@media (prefers-reduced-motion:reduce){#appTitle.hd-in .hd-name,#appTitle.hd-in .hd-pill,#appTitle.hd-in .hd-brief{animation:none}}
 #appTitle .hd-a{display:inline-flex}
 #appTitle .hd-b{position:absolute;left:0;top:0;bottom:0;white-space:nowrap}
 #appTitle .hd-a,#appTitle .hd-b{will-change:opacity,transform}
@@ -5739,23 +5735,6 @@ function titleHtmlWide() {
   var b = he(jarvisBrief());
   return h + '<span class="hd-brief" title="' + b + '">' + b + '</span>';
 }
-// Types the briefing in behind a caret. Space for the full line is held from the start (the untyped
-// part is invisible), so nothing shifts while it types.
-function jarvisType(el, delay) {
-  clearTimeout(jarvisType._d); clearInterval(jarvisType._i);
-  if (!el) return;
-  var text = el.textContent, n = 0;
-  if (!text) return;
-  el.innerHTML = '<span class="jv-t"></span><span class="jv-c" aria-hidden="true"></span><span class="jv-r">' + he(text) + '</span>';
-  var tEl = el.firstChild, rEl = el.lastChild, step = Math.max(14, Math.min(32, 1600 / text.length));
-  jarvisType._d = setTimeout(function () {
-    jarvisType._i = setInterval(function () {
-      n++;
-      tEl.textContent = text.slice(0, n); rEl.textContent = text.slice(n);
-      if (n >= text.length) { clearInterval(jarvisType._i); el.classList.add('jv-done'); }
-    }, step);
-  }, delay || 0);
-}
 var HD_LAST = null;
 function syncHeaderTitle(quiet) {
   var t = document.getElementById('appTitle');
@@ -5766,13 +5745,12 @@ function syncHeaderTitle(quiet) {
   var first = HD_LAST === null;
   HD_LAST = h;
   t.innerHTML = h;
-  // Name rises in, pills pop in one after another, and on laptops the briefing types itself in.
+  // M3 enter motion: the title rises and fades in, chips follow 40ms apart, the subtitle fades in.
   // Phones skip it on first paint (nothing changed for the user); laptops greet you on open.
   // Never for the quiet minute refresh, never with reduced motion.
   var wide = hdWide();
   if (quiet || (first && !wide) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   t.classList.remove('hd-in'); void t.offsetWidth; t.classList.add('hd-in');
-  if (wide) jarvisType(t.querySelector('.hd-brief'), 420);
   clearTimeout(syncHeaderTitle._t);
   syncHeaderTitle._t = setTimeout(function () { t.classList.remove('hd-in'); }, 900);
 }
