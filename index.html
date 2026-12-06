@@ -5007,6 +5007,12 @@ function bindTabSwipe() {
     });
     main.classList.remove('pg-dragging');
     main.parentElement.classList.remove('pg-drag');
+    // Lifting the drag-time `animation:none` restarts the pages' entrance animations, which on a
+    // swipe that springs back replays the rise on the page you never left (the "bounce").
+    // Jump them to the end in this same frame.
+    [gg.cur, gg.peek].forEach(function (el) {
+      if (el && el.getAnimations) { try { el.getAnimations({ subtree: true }).forEach(function (an) { an.finish(); }); } catch (er) {} }
+    });
   }
   // Critically damped spring: x(t) heads to `to` with no overshoot, starting at speed v0 (px/ms).
   function settle(from, to, v0, done) {
