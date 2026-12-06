@@ -1006,6 +1006,20 @@ button.tb:active,button.rn:active{box-shadow:inset 0 0 0 100px color-mix(in srgb
 @media(hover:hover){.who-item:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
 .who-hint{padding:12px 16px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
 .tt-mode{margin:0 0 12px}
+/* Laptop: who chip, Timetable/Free switch and day range share one row, so the grid starts higher */
+@media (min-width:840px){
+#panel-tt.active{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:12px}
+#panel-tt>*{flex:0 0 100%}
+#panel-tt>.sr-only{flex:none}
+#ttWho,#ttModeTimetable{display:contents}
+#ttWho[hidden],#ttModeTimetable[hidden]{display:none}
+#ttWho .who-row{order:1;flex:0 0 auto}
+#ttModeNav{order:2;flex:0 0 auto;margin:0}
+#ttModeTimetable>.tt-controls{order:3;flex:0 0 auto}
+#ttWho .who-search{order:4;flex:0 0 100%;margin-top:0}
+#ttModeTimetable>*:not(.tt-controls){order:5;flex:0 0 100%}
+#ttModeFree{order:6}
+}
 #ttModeFree .free-card>.exam-hd{display:none}
 #ttModeFree .free-card{margin-top:0}
 </style>
