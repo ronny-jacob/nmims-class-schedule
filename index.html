@@ -385,7 +385,7 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .tt-agenda{display:none;flex-direction:column;gap:12px}
 .tt-agenda.show{display:flex}
 /* Laptop: week cards in two columns so a week is not one 1900px column */
-@media (min-width:840px){.tt-agenda.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media (min-width:840px){.tt-agenda.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.tt-agenda>.tt-ag-day:only-child{grid-column:1/-1}}
 .tt-ag-day{padding:16px}
 .tt-ag-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:0 4px}
 .tt-agenda>.tt-ag-day:only-child .tt-ag-hdr{display:none}
@@ -854,6 +854,8 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .avatar-btn .msi{width:20px;height:20px}
 @media(hover:hover){.avatar-btn:hover>span{box-shadow:0 0 0 4px color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
 /* contextual action: Classes view switch lives in the top bar */
+.top-back{display:none;margin-left:-8px}
+body[data-tab]:not([data-tab="home"]) .top-back{display:inline-flex}
 .top-bar .tt-view-toggle{display:none;height:40px;margin:0 4px 0 0}
 body[data-tab=tt] .top-bar .tt-view-toggle{display:flex}
 body[data-classes=free] .top-bar .tt-view-toggle{display:none!important}
@@ -1058,6 +1060,7 @@ body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimet
 <h1 class="sr-only"><span translate="no">NMIMS</span> Class Companion</h1>
 <div class="wrap">
   <header class="top-bar" id="topBar">
+    <button type="button" class="icon-btn top-back" id="backBtn" aria-label="Back" onclick="goBack()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"/></svg></button>
     <div class="top-title" id="appTitle" aria-hidden="true">Today</div>
     <div class="top-actions">
       <div class="tt-view-toggle" id="ttViewToggle" role="group" aria-label="Timetable view mode">
@@ -4056,6 +4059,48 @@ function focusStudentSearch() {
   input.scrollIntoView({ block: 'center', behavior: 'smooth' });
   input.focus();
 }
+/* ── Back stack ─────────────────────────────────────────────────
+   Today is the root. Opening a tab from Today adds ONE history entry; moving between
+   tabs replaces it, so back always goes: close the open sheet, then Today, then leave the app.
+   Sheets (profile, theme, person) add an entry while open so back closes them first. */
+var HIST = { layers: [], pending: false, queue: null, timer: null };
+function histFlush() {
+  clearTimeout(HIST.timer); HIST.pending = false;
+  var q = HIST.queue; HIST.queue = null; if (q) q();
+}
+function histAfterPop(fn) { if (HIST.pending) HIST.queue = fn; else fn(); }
+function histGo(n) {
+  HIST.pending = true; clearTimeout(HIST.timer); HIST.timer = setTimeout(histFlush, 500);
+  history.go(n);
+}
+function openLayer(name, closeFn) {
+  for (var i = 0; i < HIST.layers.length; i++) if (HIST.layers[i].name === name) return;
+  HIST.layers.push({ name: name, close: closeFn });
+  var t = history.state && history.state.t;
+  history.pushState({ l: HIST.layers.length, t: t }, '', location.href);
+}
+function layerDone(name) {
+  for (var i = 0; i < HIST.layers.length; i++) {
+    if (HIST.layers[i].name !== name) continue;
+    var above = HIST.layers.splice(i, HIST.layers.length - i);
+    for (var k = 1; k < above.length; k++) try { above[k].close(); } catch (e) {}
+    histGo(-above.length);
+    return;
+  }
+}
+function goBack() {
+  if (HIST.layers.length) { history.back(); return; }
+  if (history.state && history.state.t === 'tab') { history.back(); return; }
+  var b = document.querySelector('#mainNav [onclick*="\'home\'"]'); if (b) showMainTab('home', b);
+}
+window.addEventListener('popstate', function (e) {
+  var d = (e.state && e.state.l) || 0;
+  while (HIST.layers.length > d) { var l = HIST.layers.pop(); try { l.close(); } catch (err) {} }
+  // A pop we started ourselves (closing a sheet before navigating) must not undo the navigation
+  // that is already on screen and waiting for its history entry.
+  if (!(HIST.pending && HIST.queue)) openTabFromUrl();
+  if (HIST.pending) histFlush();
+});
 function openTabFromUrl() {
   var id = location.hash.slice(1) || 'home';
   if (id === 'free') { goFreeTogether(); return; }
@@ -4069,9 +4114,17 @@ function openTabFromUrl() {
   window.__tabFromHistory = true;
   try { showMainTab(id, btn); } finally { window.__tabFromHistory = false; }
 }
-window.addEventListener('popstate', openTabFromUrl);
-window.addEventListener('DOMContentLoaded', openTabFromUrl);
+window.addEventListener('DOMContentLoaded', function () {
+  // Opened on a tab link (e.g. #food): put Today underneath so back goes there first.
+  var h = location.hash.slice(1);
+  if (h && h !== 'home' && !(history.state && (history.state.t || history.state.l))) {
+    history.replaceState({ t: 'home' }, '', location.pathname + location.search);
+    history.pushState({ t: 'tab' }, '', '#' + h);
+  }
+  openTabFromUrl();
+});
 function showMainTab(id, btn) {
+  var prevTab = document.body.getAttribute('data-tab');
   if (document.body.getAttribute('data-tab') !== id) trackAnalytics('', '', 'tab:' + id, 'view');
   var tabs = document.getElementById('mainNav').children;
   for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); tabs[i].removeAttribute('aria-current'); }
@@ -4085,8 +4138,18 @@ function showMainTab(id, btn) {
     if (el) el.classList.toggle('active', pid === id);
   });
   if (!window.__tabFromHistory) {
-    var h = id === 'home' ? location.pathname + location.search : '#' + id;
-    if (location.hash.slice(1) !== (id === 'home' ? '' : id)) history.pushState({ tab: id }, '', h);
+    var wasHome = prevTab === 'home' || !prevTab;
+    histAfterPop(function () {
+      var st = history.state || {};
+      if (id === 'home') {
+        if (st.t === 'tab') histGo(-1);
+        else if (location.hash) history.replaceState({ t: 'home' }, '', location.pathname + location.search);
+      } else if (wasHome && st.t !== 'tab') {
+        history.pushState({ t: 'tab' }, '', '#' + id);
+      } else if (location.hash.slice(1) !== id) {
+        history.replaceState({ t: 'tab' }, '', '#' + id);
+      }
+    });
   }
   if (id === 'food') renderFoodMenu();
   if (id === 'subjects') rSu();
@@ -5113,6 +5176,7 @@ function syncIdentity() {
 function openProfile() {
   closeOverflow();
   document.body.classList.add('profile-open', 'modal-open');
+  openLayer('profile', closeProfile);
   setTimeout(function () {
     var i = document.getElementById('studentSelect');
     if (i && !selectedStudent) i.focus();
@@ -5123,6 +5187,7 @@ function closeProfile() {
   document.body.classList.remove('profile-open', 'modal-open');
   var dd = document.getElementById('studentDropdown');
   if (dd) dd.classList.remove('open');
+  layerDone('profile');
 }
 
 function toggleOverflow(e) {
@@ -5214,6 +5279,7 @@ function openThemeDialog() {
   syncThemeUi();
   o.style.display = 'flex';
   document.body.classList.add('modal-open');
+  openLayer('theme', closeThemeDialog);
   var cur = o.querySelector('.sw-btn[aria-checked="true"]');
   if (cur) cur.focus({ preventScroll: true });
 }
@@ -5222,6 +5288,7 @@ function closeThemeDialog() {
   if (!o || o.style.display === 'none') return;
   o.style.display = 'none';
   document.body.classList.remove('modal-open');
+  layerDone('theme');
   var b = document.getElementById('overflowBtn');
   if (b) b.focus({ preventScroll: true });
 }
@@ -5305,6 +5372,7 @@ function openPerson(name) {
   var o = document.getElementById('personOverlay');
   o.style.display = 'flex';
   document.body.classList.add('modal-open');
+  openLayer('person', closePerson);
   var m = o.querySelector('.person-modal');
   if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
   trackAnalytics('', '', 'person:' + (st ? st.roll + ' ' + st.name : name), 'person');
@@ -5315,6 +5383,7 @@ function closePerson() {
   o.style.display = 'none';
   document.body.classList.remove('modal-open');
   PERSON_OPEN = null;
+  layerDone('person');
 }
 function copyPersonEmail() { if (PERSON_OPEN) copyEmails([PERSON_OPEN], 'person'); }
 function copyCardEmails(btn) {
