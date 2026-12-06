@@ -5253,7 +5253,7 @@ function renderLovePay() {
       '<span class="love-upi-id" translate="no">' + LOVE_UPI + '</span>' +
       '<span class="love-upi-copy" id="loveIdState">Copy</span>' +
     '</button>';
-  var hint = '<p class="love-steps" id="loveHint" aria-live="polite">' + (isMob ? 'Open your UPI app to pay, or copy the ID and paste it there.' : 'Copy the ID, or scan the QR, in any UPI app on your phone.') + '</p>';
+  var hint = '<p class="love-steps" id="loveHint" aria-live="polite">' + (isMob ? 'Opens GPay, PhonePe, Paytm or any UPI app with Ronny&rsquo;s ID filled in. You choose the amount.' : 'Any UPI app works. You choose the amount.') + '</p>';
   box.innerHTML = (isMob
       ? id + '<button type="button" class="love-btn love-main" id="loveMain" onclick="loveStep(this)">Open UPI app</button>' + hint +
         '<details class="love-more"><summary>QR code &amp; WhatsApp</summary><div class="love-more-body">' + qr + wa + '</div></details>'
@@ -5272,7 +5272,7 @@ function loveAfterCopy() {
   loveCopied = true;
   var st = document.getElementById('loveIdState'), main = document.getElementById('loveMain'), hint = document.getElementById('loveHint');
   if (st) st.textContent = 'Copied ✓';
-  if (hint) hint.textContent = main ? 'Copied. Now paste it in GPay, PhonePe, Paytm or any UPI app.' : 'Copied. Paste it in your UPI app.';
+  if (hint) hint.textContent = main ? 'ID copied. If your app doesn\u2019t fill it in, paste it in \u201cPay to UPI ID\u201d.' : 'ID copied. Paste it in any UPI app on your phone.';
 }
 function loveOpenUpi() {
   loveTrack('love_open_app', 'upi');
