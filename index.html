@@ -1104,7 +1104,6 @@ button.tb,button.rn{height:32px}
 .celeb-x{width:48px;height:48px}
 #mainTabs.pill-group:not(#mainNav) .pill{height:48px;min-height:48px}
 @media(max-width:359px){.top-bar .tt-vt-btn{min-width:40px;padding:0 8px}.top-bar .tt-view-toggle{margin-right:0}.top-title{font:var(--md-sys-typescale-title-medium)}.pill-group:not(#mainNav) .pill{padding:0 8px}}
-.love-pay-row .love-btn{height:auto;min-height:40px;padding-block:8px;line-height:1.25}
 /* Header during a page change: two titles cross-fade (M3 fade-through) while sliding a little
    with the page; the back arrow and the Classes view toggle grow or shrink into place. */
 #appTitle{position:relative}
@@ -5248,36 +5247,31 @@ function renderLovePay() {
       (isMob ? '<a class="love-qr-save" href="upi-qr.png" download="ronny-upi-qr.png">Save QR image</a>' : '') +
       '</div></div>';
   var wa = '<a class="love-btn ghost" href="' + waUrl + '"' + (isMob ? '' : ' target="_blank" rel="noopener noreferrer"') + ' onclick="loveOpenWa()">Chat on WhatsApp</a>';
-  // The ID is one big tap target: tapping it copies. Phone: a single button that goes
-  // Copy UPI ID -> Open UPI app, so the order (copy, then pay) is built into the card.
+  // The ID is one big tap target: tapping it copies (its Copy label turns into Copied).
+  // Phone: the main button opens the UPI app (and copies the ID too, in case the app needs it pasted).
   var id = '<button type="button" class="love-upi-box" id="loveIdChip" onclick="loveStep(this)" aria-label="Copy UPI ID ' + LOVE_UPI + '">' +
       '<span class="love-upi-id" translate="no">' + LOVE_UPI + '</span>' +
       '<span class="love-upi-copy" id="loveIdState">Copy</span>' +
     '</button>';
-  var hint = '<p class="love-steps" id="loveHint" aria-live="polite">' + (isMob ? 'Tap to copy the ID, then open any UPI app.' : 'Copy the ID, or scan the QR, in any UPI app on your phone.') + '</p>';
+  var hint = '<p class="love-steps" id="loveHint" aria-live="polite">' + (isMob ? 'Open your UPI app to pay, or copy the ID and paste it there.' : 'Copy the ID, or scan the QR, in any UPI app on your phone.') + '</p>';
   box.innerHTML = (isMob
-      ? id + '<button type="button" class="love-btn love-main" id="loveMain" onclick="loveStep(this)">Copy UPI ID</button>' + hint +
+      ? id + '<button type="button" class="love-btn love-main" id="loveMain" onclick="loveStep(this)">Open UPI app</button>' + hint +
         '<details class="love-more"><summary>QR code &amp; WhatsApp</summary><div class="love-more-body">' + qr + wa + '</div></details>'
       : qr + id + hint +
-        '<details class="love-more"><summary>More ways</summary><div class="love-more-body">' + wa + '</div></details>') +
-    '<div class="love-pay-row">' +
-      '<button type="button" class="love-btn ghost" onclick="dismissLove()">Not now</button>' +
-      '<button type="button" class="love-btn ghost" onclick="lovePaid(event,\'manual\')">I&rsquo;ve sent a chai</button>' +
-    '</div>';
+        '<details class="love-more"><summary>More ways</summary><div class="love-more-body">' + wa + '</div></details>');
 }
 var LOVE_UPI_URL = 'upi://pay?pa=' + encodeURIComponent(LOVE_UPI) + '&pn=' + encodeURIComponent(LOVE_NAME) + '&cu=INR&tn=Chai';
 var loveCopied = false;
 function loveStep(btn) {
   var main = document.getElementById('loveMain');
-  // Phone, ID already copied: the main button now opens the UPI app.
-  if (main && loveCopied && btn === main) { loveOpenUpi(); location.href = LOVE_UPI_URL; return; }
+  // Phone main button: copy the ID as a fallback, then open the UPI app.
+  if (main && btn === main) { if (!loveCopied) copyUpi(); loveOpenUpi(); location.href = LOVE_UPI_URL; return; }
   copyUpi();
 }
 function loveAfterCopy() {
   loveCopied = true;
   var st = document.getElementById('loveIdState'), main = document.getElementById('loveMain'), hint = document.getElementById('loveHint');
   if (st) st.textContent = 'Copied ✓';
-  if (main) main.textContent = 'Open UPI app';
   if (hint) hint.textContent = main ? 'Copied. Now paste it in GPay, PhonePe, Paytm or any UPI app.' : 'Copied. Paste it in your UPI app.';
 }
 function loveOpenUpi() {
