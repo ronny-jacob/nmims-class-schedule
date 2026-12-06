@@ -112,10 +112,22 @@ main{display:block;scroll-margin-top:16px}
 main:focus{outline:none}
 h1,h2,h3,[id^=panel-]{scroll-margin-top:16px}
 .panel{display:none}
-#main{touch-action:pan-y}
-#main.pg-dragging{position:relative;overflow-x:clip}
-.panel.pg-peek{display:flex;flex-direction:column;gap:16px;position:absolute;left:0;right:0;top:var(--pg-top,0);animation:none;will-change:transform}
-.panel.active.pg-dragging,#main.pg-dragging>.panel.active{will-change:transform;animation:none}
+/* ══ Page pager (swipe between the five destinations) ══
+   Vertical scrolling and pinch-zoom stay with the browser; horizontal drags anywhere on the
+   screen belong to the pager. Sideways scrollers (timetable grid, chip rows) are their own
+   scroll containers, so they keep their own horizontal scrolling. */
+html{touch-action:pan-y pinch-zoom}
+#main.pg-dragging{position:relative}
+/* Clip at the page wrapper (full screen width on phones), not the content column, so pages
+   slide all the way to the screen edge. `clip` (not hidden) keeps the sticky top bar working;
+   clipping the root instead makes mobile browsers widen the viewport. */
+.wrap.pg-drag{overflow-x:clip}
+.panel.pg-peek{display:flex;flex-direction:column;gap:16px;position:absolute;left:0;right:0;top:var(--pg-top,0)}
+#main.pg-dragging .panel.active,.panel.pg-peek{will-change:transform}
+/* A page reached by swiping is already on screen, so nothing replays its entrance:
+   no page rise, no card stagger. This was the "bounce" after a swipe. */
+.panel.pg-peek,.panel.pg-peek *,#main.pg-dragging .panel.active,#main.pg-dragging .panel.active *,
+body[data-nav="swipe"] .panel.active,body[data-nav="swipe"] .panel.active *{animation:none!important}
 .panel.active{display:flex;flex-direction:column;gap:16px;animation:m3-enter var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
 @keyframes m3-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (min-width:600px){
@@ -4211,16 +4223,21 @@ function showMainTab(id, btn) {
       }
     });
   }
+  renderTabContent(id);
+  var mainEl = document.querySelector('main');
+  if (mainEl && mainEl.getBoundingClientRect().top < 0) {
+    mainEl.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+}
+// Builds a destination's content. Used when a page is shown, and when it is peeked during a
+// swipe, so the incoming page is never blank.
+function renderTabContent(id) {
   if (id === 'food') renderFoodMenu();
   if (id === 'subjects') rSu();
   if (id === 'students' && peopleView === 'subjects') rSu();
   if (id === 'students') { lcount = Math.max(lcount, 40); rL(); }
   if (id === 'tt') renderTimetable();
   if (id === 'faculty') renderFacultyTimetable();
-  var mainEl = document.querySelector('main');
-  if (mainEl && mainEl.getBoundingClientRect().top < 0) {
-    mainEl.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
 }
 function setFoodRange(range, btn) {
   foodRange = range;
@@ -4761,18 +4778,35 @@ function updateOfflineBanner() {
 window.addEventListener('online', updateOfflineBanner);
 window.addEventListener('offline', updateOfflineBanner);
 
-/* Swipe between the five main pages, like WhatsApp: the page follows your finger and the
-   next page slides in beside it. Swiping never changes the day or week inside Classes or
-   Food (those use their pills). Ignored when a sheet is open, on inputs, and on anything
-   that scrolls sideways. Settles on release; reduced motion skips the animation. */
+/* Swipe between the five main pages, like WhatsApp (M3 swipeable tabs).
+   - Works from anywhere on the screen: content, empty space, the top app bar and the nav bar.
+     Not while a sheet, dialog or menu is open, not on text fields, and not on anything that
+     scrolls sideways (that scroller keeps its own gesture).
+   - Direction is decided after 10px: mostly-vertical drags stay a normal scroll.
+   - The page follows the finger 1:1 and the next page comes in beside it, each at the scroll
+     position it had last time, so nothing jumps when the swipe lands.
+   - On release it settles with a critically damped spring (M3 Expressive spatial spring with
+     no overshoot), starting from the finger's speed: a flick lands quickly, a slow drag gently.
+     Past a third of the width, or a flick, it moves on; otherwise it returns.
+   - At the first and last page it doesn't move at all: no rubber band.
+   - The nav bar and title change the moment the swipe commits, not when it finishes.
+   - Reduced motion: no settle animation. */
 var TAB_ORDER = ['home', 'tt', 'food', 'faculty', 'students'];
+var TAB_SCROLL = {};
 function bindTabSwipe() {
   var main = document.getElementById('main');
   if (!main) return;
-  var sx = 0, sy = 0, st = 0, mode = null, cur = null, peek = null, peekIdx = -1, W = 360, idx = -1, lastDx = 0;
+  var g = null;           // the gesture in progress
+  var anim = null;        // the settle animation in progress
   function panelOf(i) { return document.getElementById('panel-' + TAB_ORDER[i]); }
-  function scrollsSideways(el) {
-    for (; el && el !== main; el = el.parentElement) {
+  function blocked(t) {
+    var b = document.body;
+    if (b.classList.contains('modal-open') || b.classList.contains('profile-open')) return true;
+    if (document.querySelector('.sf-overlay.open, #overflowMenu:not([hidden]), #love:not([hidden])')) return true;
+    var ov = document.querySelectorAll('.inst-overlay');
+    for (var k = 0; k < ov.length; k++) if (getComputedStyle(ov[k]).display !== 'none') return true;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable], .fm-marquee, [role="dialog"], [role="menu"], .love, .celeb')) return true;
+    for (var el = t; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
       if (el.scrollWidth > el.clientWidth + 4) {
         var ox = getComputedStyle(el).overflowX;
         if (ox === 'auto' || ox === 'scroll') return true;
@@ -4780,79 +4814,132 @@ function bindTabSwipe() {
     }
     return false;
   }
-  function clean() {
-    [cur, peek].forEach(function (el) {
+  function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function setX(x) {
+    g.cur.style.transform = 'translate3d(' + x + 'px,0,0)';
+    if (g.peek) g.peek.style.transform = 'translate3d(' + (x + (g.dir < 0 ? g.W : -g.W)) + 'px,0,0)';
+  }
+  function setPeek(dir) {
+    if (g.dir === dir && (g.peek || g.edge)) return;
+    if (g.peek) { g.peek.classList.remove('pg-peek'); g.peek.style.transform = ''; g.peek.style.removeProperty('--pg-top'); }
+    g.dir = dir; g.peek = null; g.edge = false;
+    var j = g.idx + (dir < 0 ? 1 : -1);
+    if (j < 0 || j >= TAB_ORDER.length) { g.edge = true; g.j = -1; return; }
+    g.j = j;
+    g.peek = panelOf(j);
+    // Show the incoming page where it was last left, aligned to the viewport.
+    var saved = TAB_SCROLL[TAB_ORDER[j]] || 0;
+    try { renderTabContent(TAB_ORDER[j]); } catch (er) {}
+    g.peek.style.setProperty('--pg-top', (g.cur.offsetTop + window.scrollY - saved) + 'px');
+    g.peek.classList.add('pg-peek');
+  }
+  function markNav(id) {
+    // Instant feedback: highlight the destination and retitle as soon as the swipe commits.
+    var nav = document.getElementById('mainNav');
+    var btn = nav ? nav.querySelector('[onclick*="\'' + id + '\'"]') : null;
+    if (!btn) return;
+    for (var i = 0; i < nav.children.length; i++) { nav.children[i].classList.remove('active'); nav.children[i].removeAttribute('aria-current'); }
+    btn.classList.add('active'); btn.setAttribute('aria-current', 'page');
+    var ttl = document.getElementById('appTitle'); if (ttl && window.TAB_TITLES) ttl.textContent = TAB_TITLES[id] || '';
+  }
+  function land(targetId) {
+    var gg = g; g = null; anim = null;
+    var saved = targetId ? (TAB_SCROLL[targetId] || 0) : null;
+    cleanupFor(gg);
+    if (targetId) {
+      document.body.setAttribute('data-nav', 'swipe');
+      clearTimeout(window.__navSwipe);
+      window.__navSwipe = setTimeout(function () { document.body.removeAttribute('data-nav'); }, 900);
+      // showMainTab, not goMainTab: keep each page's day/week as it was, so the page that
+      // lands is exactly the page that slid in.
+      var nb = document.getElementById('mainNav');
+      var bt = nb ? nb.querySelector('[onclick*="\'' + targetId + '\'"]') : null;
+      if (bt) showMainTab(targetId, bt); else goMainTab(targetId);
+      window.scrollTo(0, saved);
+    }
+  }
+  function cleanupFor(gg) {
+    [gg.cur, gg.peek].forEach(function (el) {
       if (!el) return;
-      el.classList.remove('pg-peek'); el.style.transform = ''; el.style.transition = ''; el.style.removeProperty('--pg-top');
+      el.classList.remove('pg-peek'); el.style.transform = ''; el.style.removeProperty('--pg-top');
     });
     main.classList.remove('pg-dragging');
-    peek = null; peekIdx = -1;
+    main.parentElement.classList.remove('pg-drag');
   }
-  function setPeek(j) {
-    if (j === peekIdx) return;
-    if (peek) { peek.classList.remove('pg-peek'); peek.style.transform = ''; peek.style.removeProperty('--pg-top'); }
-    peek = null; peekIdx = j;
-    if (j < 0 || j >= TAB_ORDER.length) return;
-    peek = panelOf(j);
-    if (!peek) { peekIdx = -1; return; }
-    var top = Math.max(0, cur.offsetTop);
-    peek.style.setProperty('--pg-top', top + 'px');
-    peek.classList.add('pg-peek');
-  }
-  function place(dx) {
-    var j = dx < 0 ? idx + 1 : idx - 1;
-    setPeek(j);
-    var edge = !peek;
-    cur.style.transform = 'translate3d(' + (edge ? dx * 0.25 : dx) + 'px,0,0)';
-    if (peek) peek.style.transform = 'translate3d(' + (dx + (dx < 0 ? W : -W)) + 'px,0,0)';
-  }
-  main.addEventListener('touchstart', function (e) {
-    mode = null;
-    if (!e.touches || e.touches.length !== 1) return;
-    var b = document.body;
-    if (b.classList.contains('modal-open') || b.classList.contains('profile-open')) return;
-    var t = e.target;
-    if (t && t.closest && t.closest('input, textarea, select, .fm-marquee, [contenteditable]')) return;
-    if (scrollsSideways(t)) return;
-    idx = TAB_ORDER.indexOf(b.getAttribute('data-tab'));
-    if (idx === -1) return;
-    cur = panelOf(idx);
-    if (!cur) return;
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); lastDx = 0;
-    mode = 'pending';
-  }, { passive: true });
-  main.addEventListener('touchmove', function (e) {
-    if (!mode || mode === 'v' || !e.touches || !e.touches.length) return;
-    var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
-    if (mode === 'pending') {
-      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { mode = 'v'; return; }
-      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-      mode = 'h'; W = main.clientWidth || window.innerWidth;
-      main.classList.add('pg-dragging');
+  // Critically damped spring: x(t) heads to `to` with no overshoot, starting at speed v0 (px/ms).
+  function settle(from, to, v0, done) {
+    g.finish = function () { if (anim) cancelAnimationFrame(anim); anim = null; setX(to); done(); };
+    if (reduced()) { g.finish(); return; }
+    var w = 2 * Math.PI / 380;            // ~380ms response, close to M3 "spatial default"
+    var x0 = from - to, t0 = performance.now();
+    var b = v0 + w * x0;                  // x(t) = (x0 + b t) e^(-w t)
+    function step(now) {
+      var t = now - t0;
+      var x = (x0 + b * t) * Math.exp(-w * t);
+      if (Math.abs(x) < 0.5 && t > 60) { setX(to); done(); return; }
+      setX(to + x);
+      anim = requestAnimationFrame(step);
     }
-    lastDx = dx;
-    place(dx);
-  }, { passive: true });
-  function finish(cancel) {
-    if (mode !== 'h') { mode = null; return; }
-    mode = null;
-    var dx = lastDx, dt = Math.max(1, Date.now() - st);
-    var go = !cancel && peek && (Math.abs(dx) > W * 0.3 || (Math.abs(dx) / dt > 0.45 && Math.abs(dx) > 40));
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ms = reduce ? 0 : 220;
-    var ease = 'transform ' + ms + 'ms cubic-bezier(0.2,0,0,1)';
-    var targetId = go ? TAB_ORDER[peekIdx] : null;
-    cur.style.transition = ease;
-    cur.style.transform = 'translate3d(' + (go ? (dx < 0 ? -W : W) : 0) + 'px,0,0)';
-    if (peek) { peek.style.transition = ease; peek.style.transform = 'translate3d(' + (go ? 0 : (dx < 0 ? W : -W)) + 'px,0,0)'; }
-    var done = function () {
-      clean();
-      if (targetId) { goMainTab(targetId); window.scrollTo(0, 0); }
-    };
-    if (ms) setTimeout(done, ms + 30); else done();
+    anim = requestAnimationFrame(step);
   }
-  main.addEventListener('touchend', function () { finish(false); }, { passive: true });
-  main.addEventListener('touchcancel', function () { finish(true); }, { passive: true });
+  document.addEventListener('touchstart', function (e) {
+    // A new touch while the last swipe is still settling: land it now, so quick
+    // swipe-swipe-swipe through the pages never feels ignored.
+    if (g && g.settling && g.finish) g.finish();
+    g = null;
+    if (!e.touches || e.touches.length !== 1) return;
+    var t = e.target;
+    if (blocked(t)) return;
+    var idx = TAB_ORDER.indexOf(document.body.getAttribute('data-tab'));
+    var cur = idx === -1 ? null : panelOf(idx);
+    if (!cur) return;
+    var p = e.touches[0];
+    g = { idx: idx, cur: cur, sx: p.clientX, sy: p.clientY, mode: 'pending', dir: 0, peek: null, edge: false, j: -1,
+          W: main.clientWidth || window.innerWidth, hist: [{ x: p.clientX, t: e.timeStamp || performance.now() }], dx: 0 };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!g || g.settling || g.mode === 'v' || !e.touches || e.touches.length !== 1) return;
+    var p = e.touches[0], dx = p.clientX - g.sx, dy = p.clientY - g.sy;
+    if (g.mode === 'pending') {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (Math.abs(dy) >= Math.abs(dx)) { g.mode = 'v'; return; }
+      g.mode = 'h'; g.sx = p.clientX - (dx > 0 ? 10 : -10); // start tracking from the slop edge, no jump
+      // Remember this page's scroll so we can return to it.
+      TAB_SCROLL[TAB_ORDER[g.idx]] = window.scrollY;
+      main.classList.add('pg-dragging');
+      main.parentElement.classList.add('pg-drag');
+      // One page step = content width + the side margins, so a margin-wide gutter
+      // separates the two pages while they slide (M3 pager spacing).
+      var wrap = main.parentElement, wcs = getComputedStyle(wrap);
+      g.W = main.clientWidth + (parseFloat(wcs.paddingLeft) || 0) + (parseFloat(wcs.paddingRight) || 0);
+      dx = p.clientX - g.sx;
+    }
+    var now = e.timeStamp || performance.now();
+    g.hist.push({ x: p.clientX, t: now });
+    while (g.hist.length > 2 && now - g.hist[0].t > 90) g.hist.shift();
+    if (dx !== 0) setPeek(dx < 0 ? -1 : 1);
+    g.dx = g.edge ? 0 : dx;
+    setX(g.dx);
+  }, { passive: true });
+  function end(cancel) {
+    if (!g) return;
+    if (g.mode !== 'h' || g.settling) { if (!g.settling) g = null; return; }
+    var h = g.hist, v = 0;
+    if (h.length > 1) { var a = h[0], z = h[h.length - 1]; v = (z.x - a.x) / Math.max(1, z.t - a.t); }
+    if (g.edge) v = 0;
+    var flick = Math.abs(v) > 0.4 && (v < 0) === (g.dir < 0);
+    var go = !cancel && g.peek && (Math.abs(g.dx) > g.W / 3 || flick);
+    var to = go ? (g.dir < 0 ? -g.W : g.W) : 0;
+    var targetId = go ? TAB_ORDER[g.j] : null;
+    g.settling = true;
+    if (targetId) markNav(targetId);
+    settle(g.dx, to, go ? v : v * 0.5, function () { land(targetId); });
+  }
+  document.addEventListener('touchend', function () { end(false); }, { passive: true });
+  document.addEventListener('touchcancel', function () { end(true); }, { passive: true });
+  // Taps on the nav bar remember where each page was scrolled.
+  var nav = document.getElementById('mainNav');
+  if (nav) nav.addEventListener('click', function () { var id = document.body.getAttribute('data-tab'); if (id) TAB_SCROLL[id] = window.scrollY; }, true);
 }
 
 window.addEventListener('load', function() {
