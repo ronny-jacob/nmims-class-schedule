@@ -16,8 +16,8 @@ STUDENT_LIST = src("Trim-V student list.xlsx")
 # timetable email arrives. When empty (e.g. fresh clone, or the bot
 # hasn't run yet), fall back to the most recently dated file in
 # downloads/, then to sources/Trim V time table.xlsx (manual starter).
-TIMETABLE    = "downloads/30.11.2026 to 6.12.2026 -.xlsx"
-TIMETABLE_NEXT = "downloads/7.12.2026 to 13.12.2026.xlsx"
+TIMETABLE    = "downloads/7.12.2026 to 13.12.2026.xlsx"
+TIMETABLE_NEXT = ""
 FOOD_MENU    = src("October Menu.xlsx")
 # Monday of the week that runs the sheet's "1st Week Oct 2026" menu. The
 # app alternates between the sheet's two weeks from here, so the week of
