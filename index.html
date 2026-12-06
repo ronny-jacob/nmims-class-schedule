@@ -334,6 +334,10 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .un-stack>.un-tile{padding-bottom:72px}
 .un-love{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:48px;padding:0 12px;border:none;border-top:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium);text-align:left;cursor:pointer;z-index:1}
 .un-signoff{pointer-events:none}
+/* Done-for-today tile: the sign-off and "All classes" share the bottom row instead of stacking */
+.un-stack .un-go{position:absolute;right:24px;bottom:20px;margin:0;align-self:auto;z-index:1}
+.un-stack .un-signoff{right:132px}
+@media (min-width:600px){.un-stack .un-go{right:28px}.un-stack .un-signoff{right:140px}}
 .un-love span{color:var(--md-sys-color-primary);font:var(--md-sys-typescale-label-large)}
 @media(hover:hover){.un-love:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
 @media (min-width:600px){.un-tile{padding:24px 28px 28px;min-height:200px}.un-title{font:var(--md-sys-typescale-headline-large)}.un-meal .un-title{font:var(--md-sys-typescale-title-large)}}
@@ -1014,6 +1018,11 @@ button.tb:active,button.rn:active{box-shadow:inset 0 0 0 100px color-mix(in srgb
 @media(hover:hover){.who-item:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
 .who-hint{padding:12px 16px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
 .tt-mode{margin:0 0 12px}
+/* Timetable <-> Free together: the switch stays put and only the content below slides sideways */
+@keyframes m3-swap-r{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes m3-swap-l{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+body[data-mswap="r"] #ttModeFree:not([hidden]),body[data-mswap="r"] #ttModeTimetable:not([hidden])>*,body[data-mswap="r"] #ttWho:not([hidden]) .who-row{animation:m3-swap-r var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
+body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimetable:not([hidden])>*,body[data-mswap="l"] #ttWho:not([hidden]) .who-row{animation:m3-swap-l var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
 /* Laptop: who chip, Timetable/Free switch and day range share one row, so the grid starts higher */
 @media (min-width:840px){
 #panel-tt.active{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:12px}
@@ -1021,8 +1030,8 @@ button.tb:active,button.rn:active{box-shadow:inset 0 0 0 100px color-mix(in srgb
 #panel-tt>.sr-only{flex:none}
 #ttWho,#ttModeTimetable{display:contents}
 #ttWho[hidden],#ttModeTimetable[hidden]{display:none}
-#ttWho .who-row{order:1;flex:0 0 auto}
-#ttModeNav{order:2;flex:0 0 auto;margin:0}
+#ttModeNav{order:1;flex:0 0 auto;margin:0}
+#ttWho .who-row{order:2;flex:0 0 auto}
 #ttModeTimetable>.tt-controls{order:3;flex:0 0 auto}
 #ttWho .who-search{order:4;flex:0 0 100%;margin-top:0}
 #ttModeTimetable>*:not(.tt-controls){order:5;flex:0 0 100%}
@@ -1129,6 +1138,10 @@ button.tb:active,button.rn:active{box-shadow:inset 0 0 0 100px color-mix(in srgb
   </div>
   <div id="panel-tt" class="panel">
     <h2 class="sr-only">Classes</h2>
+    <div class="pill-group tt-mode" id="ttModeNav" role="group" aria-label="Classes view">
+      <button class="pill sm active" data-mode="tt" aria-pressed="true" onclick="setClassesMode('tt')">Timetable</button>
+      <button class="pill sm" data-mode="free" aria-pressed="false" onclick="setClassesMode('free')">Free together</button>
+    </div>
     <div class="tt-who" id="ttWho">
       <div class="who-row">
         <button type="button" class="who-chip" id="whoChip" onclick="toggleWhoSearch()" aria-expanded="false" aria-controls="whoSearch"><span class="who-av" id="whoAv" aria-hidden="true"></span><span class="who-name" id="whoName">Everyone&rsquo;s classes</span><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-371.92q-5.62 0-10.77-1.81-5.15-1.81-9.15-5.81l-180-180q-8.31-8.31-8.5-20.88-.19-12.58 8.5-21.27 8.69-8.69 21.08-8.69 12.38 0 21.07 8.69L480-442.15l157.77-157.77q8.31-8.31 20.88-8.5 12.58-.19 21.27 8.5 8.69 8.69 8.69 21.07 0 12.39-8.69 21.08l-180 180q-4 4-9.15 5.81-5.15 1.81-10.77 1.81Z"/></svg></button>
@@ -1138,10 +1151,6 @@ button.tb:active,button.rn:active{box-shadow:inset 0 0 0 100px color-mix(in srgb
         <input id="whoInput" class="si" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search any name or roll&hellip;" aria-label="See anyone&rsquo;s timetable" aria-controls="whoList" aria-autocomplete="list" oninput="renderWhoList()" onkeydown="onWhoKey(event)">
         <div id="whoList" class="who-list" role="listbox" aria-label="Classmates"></div>
       </div>
-    </div>
-    <div class="pill-group tt-mode" id="ttModeNav" role="group" aria-label="Classes view">
-      <button class="pill sm active" data-mode="tt" aria-pressed="true" onclick="setClassesMode('tt')">Timetable</button>
-      <button class="pill sm" data-mode="free" aria-pressed="false" onclick="setClassesMode('free')">Free together</button>
     </div>
     <div id="ttModeTimetable">
     <div class="tt-controls">
@@ -1643,8 +1652,14 @@ document.addEventListener('click', function (e) {
 function setClassesMode(mode) {
   if (mode !== 'tt' && mode !== 'free') return;
   if (classesMode !== mode) trackAnalytics('', '', 'classes:' + mode, 'view');
+  var swapDir = (classesMode !== mode && document.body.getAttribute('data-tab') === 'tt') ? (mode === 'free' ? 'r' : 'l') : '';
   classesMode = mode;
   document.body.setAttribute('data-classes', mode);
+  if (swapDir) {
+    document.body.setAttribute('data-mswap', swapDir);
+    clearTimeout(window.__mswap);
+    window.__mswap = setTimeout(function () { document.body.removeAttribute('data-mswap'); }, 500);
+  }
   var btns = document.querySelectorAll('#ttModeNav .pill');
   for (var i = 0; i < btns.length; i++) {
     var on = btns[i].getAttribute('data-mode') === mode;
