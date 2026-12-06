@@ -1041,6 +1041,14 @@ html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::a
 .dir-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:0 8px 0 16px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
 .text-btn .msi{width:18px;height:18px;margin-right:8px}
 .dir-list{display:flex;flex-direction:column}
+/* Everyone / SPCs: an outlined dropdown chip (native select, so phones get their own picker) */
+.dir-who{position:relative;display:inline-flex;margin-left:-8px}
+.dir-who select{-webkit-appearance:none;appearance:none;height:32px;padding:0 32px 0 12px;border:none;border-radius:var(--md-sys-shape-corner-small);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);background:none;color:var(--md-sys-color-on-surface);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;cursor:pointer}
+.dir-who::after{content:'';position:absolute;right:8px;top:7px;width:18px;height:18px;pointer-events:none;background:var(--md-sys-color-on-surface-variant);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-360 280-560h400z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-360 280-560h400z'/%3E%3C/svg%3E") center/contain no-repeat}
+.dir-who select option{background:var(--md-sys-color-surface-container);color:var(--md-sys-color-on-surface)}
+@media(hover:hover){.dir-who select:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
+.dir-who select:focus-visible{outline:2px solid var(--md-sys-color-secondary);outline-offset:2px}
+.dir-who:has(option[value=spc]:checked) select{background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);box-shadow:none}
 .dir-row{display:flex;align-items:center;gap:4px;padding-right:8px}
 .dir-main{display:flex;align-items:flex-start;gap:16px;flex:1;min-width:0;padding:12px 8px 12px 16px;border:none;background:none;color:inherit;text-align:left;cursor:pointer;border-radius:var(--md-sys-shape-corner-medium);transition:background-color var(--md-sys-motion-duration-short2) linear}
 @media(hover:hover){.dir-main:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
@@ -1481,7 +1489,7 @@ button.tb,button.rn{height:32px}
     <div class="pview" data-v="directory" hidden>
     <div class="card dir-card">
       <input id="dirSearch" class="si" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search name, roll or email&hellip;" aria-label="Search the directory" oninput="renderDirectory()">
-      <div class="dir-meta"><span id="dirCount"></span><button type="button" class="text-btn" id="dirCopyAll" onclick="copyShownEmails()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg>Copy shown emails</button></div>
+      <div class="dir-meta"><label class="dir-who"><span class="sr-only">Show</span><select id="dirWho" onchange="renderDirectory()"><option value="all">Everyone</option><option value="spc">SPCs</option></select></label><span id="dirCount" class="sr-only" aria-live="polite"></span><button type="button" class="text-btn" id="dirCopyAll" onclick="copyShownEmails()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg>Copy shown emails</button></div>
       <div id="dirList" class="dir-list" role="list"></div>
     </div>
     </div>
@@ -5952,6 +5960,11 @@ function renderDirectory() {
   if (q) list = list.filter(function (s) {
     return s.name.toLowerCase().indexOf(q) >= 0 || String(s.roll || '').toLowerCase().indexOf(q) >= 0 || collegeEmail(s).indexOf(q) >= 0;
   });
+  // Everyone / SPCs: the option labels carry the live counts, so the dropdown doubles as the count.
+  var who = document.getElementById('dirWho'), spcOnly = who && who.value === 'spc';
+  var spcList = list.filter(isSPC);
+  if (who) { who.options[0].text = 'Everyone (' + list.length + ')'; who.options[1].text = 'SPCs (' + spcList.length + ')'; }
+  if (spcOnly) list = spcList;
   DIR_SHOWN = list;
   var me = selectedStudent ? selectedStudent.name : null, h = '';
   for (var i = 0; i < list.length; i++) {
@@ -5966,9 +5979,9 @@ function renderDirectory() {
       (e ? '<button type="button" class="icon-btn dir-copy" data-copy="' + he(s.name) + '" aria-label="Copy ' + he(s.name) + '’s email"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg></button>' : '') +
     '</div>';
   }
-  el.innerHTML = h || '<div class="empty">No one matches “' + he(q) + '”.</div>';
+  el.innerHTML = h || '<div class="empty">' + (spcOnly && !q ? 'No SPC members found.' : (spcOnly ? 'No SPC member matches “' + he(q) + '”.' : 'No one matches “' + he(q) + '”.')) + '</div>';
   var withEmail = list.filter(collegeEmail).length;
-  document.getElementById('dirCount').textContent = list.length + (list.length === 1 ? ' classmate' : ' classmates');
+  document.getElementById('dirCount').textContent = list.length + (spcOnly ? (list.length === 1 ? ' SPC member' : ' SPC members') : (list.length === 1 ? ' classmate' : ' classmates'));
   var all = document.getElementById('dirCopyAll');
   all.hidden = !withEmail;
 }
