@@ -1086,7 +1086,8 @@ body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimet
 /* ══ M3 touch targets ══ Controls drawn smaller than 48dp keep their M3 size (40dp buttons and
    segmented buttons, 32dp chips) but get an invisible 48dp hit area. Segmented containers no
    longer clip (their end segments carry the rounded corners) so the hit area is not cut off. */
-.pill-group:not(#mainNav)>:first-child,.tt-view-toggle>:first-child,.love-by>:first-child,.fac-seg>:first-child{border-start-start-radius:var(--md-sys-shape-corner-full);border-end-start-radius:var(--md-sys-shape-corner-full)}
+.pill-group:not(#mainNav)>:first-child,.tt-view-toggle>:first-child,.love-by>:first-child,.fac-seg>:first-child,
+.pill-group:not(#mainNav)>.seg-ind:first-child+*,.tt-view-toggle>.seg-ind:first-child+*,.love-by>.seg-ind:first-child+*,.fac-seg>.seg-ind:first-child+*{border-start-start-radius:var(--md-sys-shape-corner-full);border-end-start-radius:var(--md-sys-shape-corner-full)}
 .pill-group:not(#mainNav)>:last-child,.tt-view-toggle>:last-child,.love-by>:last-child,.fac-seg>:last-child{border-start-end-radius:var(--md-sys-shape-corner-full);border-end-end-radius:var(--md-sys-shape-corner-full)}
 .pill.sm,.text-btn,.love-link,.tt-vt-btn,.cls-copy,.sf-btn-pill,.love-qr-save,button.tb,button.rn,.love-by-o,.fac-seg .pill{position:relative}
 .pill.sm:not(#mainTabs .pill)::after,.text-btn::after,.love-link::after,.tt-vt-btn::after,.cls-copy::after,.sf-btn-pill::after,.love-qr-save::after,button.tb::after,button.rn::after,.love-by-o::after,.fac-seg .pill::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
