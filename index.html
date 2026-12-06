@@ -780,6 +780,15 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .love-qr p b{color:var(--md-sys-color-on-surface)}
 .love-qr-save{height:36px;margin:4px 0 0 -12px}
 .love-fine{margin-top:12px;font:var(--md-sys-typescale-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center}
+.love-main{width:100%}
+.love-more>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;cursor:pointer;border-radius:var(--md-sys-shape-corner-full);color:var(--md-sys-color-primary);font:var(--md-sys-typescale-label-large)}
+.love-more>summary::-webkit-details-marker{display:none}
+.love-more>summary::after{content:'';width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-expand,none) center/contain no-repeat;mask:var(--i-expand,none) center/contain no-repeat;transition:transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
+.love-more[open]>summary::after{transform:rotate(180deg)}
+.love-more-body{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.love-more-body .love-btn{width:100%}
+.love-qr{justify-content:center}
+.love-qr img{width:112px;height:112px}
 .love-rev{position:relative;margin-top:16px}
 .love-rev textarea{min-height:96px;padding-bottom:28px;resize:none}
 .love-rev-n{position:absolute;right:16px;bottom:8px;font:var(--md-sys-typescale-body-small);color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums}
@@ -1366,14 +1375,12 @@ body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimet
     <div class="love-actions"><button type="button" class="love-btn ghost" onclick="closeLoveCard()">Close</button></div>
   </div>
   <div class="love-step" data-step="pay" hidden>
-    <div class="love-title" id="lovePayTitle"></div>
-    <div class="love-sub" id="lovePaySub"></div>
+    <div class="love-title" id="lovePayTitle">Chip in &#9749;</div>
+    <div class="love-sub" id="lovePaySub">Always free. If it helped, send any amount to Ronny Jacob.</div>
     <div class="love-pay" id="lovePay"></div>
-    <div class="love-fine">Goes to Ronny Jacob &middot; Completely optional</div>
   </div>
   <div class="love-step" data-step="thanks" hidden>
     <div class="love-title" id="loveThanks"></div>
-    <div class="love-sub">Really grateful for the support &mdash; thank you for being part of this.</div>
     <div class="love-actions"><button type="button" class="love-btn ghost" onclick="dismissLove()">Close</button></div>
   </div>
 </section>
@@ -4904,8 +4911,6 @@ function loveShowStep(step) {
   var steps = el.querySelectorAll('.love-step');
   for (var i = 0; i < steps.length; i++) steps[i].hidden = steps[i].getAttribute('data-step') !== step;
   if (step === 'pay') {
-    document.getElementById('lovePayTitle').textContent = lovePick('payTitle');
-    document.getElementById('lovePaySub').textContent = lovePick('paySub');
     renderLovePay();
   }
   if (step === 'thanks') document.getElementById('loveThanks').textContent = lovePick('thanks');
@@ -4956,23 +4961,31 @@ function renderLovePay() {
   var dev = loveDevice();
   var isMob = dev === 'android' || dev === 'ios';
   var waUrl = 'https://wa.me/' + LOVE_WA;
-  box.innerHTML =
-    '<div class="love-upi-box">' +
-      '<span class="love-upi-id" translate="no">' + LOVE_UPI + '</span>' +
-      '<button type="button" class="love-upi-copy" onclick="copyUpi(this)">Copy ID</button>' +
-    '</div>' +
-    '<a class="love-btn ghost" href="' + waUrl + '"' + (isMob ? '' : ' target="_blank" rel="noopener noreferrer"') + ' onclick="loveOpenWa()">Open WhatsApp</a>' +
-    '<div class="love-steps">Opens my chat &mdash; tap the <b>&#8377;</b> icon in WhatsApp if you&rsquo;d like to send anything, or use the UPI ID / QR below.</div>' +
-    '<div class="love-qr">' +
-      '<img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="96" height="96" loading="lazy" decoding="async">' +
-      '<div><p>' + (isMob ? 'Save this QR to scan in any UPI app.' : 'Scan this QR from any UPI app on your phone.') + '</p>' +
+  var upiUrl = 'upi://pay?pa=' + encodeURIComponent(LOVE_UPI) + '&pn=' + encodeURIComponent(LOVE_NAME) + '&cu=INR';
+  var qr = '<div class="love-qr">' +
+      '<img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="112" height="112" loading="lazy" decoding="async">' +
+      '<div><p>' + (isMob ? 'Save this QR, then scan it in any UPI app.' : 'Scan with any UPI app on your phone.') + '</p>' +
       (isMob ? '<a class="love-qr-save" href="upi-qr.png" download="ronny-upi-qr.png">Save QR image</a>' : '') +
-      '</div>' +
-    '</div>' +
+      '</div></div>';
+  var wa = '<a class="love-btn ghost" href="' + waUrl + '"' + (isMob ? '' : ' target="_blank" rel="noopener noreferrer"') + ' onclick="loveOpenWa()">Chat on WhatsApp</a>';
+  var id = '<div class="love-upi-box">' +
+      '<span class="love-upi-id" translate="no">' + LOVE_UPI + '</span>' +
+      '<button type="button" class="love-upi-copy" onclick="copyUpi(this)">Copy</button>' +
+    '</div>';
+  // One main action. Phone: open a UPI app. Computer: scan the QR with a phone.
+  // Everything else is one tap further, so the first screen stays short.
+  box.innerHTML = (isMob
+      ? '<a class="love-btn love-main" href="' + upiUrl + '" onclick="loveOpenUpi()">Pay with a UPI app</a>' + id +
+        '<details class="love-more"><summary>QR code &amp; WhatsApp</summary><div class="love-more-body">' + qr + wa + '</div></details>'
+      : qr + id +
+        '<details class="love-more"><summary>More ways</summary><div class="love-more-body">' + wa + '</div></details>') +
     '<div class="love-pay-row">' +
       '<button type="button" class="love-btn ghost" onclick="dismissLove()">Not now</button>' +
       '<button type="button" class="love-btn ghost" onclick="lovePaid(event,\'manual\')">I&rsquo;ve chipped in</button>' +
     '</div>';
+}
+function loveOpenUpi() {
+  loveTrack('love_open_app', 'upi');
 }
 function loveOpenWa() {
   loveTrack('love_open_app', 'whatsapp');
