@@ -212,7 +212,7 @@ html{touch-action:pan-y pinch-zoom}
 }
 
 /* ══ Menus (search suggestions) ══ */
-.sd{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:35;display:none;max-height:min(360px,60vh);overflow-y:auto;overscroll-behavior:contain;padding:8px 0;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-surface-container);box-shadow:var(--md-sys-elevation-level3);-webkit-overflow-scrolling:touch}
+.sd{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:35;display:none;max-height:min(360px,60vh);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:8px 0;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-surface-container);box-shadow:var(--md-sys-elevation-level3);-webkit-overflow-scrolling:touch}
 .sd.open{display:block;animation:m3-menu var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate)}
 @keyframes m3-menu{from{opacity:0;transform:translateY(-8px) scaleY(.92);transform-origin:top}to{opacity:1;transform:none}}
 .sd-item{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 12px 8px 16px;cursor:pointer;font:var(--md-sys-typescale-body-large);letter-spacing:.5px;color:var(--md-sys-color-on-surface);transition:background-color var(--md-sys-motion-duration-short2) linear}
@@ -220,10 +220,10 @@ html{touch-action:pan-y pinch-zoom}
 .sd-item.active{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
 .sd-item:active{background:color-mix(in srgb,var(--md-sys-color-on-surface) 10%,transparent)}
 .sd-main{display:flex;flex-direction:column;flex:1;min-width:0}
-.sd-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-name{overflow-wrap:anywhere}
 .sd-name mark{background:none;color:var(--md-sys-color-primary);font-weight:700}
 .sd-item.active .sd-name mark{color:inherit}
-.sd-sub{font:var(--md-sys-typescale-body-medium);letter-spacing:.25px;color:var(--md-sys-color-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-sub{font:var(--md-sys-typescale-body-medium);letter-spacing:.25px;color:var(--md-sys-color-on-surface-variant);overflow-wrap:anywhere}
 .sd-roll{flex-shrink:0;margin-left:auto;font:var(--md-sys-typescale-label-medium);letter-spacing:.5px;color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums}
 .sd-rec{flex:none;width:24px;height:24px;font-size:0;background:var(--md-sys-color-on-surface-variant);-webkit-mask:var(--i-history) center/contain no-repeat;mask:var(--i-history) center/contain no-repeat}
 .sd-hd{display:flex;align-items:center;min-height:40px;padding:0 16px;font:var(--md-sys-typescale-title-small);letter-spacing:.1px;color:var(--md-sys-color-on-surface-variant)}
@@ -239,6 +239,7 @@ html{touch-action:pan-y pinch-zoom}
 .sd-x,.celeb-x,.love-x,.sf-x,.dntc-x,.rt-btn{width:40px;height:40px;border-radius:var(--md-sys-shape-corner-full)}
 .sd-x{margin:-8px -4px -8px 0}
 .sd-x::before{width:20px;height:20px}
+.sd .sd-x::after{inset:-8px 0}
 @media(hover:hover){.id-clear:hover,.sd-x:hover,.celeb-x:hover,.love-x:hover,.sf-x:hover,.dntc-x:hover,.rt-btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}}
 .id-clear:active,.sd-x:active,.celeb-x:active,.love-x:active,.sf-x:active,.dntc-x:active,.rt-btn:active{background:color-mix(in srgb,currentColor 10%,transparent)}
 .rm::before,.free-chip-x::before{width:18px;height:18px}
@@ -688,6 +689,10 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 @keyframes spc-stamp{0%{transform:scale(2.2) rotate(-35deg);opacity:0}55%{transform:scale(.88) rotate(6deg);opacity:1}100%{transform:none}}
 .spc-note{flex-basis:100%;margin:0;padding:0 4px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant);animation:m3-fade var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
 .spc-note[hidden]{display:none}
+/* seal beside an SPC member's name, for everyone */
+.spc-mark{width:14px;height:14px;margin-left:4px;vertical-align:-2px;background:currentColor}
+.sd-name .spc-mark,.si2 .spc-mark,.dir-name .spc-mark,#personName .spc-mark,.rn.ru .spc-mark,.tb[style*="accent-bg"] .spc-mark{background:var(--md-sys-color-tertiary)}
+#personName .spc-mark{width:20px;height:20px;margin-left:6px;vertical-align:-3px}
 /* everyone else: present, but quiet */
 .id-metric.dim .im-row{opacity:.42;font:var(--md-sys-typescale-label-small);letter-spacing:.5px}
 .id-metric.dim .im-row span{color:inherit!important;font-weight:400!important}
@@ -2106,7 +2111,7 @@ function sdHighlight(name, val) {
 function sdRowHtml(st, val) {
   var minor = st.minor ? st.minor.replace(/;+\s*$/, '').replace(/;/g, ', ') : '';
   var sub = [st.major, minor].filter(Boolean).join(' \u00b7 ');
-  return '<span class="sd-main"><span class="sd-name">' + sdHighlight(st.name, val) + '</span>' +
+  return '<span class="sd-main"><span class="sd-name">' + sdHighlight(st.name, val) + spcMark(st.name) + '</span>' +
     (sub ? '<span class="sd-sub">' + he(sub) + '</span>' : '') + '</span><span class="sd-roll">' + he(st.roll || '') + '</span>';
 }
 function sdEmptyHtml(q, hint) {
@@ -2205,6 +2210,18 @@ function studentSummaryHtml(s, placed) {
 /* Senior Placement Committee. Rolls, not names, so a renamed roster row can't drop anyone. */
 var SPC_ROLLS = { H007:1, H002:1, H101:1, H144:1, H011:1, H146:1, H060:1, H160:1, H170:1, H058:1 };
 function isSPC(s) { s = s || selectedStudent; return !!(s && SPC_ROLLS[s.roll]); }
+// The seal next to an SPC member's name, wherever names show, for everyone.
+var SPC_NAMES = null;
+function isSPCName(n) {
+  if (!SPC_NAMES) {
+    if (typeof DATA === 'undefined' || !DATA.students) return false;
+    SPC_NAMES = {};
+    DATA.students.forEach(function (st) { if (SPC_ROLLS[st.roll]) SPC_NAMES[st.name.toLowerCase().trim()] = 1; });
+  }
+  return !!SPC_NAMES[String(n || '').toLowerCase().trim()];
+}
+var SPC_MARK = '<i class="spc-seal spc-mark" role="img" aria-label="Senior Placement Committee" title="Senior Placement Committee"></i>';
+function spcMark(n) { return isSPCName(n) ? SPC_MARK : ''; }
 function spcChipHtml() {
   var first = false;
   try { first = !localStorage.getItem('spc_seen'); localStorage.setItem('spc_seen', '1'); } catch (e) {}
@@ -3971,8 +3988,8 @@ function rL(){
         for(var si=0;si<sd.subjects.length;si++){
           var co=sd.subjects[si],h2=subjectHue(co),sn2=DATA.subjects[co]?DATA.subjects[co].name:'';
           subs+='<span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:600;background:oklch(var(--sub-cl) var(--sub-cs) '+h2+');color:oklch(var(--sub-ol) var(--sub-os) '+h2+');margin:1px">'+he(dispCode(co))+'</span>';}}
-      o.push('<div class="si2" onclick="ti('+i+',event)"><div class="si2-name">'+he(n)+'</div>'+(subs?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;justify-content:flex-end">'+subs+'</div>':'')+'</div>');}
-    else{o.push('<div class="si2" onclick="ti('+i+',event)">'+he(n)+'</div>');}}
+      o.push('<div class="si2" onclick="ti('+i+',event)"><div class="si2-name">'+he(n)+spcMark(n)+'</div>'+(subs?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;justify-content:flex-end">'+subs+'</div>':'')+'</div>');}
+    else{o.push('<div class="si2" onclick="ti('+i+',event)">'+he(n)+spcMark(n)+'</div>');}}
   if(!f)o.push('<div class="no-r">No one matches \u201c'+he(q)+'\u201d. Try part of the name or a roll number.</div>');
   var more=o.length>lcount&&f>0;
   el.innerHTML=(more?o.slice(0,lcount):o).join('')+(more?'<div class="si-more" aria-hidden="true"></div>':'');
@@ -3986,7 +4003,7 @@ function rB(){
   lb.textContent=so.length+' selected';
   if(ca)ca.style.display=so.length?'inline':'none';
   var o=[];for(var i=0;i<so.length;i++){var nm=so[i],ix=ni[nm];
-    o.push('<span class="bdg">'+he(nm)+'<button type="button" class="rm" aria-label="Remove '+he(nm)+'" onclick="ti('+ix+')">&#215;</button></span>');}
+    o.push('<span class="bdg">'+he(nm)+spcMark(nm)+'<button type="button" class="rm" aria-label="Remove '+he(nm)+'" onclick="ti('+ix+')">&#215;</button></span>');}
   be.innerHTML=o.join('');}
 function rT(tk){
   var p=document.getElementById('panel-'+tk);
@@ -4019,9 +4036,9 @@ function rT(tk){
     html+='<button type="button" class="text-btn cls-copy" onclick="copyCardEmails(this)"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg> Copy emails</button>';
     html+='</div><div class="cls-names">';
     for(var k=0;k<students.length;k++){var sn=students[k],isMe=(name&&sn===name);
-      if(isMe){html+='<button type="button" class="tb" data-person="'+he(sn)+'" style="background:var(--accent);color:var(--surface)">'+he(sn)+'</button>';}
-      else if(hs(sn)){var c=gc(sn);html+='<button type="button" class="tb" data-person="'+he(sn)+'" style="background:'+c[0]+';color:'+c[1]+'">'+he(sn)+'</button>';}
-      else{html+='<button type="button" class="tb" data-person="'+he(sn)+'" style="background:var(--accent-bg);color:var(--text-light)">'+he(sn)+'</button>';}}
+      if(isMe){html+='<button type="button" class="tb" data-person="'+he(sn)+'" style="background:var(--accent);color:var(--surface)">'+he(sn)+spcMark(sn)+'</button>';}
+      else if(hs(sn)){var c=gc(sn);html+='<button type="button" class="tb" data-person="'+he(sn)+'" style="background:'+c[0]+';color:'+c[1]+'">'+he(sn)+spcMark(sn)+'</button>';}
+      else{html+='<button type="button" class="tb" data-person="'+he(sn)+'" style="background:var(--accent-bg);color:var(--text-light)">'+he(sn)+spcMark(sn)+'</button>';}}
     html+='</div></div>';}
   p.innerHTML=html;}
 function rMx(){
@@ -4078,8 +4095,8 @@ function rSu(){
     o.push('<td style="text-align:center"><button type="button" class="rt-btn" aria-label="Show '+he(s.short)+' roster" onclick="tR(\'rp'+i+'\',this)"><span class="rt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></td></tr>');
     o.push('<tr class="rr"><td colspan="4"><div id="rp'+i+'" class="rp">');
     for(var jj=0;jj<s.students.length;jj++){var sn=s.students[jj];
-      if(hs(sn)){var sc2=gc(sn);o.push('<button type="button" class="rn" data-person="'+he(sn)+'" style="background:'+sc2[0]+';color:'+sc2[1]+'">'+he(sn)+'</button>');}
-      else{o.push('<button type="button" class="rn ru" data-person="'+he(sn)+'">'+he(sn)+'</button>');}}
+      if(hs(sn)){var sc2=gc(sn);o.push('<button type="button" class="rn" data-person="'+he(sn)+'" style="background:'+sc2[0]+';color:'+sc2[1]+'">'+he(sn)+spcMark(sn)+'</button>');}
+      else{o.push('<button type="button" class="rn ru" data-person="'+he(sn)+'">'+he(sn)+spcMark(sn)+'</button>');}}
     o.push('</div></td></tr>');}
   o.push('</table>');p.innerHTML=o.join('');}
 function tR(id,btn){var e=document.getElementById(id);if(!e)return;var op=e.classList.toggle('open');if(btn){var r=btn.querySelector('.rt');if(r)r.classList.toggle('open',op);}}
@@ -4649,7 +4666,7 @@ function buildCelebration(){
     var grp = groups[gIndex[key]];
     var comp = rec[j].company || '';
     if (grp.companies.indexOf(comp) === -1) grp.companies.push(comp);
-    grp.names.push(rec[j].name);
+    grp.names.push(rec[j].name); (grp.spc = grp.spc || []).push(isSPCName(rec[j].name) || isSPCName(rec[j].roster));
   }
   for (var g = 0; g < groups.length; g++) {
     var grp = groups[g];
@@ -4667,7 +4684,7 @@ function buildCelebration(){
     for (var n = 0; n < grp.names.length; n++) short.push(shortPlaceName(grp.names[n], allNames));
     var joined;
     var esc = [];
-    for (var s = 0; s < short.length; s++) esc.push(he(short[s]));
+    for (var s = 0; s < short.length; s++) esc.push(he(short[s]) + (grp.spc[s] ? SPC_MARK : ''));
     if (esc.length === 1) joined = '<b>' + esc[0] + '</b>';
     else if (esc.length === 2) joined = '<b>' + esc[0] + '</b> and <b>' + esc[1] + '</b>';
     else joined = '<b>' + esc.slice(0, -1).join('</b>, <b>') + '</b> and <b>' + esc[esc.length - 1] + '</b>';
@@ -5872,7 +5889,7 @@ function openPerson(name) {
   PERSON_OPEN = st;
   var minor = st.minor ? st.minor.replace(/;+\s*$/, '').replace(/;/g, ', ') : '';
   document.getElementById('personAv').textContent = initialsOf(st.name);
-  document.getElementById('personName').textContent = st.name;
+  document.getElementById('personName').innerHTML = he(st.name) + spcMark(st.name);
   document.getElementById('personSub').textContent = [st.roll, st.major, minor ? minor + ' minor' : ''].filter(Boolean).join(' · ');
   var e = collegeEmail(st);
   document.getElementById('personEmail').textContent = e;
@@ -5927,7 +5944,7 @@ function renderDirectory() {
     h += '<div class="dir-row" role="listitem">' +
       '<button type="button" class="dir-main" data-person="' + he(s.name) + '">' +
         '<span class="person-av" aria-hidden="true">' + he(initialsOf(s.name)) + '</span>' +
-        '<span class="dir-text"><span class="dir-name">' + he(s.name) + (s.name === me ? ' <span class="dir-you">You</span>' : '') + '</span>' +
+        '<span class="dir-text"><span class="dir-name">' + he(s.name) + spcMark(s.name) + (s.name === me ? ' <span class="dir-you">You</span>' : '') + '</span>' +
         '<span class="dir-sub">' + he([s.roll, s.major].filter(Boolean).join(' · ')) + '</span>' +
         '<span class="dir-email">' + (e ? he(e) : 'No college email') + '</span></span>' +
       '</button>' +
