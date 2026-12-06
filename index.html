@@ -4733,50 +4733,13 @@ function updateOfflineBanner() {
 window.addEventListener('online', updateOfflineBanner);
 window.addEventListener('offline', updateOfflineBanner);
 
-function bindHorizontalSwipe(panelId, navId, ranges, getCurrent, applyFn) {
-  var panel = document.getElementById(panelId);
-  if (!panel) return;
-  var sx = 0, sy = 0, tracking = false;
-  panel.addEventListener('touchstart', function(e) {
-    if (!e.touches || e.touches.length !== 1) return;
-    var tgt = e.target;
-    if (tgt && tgt.closest) {
-      var sc = tgt.closest('.tt-scroll, .pill-group, .fm-marquee, input, textarea, select');
-      if (sc) {
-        if (sc.classList && (sc.classList.contains('fm-marquee') || sc.tagName === 'INPUT' || sc.tagName === 'TEXTAREA' || sc.tagName === 'SELECT')) return;
-        if (sc.scrollWidth > sc.clientWidth + 4) return;
-      }
-    }
-    sx = e.touches[0].clientX;
-    sy = e.touches[0].clientY;
-    tracking = true;
-  }, { passive: true });
-  panel.addEventListener('touchend', function(e) {
-    if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
-    tracking = false;
-    var dx = e.changedTouches[0].clientX - sx;
-    var dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) < 60 || Math.abs(dy) > 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    var idx = ranges.indexOf(getCurrent());
-    if (idx === -1) return;
-    var nextIdx = dx < 0 ? idx + 1 : idx - 1;
-    if (nextIdx < 0 || nextIdx >= ranges.length) return;
-    var nextRange = ranges[nextIdx];
-    var nav = document.getElementById(navId);
-    var btn = nav ? nav.querySelector('[data-range="' + nextRange + '"]') : null;
-    if (btn) applyFn(nextRange, btn);
-  }, { passive: true });
-}
-
-
-/* Swipe between the five main pages. Inside Classes and Food a swipe first moves between
-   Today / Tomorrow / Week; only at the first or last of those does it change page.
-   Ignored when a sheet is open, on inputs, and on anything that scrolls sideways. */
+/* Swipe between the five main pages, like WhatsApp. Swiping never changes the day or
+   week inside Classes or Food (those use their pills). Ignored when a sheet is open, on inputs, and on anything that scrolls sideways. */
 var TAB_ORDER = ['home', 'tt', 'food', 'faculty', 'students'];
 function bindTabSwipe() {
   var main = document.getElementById('main');
   if (!main) return;
-  var sx = 0, sy = 0, st = 0, tracking = false, canPrev = true, canNext = true;
+  var sx = 0, sy = 0, st = 0, tracking = false;
   function scrollsSideways(el) {
     for (; el && el !== main; el = el.parentElement) {
       if (el.scrollWidth > el.clientWidth + 4) {
@@ -4786,12 +4749,6 @@ function bindTabSwipe() {
     }
     return false;
   }
-  function rangeEdges(tab) {
-    var r = tab === 'tt' ? { list: ['today','tomorrow','week','next'], cur: ttRange } : tab === 'food' ? { list: ['today','tomorrow','thisweek','nextweek'], cur: foodRange } : null;
-    if (!r) return { prev: true, next: true };
-    var i = r.list.indexOf(r.cur);
-    return { prev: i <= 0, next: i === -1 || i >= r.list.length - 1 };
-  }
   main.addEventListener('touchstart', function (e) {
     tracking = false;
     if (!e.touches || e.touches.length !== 1) return;
@@ -4800,8 +4757,6 @@ function bindTabSwipe() {
     var t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, .fm-marquee, [contenteditable]')) return;
     if (scrollsSideways(t)) return;
-    var ed = rangeEdges(b.getAttribute('data-tab'));
-    canPrev = ed.prev; canNext = ed.next;
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
     tracking = true;
   }, { passive: true });
@@ -4813,7 +4768,6 @@ function bindTabSwipe() {
     var i = TAB_ORDER.indexOf(document.body.getAttribute('data-tab'));
     if (i === -1) return;
     var j = dx < 0 ? i + 1 : i - 1;
-    if (dx < 0 ? !canNext : !canPrev) return;
     if (j < 0 || j >= TAB_ORDER.length) return;
     goMainTab(TAB_ORDER[j]);
     window.scrollTo(0, 0);
@@ -4827,8 +4781,6 @@ window.addEventListener('load', function() {
   updateOfflineBanner();
   syncTtViewButtons();
   bindTabSwipe();
-  bindHorizontalSwipe('panel-food', 'foodRangeNav', ['today','tomorrow','thisweek','nextweek'], function(){ return foodRange; }, setFoodRange);
-  bindHorizontalSwipe('panel-tt', 'ttRangeNav', ['today','tomorrow','week','next'], function(){ return ttRange; }, setTimeRange);
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function(){});
   }
