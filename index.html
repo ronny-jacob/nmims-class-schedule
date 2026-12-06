@@ -5367,8 +5367,6 @@ function initSpotlight() {
 }
 
 /* ── Love rating + contribution ─────────────────────────────── */
-var LOVE_UPI = 'ronnymj-1@okicici';
-var LOVE_WA = '917403439075';
 var LOVE_RZP = 'https://razorpay.me/@ronnyjacob'; // Razorpay Payment Page URL (student enters the amount). Empty = button hidden.
 var LOVE_NAME = 'Ronny Jacob';
 var LOVE_KEY = 'tt_love';
@@ -5462,85 +5460,15 @@ function loveToSuggest() {
   closeLoveCard();
   setTimeout(openSuggestion, 250);
 }
-function loveDevice() {
-  var ua = navigator.userAgent || '';
-  if (/android/i.test(ua)) return 'android';
-  if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
-  return 'desktop';
-}
 function renderLovePay() {
-  loveCopied = false;
   var box = document.getElementById('lovePay');
-  var dev = loveDevice();
-  var isMob = dev === 'android' || dev === 'ios';
-  var waUrl = 'https://wa.me/' + LOVE_WA;
-  var qr = '<div class="love-qr">' +
-      '<img src="upi-qr.png" alt="UPI QR code for ' + LOVE_UPI + '" width="112" height="112" loading="lazy" decoding="async">' +
-      '<div><p>' + (isMob ? 'Save this QR, then scan it in any UPI app.' : 'Scan with any UPI app on your phone.') + '</p>' +
-      (isMob ? '<a class="love-qr-save" href="upi-qr.png" download="ronny-upi-qr.png">Save QR image</a>' : '') +
-      '</div></div>';
-  var wa = '<a class="love-btn ghost" href="' + waUrl + '"' + (isMob ? '' : ' target="_blank" rel="noopener noreferrer"') + ' onclick="loveOpenWa()">Chat on WhatsApp</a>';
-  // The ID with a Copy button (its label turns into Copied). No payment link: on a phone, copying
-  // reveals buttons that simply open GPay, PhonePe or Paytm, where they paste the ID themselves.
-  var id = '<button type="button" class="love-upi-box" id="loveIdChip" onclick="copyUpi()" aria-label="Copy UPI ID ' + LOVE_UPI + '">' +
-      '<span class="love-upi-id" translate="no">' + LOVE_UPI + '</span>' +
-      '<span class="love-upi-copy" id="loveIdState">Copy</span>' +
-    '</button>';
-  var apps = '';
-  if (isMob) {
-    apps = '<div class="love-apps" id="loveApps" hidden>';
-    for (var k in LOVE_APPS) apps += '<a class="love-btn ghost love-app" href="' + loveAppHref(k, dev) + '" onclick="loveOpenApp(\'' + k + '\')">' + LOVE_APPS[k].name + '</a>';
-    apps += '</div>';
-  }
-  var hint = '<p class="love-steps" id="loveHint" aria-live="polite">' + (isMob ? 'Tap Copy, then open GPay, PhonePe or Paytm and paste it. You choose the amount.' : 'Any UPI app works. You choose the amount.') + '</p>';
-  var rzp = LOVE_RZP ? '<a class="love-btn" href="' + LOVE_RZP + '" target="_blank" rel="noopener noreferrer" onclick="loveOpenRzp()">Pay with UPI / card</a>' : '';
-  box.innerHTML = rzp + (isMob
-      ? id + apps + hint +
-        '<details class="love-more"><summary>QR code &amp; WhatsApp</summary><div class="love-more-body">' + qr + wa + '</div></details>'
-      : qr + id + hint +
-        '<details class="love-more"><summary>More ways</summary><div class="love-more-body">' + wa + '</div></details>');
-}
-// Open the app itself (not a payment). Android: an intent with the app's own scheme and package, and
-// its Play Store page as the fallback if it is not installed. iPhone: the app's URL scheme.
-var LOVE_APPS = {
-  gpay:    { name: 'GPay',    pkg: 'com.google.android.apps.nbu.paisa.user', android: 'intent://upi/#Intent;scheme=tez;', ios: 'gpay://' },
-  phonepe: { name: 'PhonePe', pkg: 'com.phonepe.app',                        android: 'intent://#Intent;scheme=phonepe;', ios: 'phonepe://' },
-  paytm:   { name: 'Paytm',   pkg: 'net.one97.paytm',                        android: 'intent://#Intent;scheme=paytmmp;', ios: 'paytmmp://' }
-};
-function loveAppHref(k, dev) {
-  var a = LOVE_APPS[k];
-  if (dev === 'ios') return a.ios;
-  return a.android + 'package=' + a.pkg + ';S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=' + a.pkg) + ';end';
-}
-function loveOpenApp(k) {
-  loveTrack('love_open_app', k);
-  // iPhone has no fallback: if the page is still showing after a moment, the app did not open.
-  if (loveDevice() !== 'ios') return;
-  setTimeout(function () {
-    if (document.visibilityState !== 'visible') return;
-    var hint = document.getElementById('loveHint');
-    if (hint) hint.textContent = 'Couldn\u2019t open ' + LOVE_APPS[k].name + '. If it isn\u2019t installed, paste the ID in any UPI app.';
-  }, 1600);
-}
-var loveCopied = false;
-function loveAfterCopy() {
-  loveCopied = true;
-  var st = document.getElementById('loveIdState'), apps = document.getElementById('loveApps'), hint = document.getElementById('loveHint');
-  if (st) {
-    st.textContent = 'Copied ✓';
-    var plus = document.createElement('span');
-    plus.className = 'love-plus'; plus.setAttribute('aria-hidden', 'true'); plus.textContent = '+1';
-    st.appendChild(plus);
-    setTimeout(function () { plus.remove(); }, 900);
-  }
-  if (apps) apps.hidden = false;
-  if (hint) hint.textContent = apps ? 'Copied. Open your app, choose pay to UPI ID, and paste it.' : 'ID copied. Paste it in any UPI app on your phone.';
+  box.innerHTML = LOVE_RZP
+    ? '<a class="love-btn" href="' + LOVE_RZP + '" target="_blank" rel="noopener noreferrer" onclick="loveOpenRzp()">Buy a chai</a>' +
+      '<p class="love-steps">You choose the amount. UPI and cards work.</p>'
+    : '';
 }
 function loveOpenRzp() {
   loveTrack('love_open_app', 'razorpay');
-}
-function loveOpenWa() {
-  loveTrack('love_open_app', 'whatsapp');
 }
 function lovePaid(e, via) {
   var st = loveState(); st.done = 'paid'; st.paidVia = via || 'manual'; saveLoveState(st);
@@ -5548,11 +5476,6 @@ function lovePaid(e, via) {
   loveTrack('love_pay_tap', st.paidVia);
   loveShowStep('thanks');
   return true;
-}
-function copyUpi() {
-  var done = function() { loveTrack('love_copy_upi', loveDevice()); loveAfterCopy(); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LOVE_UPI).then(done, loveAfterCopy);
-  else { var ta = document.createElement('textarea'); ta.value = LOVE_UPI; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (er) { loveAfterCopy(); } ta.remove(); }
 }
 function initLove() {
   var el = document.getElementById('love');
