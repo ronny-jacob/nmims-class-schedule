@@ -1160,6 +1160,8 @@ button.tb,button.rn{height:32px}
 #boredTx{display:inline-block}
 #boredTx.bored-pop{animation:bored-pop var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized-decelerate)}
 @keyframes bored-pop{from{transform:scale(.9);opacity:.4}}
+.love-rev-chai{margin:8px auto 0}
+.rw-add{margin:8px 0 -8px -12px}
 </style>
 </head>
 <body data-tab="home">
@@ -1475,6 +1477,7 @@ button.tb,button.rn{height:32px}
     <div class="love-title">Sent for approval ✓</div>
     <div class="love-sub">It&rsquo;ll show up on the wall once it&rsquo;s approved. Thanks for the love.</div>
     <div class="love-actions"><button type="button" class="love-btn ghost" onclick="closeLoveCard()">Close</button></div>
+    <button type="button" class="love-link love-rev-chai" onclick="openLove('review_done')">Buy Ronny a chai &#9749;</button>
   </div>
   <div class="love-step" data-step="pay" hidden>
     <div class="love-title" id="lovePayTitle"><span class="sr-only">Buy Ronny a chai</span><span class="px-title" aria-hidden="true"><svg class="px-word" viewBox="0 0 15 5" width="45" height="15" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 25 5" width="75" height="15" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="21" y="1" width="1" height="1"/><rect x="23" y="1" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 4 5" width="12" height="15" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 18 5" width="54" height="15" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/></svg></span><svg class="love-px-cup" viewBox="0 0 14 12" width="28" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect class="px-steam" x="4" y="1" width="1" height="1"/><rect class="px-steam" x="6" y="0" width="1" height="1"/><rect class="px-steam" x="8" y="1" width="1" height="1"/><rect class="px-chai" x="3" y="5" width="7" height="4"/><rect class="px-shine" x="4" y="6" width="1" height="1"/><rect x="2" y="4" width="9" height="1"/><rect x="2" y="5" width="1" height="4"/><rect x="10" y="5" width="1" height="4"/><rect x="3" y="9" width="7" height="1"/><rect x="11" y="5" width="2" height="1"/><rect x="12" y="6" width="1" height="2"/><rect x="11" y="8" width="2" height="1"/><rect x="1" y="10" width="12" height="1"/><rect class="px-dim" x="3" y="11" width="8" height="1"/></svg></div>
@@ -5278,7 +5281,9 @@ function openLove(source) {
   el.classList.remove('out');
   el.hidden = false;
   var st = loveState();
-  if (source === 'footer' || source === 'done') { loveShowStep('pay'); loveTrack('love_open', source); return; }
+  // Asked for it (menu, footer, a link): straight to the chai card. Only the one-time timed prompt
+  // ('auto') starts with the rating.
+  if (source !== 'auto') { loveShowStep('pay'); loveTrack('love_open', source || 'link'); return; }
   document.getElementById('loveTitle').textContent = lovePick('rate');
   loveShowStep('rate');
   st.shown = isoForOffset(0);
@@ -5301,7 +5306,7 @@ function rateLove(v) {
   st.rating = v; st.done = 'rated';
   saveLoveState(st);
   loveTrack('love_rating', 'rating=' + v);
-  setTimeout(function() { if (v >= 4) { if (setupReviewStep('pay')) loveShowStep('review'); else loveShowStep('pay'); } else loveShowStep('meh'); }, 380);
+  setTimeout(function() { if (v >= 4) { if (setupReviewStep('done')) loveShowStep('review'); else loveShowStep('pay'); } else loveShowStep('meh'); }, 380);
 }
 function loveToSuggest() {
   closeLoveCard();
@@ -5461,7 +5466,7 @@ function setReviewBy(which) {
 }
 function reviewAfter() {
   var after = document.getElementById('love').getAttribute('data-after');
-  if (after === 'pay' && loveState().done !== 'paid') loveShowStep('pay'); else loveShowStep('revdone');
+  if (after === 'pay' && loveState().done !== 'paid') loveShowStep('pay'); else closeLoveCard();
 }
 function sendReview() {
   var text = (document.getElementById('loveRevText').value || '').replace(/\s+/g, ' ').trim();
@@ -5474,7 +5479,6 @@ function sendReview() {
   renderReviewWall();
   if (document.getElementById('love').getAttribute('data-after') === 'pay' && st.done !== 'paid') {
     loveShowStep('pay');
-    document.getElementById('lovePayTitle').textContent = 'Sent for approval ✓ One more thing…';
   } else loveShowStep('revdone');
 }
 function openReview(source) {
@@ -5540,6 +5544,7 @@ function renderReviewWall() {
   if (list.length < REVIEW_MIN) { el.innerHTML = ''; return; }
   rwItems = shuffled(list); rwIdx = 0;
   el.innerHTML = '<button type="button" class="rw-q" onclick="rwNext()" aria-label="What classmates say about this app. Tap for another."><figure style="margin:0"><blockquote></blockquote><figcaption></figcaption></figure></button>';
+  if (!loveState().reviewed) el.insertAdjacentHTML('beforeend', '<button type="button" class="text-btn rw-add" onclick="openReview(\'wall\')">Add yours</button>');
   rwShow(0);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) rwTimer = setInterval(function() { if (!document.hidden) rwNext(); }, 8000);
