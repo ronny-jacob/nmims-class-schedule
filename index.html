@@ -921,6 +921,7 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .top-title{flex:1;min-width:0;font:var(--md-sys-typescale-title-large);color:var(--md-sys-color-on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-actions{display:flex;align-items:center;gap:0}
 @media (min-width:600px){.top-bar{margin:0 -24px;padding-left:24px;padding-right:12px}}
+@media (min-width:840px){.top-bar{min-height:96px;padding-top:16px;padding-bottom:8px}body[data-tab=home] #appTitle .hd-name,#appTitle .hd-a .hd-name,#appTitle .hd-b .hd-name{font:var(--md-sys-typescale-headline-small)}}
 .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-on-surface-variant);cursor:pointer;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
 @media(hover:hover){.icon-btn:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 8%,transparent)}}
 .icon-btn:active,.icon-btn[aria-expanded="true"]{background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 10%,transparent)}
@@ -5762,33 +5763,41 @@ function placedCount() {
   var n = {}; (DATA.placements || []).forEach(function (p) { n[String(p.name).toLowerCase().trim()] = 1; });
   return Object.keys(n).length;
 }
+// One short line in Jarvis's voice. It never repeats what the Up next cards already show (subject,
+// room, times, meals): it reads the situation and adds a remark. Wording is picked once per
+// situation per visit, so the minute refresh doesn't keep reshuffling it.
+var JV_LINES = {
+  stranger: ['I don’t believe we’ve met. Choose your name.', 'Tell me who you are and I’ll take it from there.'],
+  late: ['It’s late. Tomorrow will still be there.', 'Sleep is a valid strategy.', 'Logging off is allowed, you know.'],
+  holiday: ['Holiday today. Even I’m off duty.', 'No classes. Enjoy it properly.'],
+  inclass: ['Focus mode. I’ll keep it down.', 'In class. I’ll be quiet.', 'Attendance: secured. Attention: optional.'],
+  soon: ['Class in {m}. Walk, don’t run.', '{m} to your next class.', 'Class in {m}. Grab your laptop.'],
+  gap: ['{m} free before the next one.', 'You’ve got {m}. Use it wisely. Or don’t.', 'A {m} window. Coffee?'],
+  done: ['You’re done for today. Nicely handled.', 'All classes cleared. Well played.', 'That’s a wrap. Rest up.'],
+  free: ['No classes today. Enjoy the quiet.', 'A free day. Rare. Savour it.'],
+  unknown: ['Still waiting on this week’s timetable.', 'Timetable not out yet. I’m watching.'],
+  spc: ['Placement desk: {p} of {t}. Your doing.', '{p} placed so far. The desk’s on People.']
+};
+var JV_PICK = {};
+function jvLine(key, vars) {
+  var list = JV_LINES[key];
+  if (!(key in JV_PICK)) JV_PICK[key] = Math.floor(Math.random() * list.length);
+  return list[JV_PICK[key]].replace(/\{(\w)\}/g, function (_, k) { return vars && vars[k] != null ? vars[k] : ''; });
+}
 function jarvisBrief() {
-  if (!selectedStudent) return 'I don\u2019t believe we\u2019ve met. Choose your name and I\u2019ll take it from there.';
-  var now = istNowMinutes(), hr = Math.floor(now / 60), parts = [];
-  var room = function (it) { return it.entry.room ? ' in ' + String(it.entry.room).split(',')[0] : ''; };
-  var subj = function (it) { return subjectName(it.entry.subject); };
-  var tmr = function () { var x = myClassesForOffset(1); return x && x.items.length ? x.items[0] : null; };
-  if (hr >= 23 || hr < 5) {
-    var f0 = tmr();
-    return f0 ? 'Tomorrow opens with ' + subj(f0) + ' at ' + fmtMinutes(f0.start) + '. Sleep is a valid strategy.' : 'Nothing early tomorrow. Sleep anyway.';
-  }
+  if (!selectedStudent) return jvLine('stranger');
+  var now = istNowMinutes(), hr = Math.floor(now / 60);
+  if (hr >= 23 || hr < 5) return jvLine('late');
   var t = myClassesForOffset(0) || { items: [] }, cur = null, next = null;
   t.items.forEach(function (it) { if (it.start <= now && now < it.end && !cur) cur = it; else if (it.start > now && !next) next = it; });
-  if (t.holiday) parts.push('It\u2019s ' + t.holiday + ' today. Nothing scheduled. Enjoy it.');
-  else if (cur) parts.push('You\u2019re in ' + subj(cur) + room(cur) + ' until ' + fmtMinutes(cur.end) + '. ' + (next ? subj(next) + ' after that.' : 'Last one today.'));
-  else if (next) parts.push(subj(next) + ' is next, at ' + fmtMinutes(next.start) + room(next) + '. That\u2019s in ' + fmtDuration(next.start - now) + '.');
-  else if (t.unknown) parts.push('This week\u2019s timetable hasn\u2019t landed yet. I\u2019m watching for it.');
-  else { var f = tmr(); parts.push((t.items.length ? 'That\u2019s all for today.' : 'No classes today.') + (f ? ' Tomorrow opens with ' + subj(f) + ' at ' + fmtMinutes(f.start) + '.' : '')); }
-  if (!cur) {
-    var meals = DATA.food_meals || [];
-    for (var i = 0; i < meals.length; i++) {
-      var w = mealWindow(meals[i]), st = mealState(meals[i]);
-      if (st === 'now' && w) { parts.push(meals[i].label + (/s$/i.test(meals[i].label) ? ' are' : ' is') + ' being served till ' + fmtMinutes(w[1]) + '.'); break; }
-      if (st === 'upcoming' && w && w[0] - now <= 30) { parts.push(meals[i].label + ' in ' + fmtDuration(w[0] - now) + '.'); break; }
-    }
-  }
-  if (parts.length < 2 && isSPC()) parts.push('Placement desk: ' + placedCount() + ' of ' + DATA.students.length + ' placed.');
-  return parts.join(' ');
+  if (t.holiday) return jvLine('holiday');
+  if (cur) return jvLine('inclass');
+  if (next) { var m = next.start - now; return jvLine(m <= 20 ? 'soon' : 'gap', { m: fmtDuration(m) }); }
+  if (t.unknown) return jvLine('unknown');
+  // On a free stretch, SPC members get the placement count half the visits (decided once per visit).
+  if (!('spcRoll' in JV_PICK)) JV_PICK.spcRoll = Math.random() < 0.5;
+  if (isSPC() && JV_PICK.spcRoll) return jvLine('spc', { p: placedCount(), t: DATA.students.length });
+  return jvLine(t.items.length ? 'done' : 'free');
 }
 function titleHtmlWide() {
   var s = selectedStudent, h;
