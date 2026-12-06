@@ -3862,19 +3862,20 @@ function onDontClick(){
 // last. No counter on purpose.
 var boredN = 0, boredLast = 0, boredReset = null;
 var BORED_URL = 'https://jinxed.party/';
-// Ten scripts, same arc: okay → okay fine → what can I do → stop poking me → it opens.
-// One is picked at random when a streak starts (never the same one twice running).
+// Ten scripts. Every tap gets a new line (okay → okay, fine → what can I do → stop poking me → …),
+// and the 10th tap opens the game with the script's send-off. One script is picked at random per streak,
+// never the same one twice running.
 var BORED_SCRIPTS = [
-  ['Okay.', 'Okay, fine.', 'What can I do?', 'Stop poking me.', 'Fine. Go play.'],
-  ['Okay.', 'Okay, fine.', 'What do you want me to do?', 'Stop poking me, yaar.', 'Jao, khelo.'],
-  ['Hmm. Okay.', 'Okay okay, fine.', 'Kya karun main?', 'Bas karo, please.', 'Theek hai. Go.'],
-  ['Okay.', 'Fine. Fine.', 'What can I even do?', 'Ouch. Stop poking me.', 'You win. Go play.'],
-  ['Noted.', 'Okay, fine, noted.', 'What can I do about it?', 'Poke me once more. I dare you.', 'Told you. Have fun.'],
-  ['Okay.', 'Achha, fine.', 'Toh main kya karun?', 'Ungli mat karo. Seriously.', 'Lo, khelo.'],
-  ['Okay.', 'Okay, fine.', 'What can I do? I’m a button.', 'You’re poking a button. Stop.', 'The button gives up. Go.'],
-  ['Same.', 'Okay, fine.', 'Ab main kya karun?', 'Ruko zara, sabar karo.', 'Chalo, enjoy.'],
-  ['Okay.', 'Okay, fine. You win.', 'What can I do? Dance?', 'Stop poking. Last warning.', 'Warning ignored. Go play.'],
-  ['Okay.', 'Theek hai, fine.', 'Bolo, kya karun?', 'Okay okay, stop poking me.', 'Fine. Go be un-bored.']
+  ['Okay.', 'Okay, fine.', 'What can I do?', 'Stop poking me.', 'I’m serious.', 'Still poking?', 'Wow. Dedication.', 'One more and I give up.', 'Last chance to stop.', 'Fine. Go play.'],
+  ['Okay.', 'Okay, fine.', 'What do you want me to do?', 'Stop poking me, yaar.', 'Kya chahiye?', 'Bore toh main bhi ho raha hoon.', 'Arre bas.', 'Achha sun, ek idea hai.', 'Ek aur tap.', 'Jao, khelo.'],
+  ['Hmm. Okay.', 'Okay okay, fine.', 'Kya karun main?', 'Stop poking me.', 'Main button hoon, entertainer nahi.', 'Phir se?', 'Koi kaam nahi hai kya?', 'Okay, you’ve earned something.', 'Almost there.', 'Lo, khelo.'],
+  ['Okay.', 'Fine. Fine.', 'What can I even do?', 'Ouch. Stop poking me.', 'That tickles.', 'Okay, now it hurts.', 'I’m calling the SPC.', 'Just kidding. Mostly.', 'One more…', 'You win. Go play.'],
+  ['Noted.', 'Okay, fine, noted.', 'What can I do about it?', 'Stop poking me.', 'I said stop.', 'Do you poke everything like this?', 'Respect.', 'I admire the commitment.', 'Fine, fine, fine.', 'Told you. Have fun.'],
+  ['Okay.', 'Achha, fine.', 'Toh main kya karun?', 'Ungli mat karo.', 'Seriously.', 'Mummy ko bataunga.', 'Theek hai, theek hai.', 'Ruko, kuch laata hoon.', 'Bas, ek aur.', 'Lo, khelo.'],
+  ['Okay.', 'Okay, fine.', 'What can I do? I’m a button.', 'You’re poking a button. Stop.', 'Buttons have feelings.', 'This button is filing a complaint.', 'Complaint rejected. Fine.', 'The button is thinking…', 'The button has an idea.', 'The button gives up. Go.'],
+  ['Same.', 'Okay, fine.', 'Ab main kya karun?', 'Stop poking me.', 'Ruko zara, sabar karo.', 'Itna bore?', 'Class ke baad aana.', 'Achha, chalo.', 'Ek last.', 'Chalo, enjoy.'],
+  ['Okay.', 'Okay, fine. You win.', 'What can I do? Dance?', 'Stop poking.', 'Last warning.', 'Okay, second last warning.', 'Warnings aren’t working.', 'New plan.', 'Ready?', 'Warning ignored. Go play.'],
+  ['Okay.', 'Theek hai, fine.', 'Bolo, kya karun?', 'Okay okay, stop poking me.', 'Attendance toh lagwa lo pehle.', 'Still here?', 'Bore hona bhi ek talent hai.', 'Fine, I’ll help.', 'Ek aur tap.', 'Go be un-bored.']
 ];
 var boredScript = null;
 function boredPickScript() {
@@ -3892,9 +3893,9 @@ function onBored() {
   if (boredN === 1 || !boredScript) boredScript = boredPickScript();
   var tx = document.getElementById('boredTx');
   clearTimeout(boredReset);
-  if (boredN >= 11) {
+  if (boredN >= 10) {
     boredN = 0;
-    tx.textContent = boredScript[4];
+    tx.textContent = boredScript[9];
     trackAnalytics('', '', 'bored:10', 'easter_egg');
     // Open inside the tap itself, or popup blockers stop it; same tab if a new one is refused.
     var w = window.open(BORED_URL, '_blank');
@@ -3902,8 +3903,7 @@ function onBored() {
     boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; closeOverflow(); }, 1200);
     return;
   }
-  // A new line every third tap (1-3, 4-6, 7-9), "stop poking me" on 10, and 11 opens it.
-  tx.textContent = boredScript[Math.min(3, Math.floor((boredN - 1) / 3))];
+  tx.textContent = boredScript[boredN - 1];
   tx.classList.remove('bored-pop'); void tx.offsetWidth; tx.classList.add('bored-pop');
   boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; }, 2500);
 }
