@@ -3862,6 +3862,7 @@ function onDontClick(){
 // last. No counter on purpose.
 var boredN = 0, boredLast = 0, boredReset = null;
 var BORED_URL = 'https://jinxed.party/';
+var BORED_LINES = ['Okay.', 'Okay, okay.', 'Fine. Still here.'];
 function onBored() {
   var now = Date.now();
   if (now - boredLast > 2500) boredN = 0;
@@ -3878,7 +3879,9 @@ function onBored() {
     boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; closeOverflow(); }, 1200);
     return;
   }
-  tx.textContent = boredN >= 10 ? 'One more. I dare you.' : boredN >= 6 ? 'Okay, fine.' : 'Okay.';
+  // A new line every third tap (1-3, 4-6, 7-9), one last nudge on 10, and 11 opens it.
+  tx.textContent = BORED_LINES[Math.min(BORED_LINES.length - 1, Math.floor((boredN - 1) / 3))];
+  if (boredN === 10) tx.textContent = 'One more. I dare you.';
   tx.classList.remove('bored-pop'); void tx.offsetWidth; tx.classList.add('bored-pop');
   boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; }, 2500);
 }
