@@ -141,6 +141,8 @@ The owner decides. You recommend, plainly, with the trade-off. If a request conf
 
 **Avatar.** Shows the student's initials, or a person icon when no name is chosen. It opens the **profile sheet**: a bottom sheet on phones, a dialog on wider screens. The sheet holds the name search, roll/major/minor, the three portal links and the enrolled subjects.
 
+**Razorpay on the support sheet:** `LOVE_RZP` in `index.html` holds a Razorpay payment page URL (the student enters the amount). When set, the pay step shows a filled "Pay with UPI / card" button above the UPI ID and QR; empty hides it. It is a plain link opening a new tab: no checkout script, no backend and no secret key in the repo.
+
 **Global surfaces:** placement congratulations banner (top, dismissible), offline notice, love/support bottom sheet (occasional), install snackbar (once, auto-hides after 10 s), "Do not click" snackbar, dialogs (Suggestion Box, install guide, "who's busy").
 
 **You vs. viewing.** `selectedStudent` is *you*: set once in the profile sheet and saved (`tt_saved_roll`). It drives Today, Free together's "You" and analytics attribution. `viewStudent` is whose timetable Classes shows. It is **never saved**: a refresh, choosing your name again, or "Back to my timetable" returns to yours. Classes and its exam card read `ttWho()` (`viewStudent || selectedStudent`). Nothing else may read `viewStudent`.
@@ -474,7 +476,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `fms_click`, `student_portal_click`, `attendance_click` | Portal chips | where it was tapped |
 | `install`, `installed`, `install_dismissed`, `install_guide`, `installed_open` | Install flow; `installed` fires once, from `appinstalled`; `installed_open` once per IST day | — |
 | `suggest_open`, `suggest_cancel*`, `suggest` | Feedback | `suggest` carries the submitted text |
-| `love_*`, `review` | Support/review flow | as before |
+| `love_*`, `review` | Support/review flow | as before; `love_open_app` also fires with `razorpay` when the Razorpay button is tapped |
 | `dont_click` | "Don't click" button | `quote#<n>;count:<n>` |
 | `error` | First uncaught error in a session | message and line |
 

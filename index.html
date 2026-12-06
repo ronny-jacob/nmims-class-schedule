@@ -5369,6 +5369,7 @@ function initSpotlight() {
 /* ── Love rating + contribution ─────────────────────────────── */
 var LOVE_UPI = 'ronnymj-1@okicici';
 var LOVE_WA = '917403439075';
+var LOVE_RZP = 'https://razorpay.me/@ronnyjacob'; // Razorpay Payment Page URL (student enters the amount). Empty = button hidden.
 var LOVE_NAME = 'Ronny Jacob';
 var LOVE_KEY = 'tt_love';
 var LOVE_DAYS_KEY = 'tt_love_days';
@@ -5492,7 +5493,8 @@ function renderLovePay() {
     apps += '</div>';
   }
   var hint = '<p class="love-steps" id="loveHint" aria-live="polite">' + (isMob ? 'Tap Copy, then open GPay, PhonePe or Paytm and paste it. You choose the amount.' : 'Any UPI app works. You choose the amount.') + '</p>';
-  box.innerHTML = (isMob
+  var rzp = LOVE_RZP ? '<a class="love-btn" href="' + LOVE_RZP + '" target="_blank" rel="noopener noreferrer" onclick="loveOpenRzp()">Pay with UPI / card</a>' : '';
+  box.innerHTML = rzp + (isMob
       ? id + apps + hint +
         '<details class="love-more"><summary>QR code &amp; WhatsApp</summary><div class="love-more-body">' + qr + wa + '</div></details>'
       : qr + id + hint +
@@ -5533,6 +5535,9 @@ function loveAfterCopy() {
   }
   if (apps) apps.hidden = false;
   if (hint) hint.textContent = apps ? 'Copied. Open your app, choose pay to UPI ID, and paste it.' : 'ID copied. Paste it in any UPI app on your phone.';
+}
+function loveOpenRzp() {
+  loveTrack('love_open_app', 'razorpay');
 }
 function loveOpenWa() {
   loveTrack('love_open_app', 'whatsapp');
