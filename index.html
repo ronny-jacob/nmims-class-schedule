@@ -124,10 +124,11 @@ html{touch-action:pan-y pinch-zoom}
 .wrap.pg-drag{overflow-x:clip}
 .panel.pg-peek{display:flex;flex-direction:column;gap:16px;position:absolute;left:0;right:0;top:var(--pg-top,0)}
 #main.pg-dragging .panel.active,.panel.pg-peek{will-change:transform}
-/* A page reached by swiping is already on screen, so nothing replays its entrance:
-   no page rise, no card stagger. This was the "bounce" after a swipe. */
-.panel.pg-peek,.panel.pg-peek *,#main.pg-dragging .panel.active,#main.pg-dragging .panel.active *,
-body[data-nav="swipe"] .panel.active,body[data-nav="swipe"] .panel.active *{animation:none!important}
+/* While dragging, neither page plays its entrance. When a swipe lands, the script finishes
+   the landed page's entrance animations at once (see land()); it must not do this by toggling
+   `animation:none` on a timer, because removing it restarts the animation: that was the
+   12px "bounce" about a second after every swipe. */
+.panel.pg-peek,.panel.pg-peek *,#main.pg-dragging .panel.active,#main.pg-dragging .panel.active *{animation:none!important}
 .panel.active{display:flex;flex-direction:column;gap:16px;animation:m3-enter var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
 @keyframes m3-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (min-width:600px){
@@ -4821,7 +4822,6 @@ var HDR = (function () {
     t.appendChild(a); t.appendChild(c);
     st = { from: from, to: to, dir: dir || -1, t: t, a: a, c: c, b: b, v: v,
            back: [hasBack(from) ? 1 : 0, hasBack(to) ? 1 : 0], tog: [hasToggle(from) ? 1 : 0, hasToggle(to) ? 1 : 0], vw: 0 };
-    if (v && st.tog[0] !== st.tog[1]) { v.style.display = 'flex'; v.style.width = ''; st.vw = v.scrollWidth; }
     set(0);
   }
   function set(p) {
@@ -4834,19 +4834,23 @@ var HDR = (function () {
     st.c.style.transform = 'translateX(' + (-s * 16 * (1 - p)) + 'px)';
     if (st.b && st.back[0] !== st.back[1]) {
       var k = st.back[0] + (st.back[1] - st.back[0]) * p, b = st.b.style;
-      b.display = 'inline-flex'; b.overflow = 'hidden'; b.width = (48 * k) + 'px';
+      // Width eases so the title glides; the icon stays whole and centred, scaling and fading.
+      b.display = 'inline-flex'; b.overflow = 'visible'; b.width = (48 * k) + 'px';
       b.marginLeft = (-8 * k) + 'px'; b.marginRight = (-4 * (1 - k)) + 'px'; b.opacity = String(k);
+      b.transform = 'scale(' + (0.6 + 0.4 * k) + ')';
     }
     if (st.v && st.tog[0] !== st.tog[1]) {
       var m = st.tog[0] + (st.tog[1] - st.tog[0]) * p, v = st.v.style;
-      v.display = 'flex'; v.overflow = 'hidden'; v.width = (st.vw * m) + 'px'; v.marginRight = (4 * m) + 'px';
-      v.opacity = String(m); v.transform = 'scale(' + (0.85 + 0.15 * m) + ')';
+      // Full size the whole time (never cut off); it only fades and scales from its right edge.
+      // The title is the flexible item, so the toggle appearing doesn't move anything else.
+      v.display = 'flex'; v.opacity = String(m); v.transformOrigin = 'right center';
+      v.transform = 'scale(' + (0.85 + 0.15 * m) + ')';
     }
   }
   function end() {
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     if (!st) return;
-    ['display', 'overflow', 'width', 'marginLeft', 'marginRight', 'opacity', 'transform'].forEach(function (k) {
+    ['display', 'overflow', 'width', 'marginLeft', 'marginRight', 'opacity', 'transform', 'transformOrigin'].forEach(function (k) {
       if (st.b) st.b.style[k] = ''; if (st.v) st.v.style[k] = '';
     });
     st.t.textContent = title(document.body.getAttribute('data-tab'));
@@ -4932,6 +4936,10 @@ function bindTabSwipe() {
       var bt = nb ? nb.querySelector('[onclick*="\'' + targetId + '\'"]') : null;
       if (bt) showMainTab(targetId, bt); else goMainTab(targetId);
       window.scrollTo(0, saved);
+      // The page is already on screen: jump its entrance (and its cards' stagger) to the end
+      // in this same frame, so nothing rises or fades in after the swipe.
+      var lp = document.getElementById('panel-' + targetId);
+      if (lp && lp.getAnimations) { try { lp.getAnimations({ subtree: true }).forEach(function (an) { an.finish(); }); } catch (er) {} }
     }
     HDR.end();
   }
@@ -4950,6 +4958,7 @@ function bindTabSwipe() {
     var w = 2 * Math.PI / 380;            // ~380ms response, close to M3 "spatial default"
     var x0 = from - to, t0 = performance.now();
     var b = v0 + w * x0;                  // x(t) = (x0 + b t) e^(-w t)
+    if (b * x0 < 0) b = 0;                // a very fast flick would cross the target once: cap it, so it never overshoots
     function step(now) {
       var t = now - t0;
       var x = (x0 + b * t) * Math.exp(-w * t);
