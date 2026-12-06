@@ -234,7 +234,7 @@ h1,h2,h3,[id^=panel-]{scroll-margin-top:16px}
 .id-clear.show{display:inline-flex}
 
 /* ══ Segmented buttons ══ */
-.pill-group:not(#mainNav),.tt-view-toggle,.love-by,.fac-seg{position:relative;display:flex;align-items:stretch;height:40px;padding:0;gap:0;border:none;border-radius:var(--md-sys-shape-corner-full);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline);background:none;overflow:hidden;max-width:100%}
+.pill-group:not(#mainNav),.tt-view-toggle,.love-by,.fac-seg{position:relative;display:flex;align-items:stretch;height:40px;padding:0;gap:0;border:none;border-radius:var(--md-sys-shape-corner-full);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline);background:none;overflow:visible;max-width:100%}
 .pill-group .seg-ind,.tt-view-toggle .seg-ind{display:none!important}
 .pill-group:not(#mainNav) .pill,.tt-vt-btn,.love-by-o,.fac-seg .pill{position:relative;flex:1 1 auto;min-width:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;min-height:40px;padding:0 12px;border:none;border-radius:0;background:none;color:var(--md-sys-color-on-surface);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
 .pill-group:not(#mainNav) .pill+.pill,.tt-vt-btn+.tt-vt-btn,.love-by-o+.love-by-o,.fac-seg .pill+.pill{box-shadow:inset 1px 0 0 var(--md-sys-color-outline)}
@@ -1067,6 +1067,26 @@ body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimet
 }
 #ttModeFree .free-card>.exam-hd{display:none}
 #ttModeFree .free-card{margin-top:0}
+
+/* ══ M3 touch targets ══ Controls drawn smaller than 48dp keep their M3 size (40dp buttons and
+   segmented buttons, 32dp chips) but get an invisible 48dp hit area. Segmented containers no
+   longer clip (their end segments carry the rounded corners) so the hit area is not cut off. */
+.pill-group:not(#mainNav)>:first-child,.tt-view-toggle>:first-child,.love-by>:first-child,.fac-seg>:first-child{border-start-start-radius:var(--md-sys-shape-corner-full);border-end-start-radius:var(--md-sys-shape-corner-full)}
+.pill-group:not(#mainNav)>:last-child,.tt-view-toggle>:last-child,.love-by>:last-child,.fac-seg>:last-child{border-start-end-radius:var(--md-sys-shape-corner-full);border-end-end-radius:var(--md-sys-shape-corner-full)}
+.pill.sm,.text-btn,.love-link,.tt-vt-btn,.cls-copy,.sf-btn-pill,.love-qr-save,button.tb,button.rn,.love-by-o,.fac-seg .pill{position:relative}
+.pill.sm:not(#mainTabs .pill)::after,.text-btn::after,.love-link::after,.tt-vt-btn::after,.cls-copy::after,.sf-btn-pill::after,.love-qr-save::after,button.tb::after,button.rn::after,.love-by-o::after,.fac-seg .pill::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
+button.tb,button.rn{height:32px}
+.skip-link{height:48px}
+.today-actions{gap:16px 8px}
+.cls-names{gap:8px}
+.cls-names button.tb{height:40px}
+.love-btn,.un-cta,.sf-submit,.love-more>summary{position:relative}
+.love-btn::after,.un-cta::after,.sf-submit::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
+.love-more>summary::before{content:'';position:absolute;left:0;right:0;top:50%;height:48px;transform:translateY(-50%)}
+.id-actions{gap:16px 8px}
+.celeb-x::after,.sf-x::after,.love-x::after,.dntc-x::after{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%)}
+.celeb-x{width:48px;height:48px}
+#mainTabs.pill-group:not(#mainNav) .pill{height:48px;min-height:48px}
 </style>
 </head>
 <body data-tab="home">
