@@ -323,6 +323,14 @@ h1,h2,h3,[id^=panel-]{scroll-margin-top:16px}
 .un-later{width:100%;margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--tile-on) 16%,transparent);font:var(--md-sys-typescale-body-medium);color:var(--tile-var)}
 .un-later b{color:var(--tile-on);font-weight:500;font-variant-numeric:tabular-nums}
 .un-cta{margin-top:12px;position:relative;z-index:1}
+/* "There is more behind this card": a labelled chevron row on every Today tile that opens a tab */
+.un-go{align-self:flex-end;display:inline-flex;align-items:center;gap:2px;margin-top:12px;min-height:32px;font:var(--md-sys-typescale-label-large);letter-spacing:.1px;color:var(--md-sys-color-primary)}
+.un-go .msi{width:20px;height:20px;transition:transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized)}
+@media(hover:hover){.un-tile:hover .un-go .msi{transform:translateX(4px)}}
+.un-tile:active .un-go .msi{transform:translateX(6px)}
+/* Opening a tab from a Today tile moves forward: the new tab slides in from the right */
+@keyframes m3-enter-fwd{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .un-stack>.un-tile{padding-bottom:72px}
 .un-love{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:48px;padding:0 12px;border:none;border-top:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium);text-align:left;cursor:pointer;z-index:1}
 .un-signoff{pointer-events:none}
@@ -3898,6 +3906,8 @@ function myClassesForOffset(offset) {
   items.sort(function(a, b) { return a.start - b.start; });
   return { items: items };
 }
+var UN_CHEV = '<svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>';
+function unGo(label) { return '<span class="un-go">' + label + UN_CHEV + '</span>'; }
 function upNextClassHtml() {
   if (!selectedStudent) {
     return '<button type="button" class="un-tile un-pick" onclick="focusStudentSearch()">' +
@@ -3924,10 +3934,10 @@ function upNextClassHtml() {
     var head = today && today.holiday ? he(today.holiday) : (today && today.items.length ? 'Done for today' : (today && today.unknown ? 'Timetable not out yet' : 'No classes today'));
     var sub = first ? 'Tomorrow starts at <b>' + he(normTimes(first.label)) + '</b> with ' + he(subjectName(first.entry.subject)) + (first.entry.room ? ' &middot; ' + he(first.entry.room) : '')
                     : (tmr && tmr.holiday ? 'Tomorrow: ' + he(tmr.holiday) : (tmr && tmr.unknown ? (today && today.unknown ? 'This week&rsquo;s timetable hasn&rsquo;t arrived. The latest one is for ' + lastWeekLabel_() + '.' : 'Tomorrow&rsquo;s timetable isn&rsquo;t out yet.') : 'No classes tomorrow.'));
-    var tile = '<button type="button" class="un-tile un-class un-free" onclick="goMainTab(\'tt\')">' +
+    var tile = '<button type="button" class="un-tile un-class un-free" onclick="goMainTab(\'tt\',true)">' +
       '<span class="un-eyebrow">' + (today && today.holiday ? 'Holiday' : 'Your classes') + '</span>' +
       '<span class="un-title">' + head + '</span>' +
-      '<span class="un-meta">' + sub + '</span></button>';
+      '<span class="un-meta">' + sub + '</span>' + unGo('All classes') + '</button>';
     var doneDay = today && !today.holiday && today.items.length;
     if (!doneDay) return tile;
     return '<div class="un-stack">' + tile + '<div class="un-love un-signoff">' + he(doneLoveLine()) + '</div></div>';
@@ -3948,11 +3958,11 @@ function upNextClassHtml() {
   var fac = en.professor ? '<span class="un-sep un-sep-fac" aria-hidden="true">&middot;</span><span class="un-fac">' + he(en.professor) + '</span>' : '';
   var after = cur ? next : later[0];
   var laterHtml = after ? '<span class="un-later">Then <b>' + he(after.label) + '</b> &middot; ' + he(subjectName(after.entry.subject)) + (after.entry.room ? ' &middot; ' + he(after.entry.room) : '') + '</span>' : '';
-  return '<button type="button" class="un-tile un-class" style="--h:' + h + '" onclick="goMainTab(\'tt\')">' +
+  return '<button type="button" class="un-tile un-class" style="--h:' + h + '" onclick="goMainTab(\'tt\',true)">' +
     '<span class="un-eyebrow">' + eyebrow + status + '</span>' +
     '<span class="un-title"><span class="un-code">' + he(dispCode(en.subject)) + '</span>' + he(subjectName(en.subject)) + '</span>' +
     '<span class="un-meta">' + meta.join('<span class="un-sep" aria-hidden="true">&middot;</span>') + fac + '</span>' +
-    dayNote + laterHtml + '</button>';
+    dayNote + laterHtml + unGo('All classes') + '</button>';
 }
 // Display helpers (AGENTS.md §5): codes without underscores, times as 5:40–7:10, tidy menu commas.
 function dispCode(c) { return String(c == null ? '' : c).replace(/_/g, ' '); }
@@ -3979,10 +3989,10 @@ function upNextMealHtml() {
   var when = state === 'now' ? '<span class="un-live">Serving now</span><span class="un-count">till ' + (w ? fmtMinutes(w[1]) : '') + '</span>'
            : (offset ? 'Tomorrow' : 'Next meal') + (w && !offset ? '<span class="un-count">in ' + fmtDuration(w[0] - istNowMinutes()) + '</span>' : '');
   var styl = (FM_MEAL_STYLE[pick.key] || {});
-  return '<button type="button" class="un-tile un-meal ' + (styl.label || '') + '" onclick="goMainTab(\'food\')">' +
+  return '<button type="button" class="un-tile un-meal ' + (styl.label || '') + '" onclick="goMainTab(\'food\',true)">' +
     '<span class="un-eyebrow">' + when + '</span>' +
     '<span class="un-title"><span class="un-emoji" aria-hidden="true">' + (styl.emoji || '') + '</span>' + he(pick.label) + ' <span class="un-time">' + he(pick.time.replace(/\s*to\s*/i, '–')) + '</span></span>' +
-    '<span class="un-menu">' + (text ? he(tidyMenu(text)) : 'Menu not listed') + '</span></button>';
+    '<span class="un-menu">' + (text ? he(tidyMenu(text)) : 'Menu not listed') + '</span>' + unGo('Full menu') + '</button>';
 }
 var DONE_LOVE_LINES = ['Survived another day \ud83c\udf89', 'Classes: cleared. You: legend.', 'That\u2019s a wrap for today \ud83c\udfac', 'Another day, another attendance \u2705', 'Done before dinner. Respect.', 'Free till tomorrow \ud83d\ude0c'];
 var doneLoveIdx = -1;
@@ -4003,7 +4013,12 @@ function renderUpNext() {
   catch (err) { el.innerHTML = ''; }
   if (!el.classList.contains('ready')) setTimeout(function(){ el.classList.add('ready'); }, 700);
 }
-function goMainTab(id) {
+function goMainTab(id, forward) {
+  if (forward) {
+    document.body.setAttribute('data-nav', 'fwd');
+    clearTimeout(window.__navFwd);
+    window.__navFwd = setTimeout(function () { document.body.removeAttribute('data-nav'); }, 600);
+  }
   var nav = document.getElementById('mainNav');
   var btn = nav ? nav.querySelector('[onclick*="\'' + id + '\'"]') : null;
   if (btn) showMainTab(id, btn);
