@@ -120,7 +120,7 @@ h1,h2,h3,[id^=panel-]{scroll-margin-top:16px}
 @keyframes m3-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (min-width:600px){
   body{padding-left:80px}
-  .wrap{padding:max(24px,env(safe-area-inset-top)) 24px 48px;gap:20px}
+  .wrap{padding:max(24px,env(safe-area-inset-top)) 24px 32px;gap:20px}
 }
 @media (min-width:1240px){.wrap{max-width:1120px}}
 
@@ -666,6 +666,8 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .offline-banner{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;border-radius:var(--md-sys-shape-corner-medium);background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium)}
 .offline-banner::before{content:'';flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i-wifi-off) center/contain no-repeat;mask:var(--i-wifi-off) center/contain no-repeat}
 .celeb{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:12px;max-height:0;overflow:hidden;padding:0 8px 0 16px;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);opacity:0;box-shadow:none;transition:max-height var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized),padding var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized),opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
+.celeb{visibility:hidden}
+.celeb.show,.celeb.hiding{visibility:visible}
 .celeb.show{max-height:96px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px 16px;opacity:1;box-shadow:var(--md-sys-elevation-level2)}
 .celeb.hiding{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
 @media (min-width:600px){.celeb{left:80px}}
@@ -1087,6 +1089,8 @@ button.tb,button.rn{height:32px}
 .celeb-x::after,.sf-x::after,.love-x::after,.dntc-x::after{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%)}
 .celeb-x{width:48px;height:48px}
 #mainTabs.pill-group:not(#mainNav) .pill{height:48px;min-height:48px}
+@media(max-width:359px){.top-bar .tt-vt-btn{min-width:40px;padding:0 8px}.top-bar .tt-view-toggle{margin-right:0}.top-title{font:var(--md-sys-typescale-title-medium)}.pill-group:not(#mainNav) .pill{padding:0 8px}}
+.love-pay-row .love-btn{height:auto;min-height:40px;padding-block:8px;line-height:1.25}
 </style>
 </head>
 <body data-tab="home">
