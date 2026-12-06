@@ -260,7 +260,7 @@ html{touch-action:pan-y pinch-zoom}
 .tt-vt-btn .msi{width:18px;height:18px}
 .tt-vt-btn{min-width:56px;padding:0 16px}
 @media (max-width:599px){
-  .pill-group:not(#mainNav) .pill,.fac-seg .pill{padding:0 8px;flex:1 1 0;min-width:0}
+  .pill-group:not(#mainNav) .pill,.fac-seg .pill{padding:0 8px;flex:1 1 auto;min-width:min-content;white-space:nowrap}
   .pill-group:not(#mainNav) .pill.active::before,.fac-seg .pill.active::before{display:none}
   .tt-vt-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 }
