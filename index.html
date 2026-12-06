@@ -3874,18 +3874,50 @@ var BORED_URL = 'https://jinxed.party/';
 // Ten scripts. Every tap gets a new line (okay → okay, fine → what can I do → stop poking me → …),
 // and the 10th tap opens the game with the script's send-off. One script is picked at random per streak,
 // never the same one twice running.
+// Ten scripts in English, same arc: okay → okay, fine → what can I do → stop poking me → …,
+// and the 10th tap opens the game with the send-off. One is picked per streak (never twice running).
 var BORED_SCRIPTS = [
   ['Okay.', 'Okay, fine.', 'What can I do?', 'Stop poking me.', 'I’m serious.', 'Still poking?', 'Wow. Dedication.', 'One more and I give up.', 'Last chance to stop.', 'Fine. Go play.'],
-  ['Okay.', 'Okay, fine.', 'What do you want me to do?', 'Stop poking me, yaar.', 'Kya chahiye?', 'Bore toh main bhi ho raha hoon.', 'Arre bas.', 'Achha sun, ek idea hai.', 'Ek aur tap.', 'Jao, khelo.'],
-  ['Hmm. Okay.', 'Okay okay, fine.', 'Kya karun main?', 'Stop poking me.', 'Main button hoon, entertainer nahi.', 'Phir se?', 'Koi kaam nahi hai kya?', 'Okay, you’ve earned something.', 'Almost there.', 'Lo, khelo.'],
+  ['Okay.', 'Okay, fine.', 'What do you want me to do?', 'Stop poking me.', 'What do you need?', 'I’m bored too, you know.', 'Enough already.', 'Okay, listen. I have an idea.', 'One more tap.', 'Go play.'],
+  ['Hmm. Okay.', 'Okay okay, fine.', 'What can I do?', 'Stop poking me.', 'I’m a button, not an entertainer.', 'Again?', 'Don’t you have work?', 'Okay, you’ve earned something.', 'Almost there.', 'Here. Go play.'],
   ['Okay.', 'Fine. Fine.', 'What can I even do?', 'Ouch. Stop poking me.', 'That tickles.', 'Okay, now it hurts.', 'I’m calling the SPC.', 'Just kidding. Mostly.', 'One more…', 'You win. Go play.'],
   ['Noted.', 'Okay, fine, noted.', 'What can I do about it?', 'Stop poking me.', 'I said stop.', 'Do you poke everything like this?', 'Respect.', 'I admire the commitment.', 'Fine, fine, fine.', 'Told you. Have fun.'],
-  ['Okay.', 'Achha, fine.', 'Toh main kya karun?', 'Ungli mat karo.', 'Seriously.', 'Mummy ko bataunga.', 'Theek hai, theek hai.', 'Ruko, kuch laata hoon.', 'Bas, ek aur.', 'Lo, khelo.'],
+  ['Okay.', 'Fine, okay.', 'So what do I do?', 'Hands off.', 'Seriously.', 'I’m telling Ronny.', 'Okay, okay.', 'Wait, I’ll get something.', 'Just one more.', 'There. Go play.'],
   ['Okay.', 'Okay, fine.', 'What can I do? I’m a button.', 'You’re poking a button. Stop.', 'Buttons have feelings.', 'This button is filing a complaint.', 'Complaint rejected. Fine.', 'The button is thinking…', 'The button has an idea.', 'The button gives up. Go.'],
-  ['Same.', 'Okay, fine.', 'Ab main kya karun?', 'Stop poking me.', 'Ruko zara, sabar karo.', 'Itna bore?', 'Class ke baad aana.', 'Achha, chalo.', 'Ek last.', 'Chalo, enjoy.'],
+  ['Same.', 'Okay, fine.', 'Now what?', 'Stop poking me.', 'Patience, please.', 'That bored?', 'Come back after class.', 'Okay, fine.', 'Last one.', 'Go on, enjoy.'],
   ['Okay.', 'Okay, fine. You win.', 'What can I do? Dance?', 'Stop poking.', 'Last warning.', 'Okay, second last warning.', 'Warnings aren’t working.', 'New plan.', 'Ready?', 'Warning ignored. Go play.'],
-  ['Okay.', 'Theek hai, fine.', 'Bolo, kya karun?', 'Okay okay, stop poking me.', 'Attendance toh lagwa lo pehle.', 'Still here?', 'Bore hona bhi ek talent hai.', 'Fine, I’ll help.', 'Ek aur tap.', 'Go be un-bored.']
+  ['Okay.', 'Fine, okay.', 'Tell me, what do I do?', 'Okay okay, stop poking me.', 'Go mark your attendance first.', 'Still here?', 'Being bored is a talent.', 'Fine, I’ll help.', 'One more tap.', 'Go be un-bored.']
 ];
+// The same ten beats in Hindi and in the batch's home languages, written the way people text
+// (romanised). Line k means the same as line k of the English scripts.
+var BORED_LANG = {
+  hi: ['Theek hai.', 'Achha, theek hai.', 'Main kya karun?', 'Ungli mat karo.', 'Seriously bol raha hoon.', 'Abhi bhi?', 'Wah, kya dedication hai.', 'Ek aur, phir main haar maan lunga.', 'Aakhri mauka.', 'Jao, khelo.'],
+  mr: ['Bara.', 'Bara, theek aahe.', 'Mi kay karu?', 'Bot laau nakos.', 'Khara sangtoy.', 'Ajun?', 'Kay dedication aahe!', 'Ajun ek, mag mi haarlo.', 'Shevtcha chance.', 'Ja, khel.'],
+  gu: ['Saru.', 'Saru, chalo.', 'Hu shu karu?', 'Aangli na kar.', 'Sachu kahu chu.', 'Haju pan?', 'Shu dedication che!', 'Ek vaar vadhu, pachhi hu haari jaish.', 'Chhelli taq.', 'Ja, rami le.'],
+  bn: ['Accha.', 'Accha, thik ache.', 'Ami ki korbo?', 'Khocha diyo na.', 'Shotti bolchi.', 'Ekhono?', 'Ki dedication!', 'Arekbar, tarpor ami haar manbo.', 'Shesh chance.', 'Ja, khel giye.'],
+  ta: ['Sari.', 'Sari, okay.', 'Naan enna panna?', 'Kuththaadhe.', 'Seriousa solren.', 'Innuma?', 'Enna dedication!', 'Innum onnu, apram naan thothutten.', 'Last chance.', 'Po, vilayaadu.'],
+  ml: ['Sheri.', 'Sheri, okay.', 'Njan enthu cheyyana?', 'Kuthalle.', 'Seriously parayuva.', 'Ippozhum?', 'Entha dedication!', 'Onnu koodi, pinne njan thottu.', 'Last chance aanu.', 'Po, kalikku.'],
+  te: ['Sare.', 'Sare, okay.', 'Nenu emi cheyyali?', 'Podavaku.', 'Nijam cheptunna.', 'Inkaa?', 'Emi dedication!', 'Inkokati, tarvata nenu odipoyanu.', 'Last chance.', 'Velli aadukko.'],
+  kn: ['Sari.', 'Sari, okay.', 'Naanu enu madli?', 'Chuchbeda.', 'Nija heltidini.', 'Innu?', 'Entha dedication!', 'Innond sala, aamele naanu sotte.', 'Last chance.', 'Hogi aatadu.'],
+  or: ['Thik achhi.', 'Achha, thik achhi.', 'Mu kana karibi?', 'Khunchani na.', 'Sata kahuchi.', 'Ebe bi?', 'Kana dedication!', 'Au thare, tapare mu haridebi.', 'Sesha chance.', 'Ja, khela.'],
+  as: ['Bhal.', 'Bhal, thik ase.', 'Moi ki koru?', 'Khusiba nalage.', 'Hosakoi kowa.', 'Ejiyao?', 'Ki dedication!', 'Aru ebar, tarpasot moi harim.', 'Xekh chance.', 'Jua, khela.'],
+  pa: ['Theek aa.', 'Changa, theek aa.', 'Main ki karaan?', 'Ungli na kar.', 'Sach keh reha haan.', 'Hun vi?', 'Ki dedication aa!', 'Ik vaar hor, fer main haar gaya.', 'Aakhri mauka.', 'Ja, khed.']
+};
+// Each streak is 60% English, 20% Hindi and 20% the student's home language: the first tap is
+// always English, then 2 of the other 9 taps go Hindi and 2 go native, at random. No home language
+// on record (or it's Hindi) means those 2 are Hindi too.
+// Roll -> native-language code for "I'm bored" only; Hindi is the default, so Hindi-belt rolls are left out. No states stored (AGENTS.md §7).
+var BORED_LANG_BY_ROLL = {"074":"mr","80012501355":"ta","9328038608":"gu","H001":"bn","H005":"bn","H006":"kn","H008":"ml","H009":"te","H015":"bn","H016":"mr","H018":"mr","H021":"ml","H022":"te","H023":"or","H024":"as","H027":"mr","H028":"bn","H029":"ta","H030":"bn","H033":"bn","H034":"bn","H035":"gu","H037":"bn","H039":"mr","H042":"mr","H044":"bn","H045":"bn","H049":"or","H050":"bn","H051":"or","H052":"gu","H053":"bn","H054":"as","H055":"bn","H058":"mr","H061":"te","H062":"ta","H063":"ml","H064":"ml","H072":"ml","H076":"bn","H080":"gu","H081":"ml","H084":"gu","H085":"mr","H086":"mr","H088":"gu","H092":"te","H093":"mr","H095":"kn","H096":"ml","H102":"ta","H103":"te","H105":"mr","H106":"bn","H113":"gu","H116":"as","H117":"ta","H120":"bn","H125":"ml","H128":"gu","H130":"bn","H132":"mr","H135":"pa","H136":"or","H139":"bn","H141":"mr","H142":"gu","H144":"or","H145":"mr","H146":"gu","H150":"kn","H153":"mr","H155":"or","H157":"pa","H161":"ta","H164":"ta","H165":"mr","H167":"ta","H168":"gu","H170":"ta","H171":"mr","H172":"mr"};
+function boredNative() { var r = selectedStudent && selectedStudent.roll; return (r && BORED_LANG_BY_ROLL[r]) || 'hi'; }
+function boredPlan() {
+  var plan = ['en', 'en', 'en', 'en', 'en', 'en', 'en', 'en', 'en', 'en'], slots = [1, 2, 3, 4, 5, 6, 7, 8, 9], nat = boredNative();
+  for (var k = slots.length - 1; k > 0; k--) { var x = Math.floor(Math.random() * (k + 1)), t = slots[k]; slots[k] = slots[x]; slots[x] = t; }
+  plan[slots[0]] = plan[slots[1]] = 'hi';
+  plan[slots[2]] = plan[slots[3]] = BORED_LANG[nat] ? nat : 'hi';
+  return plan;
+}
+var boredPlanNow = null;
+function boredLine(i) { var l = boredPlanNow ? boredPlanNow[i] : 'en'; return l === 'en' ? boredScript[i] : BORED_LANG[l][i]; }
 var boredScript = null;
 function boredPickScript() {
   var last = -1;
@@ -3899,12 +3931,12 @@ function onBored() {
   var now = Date.now();
   if (now - boredLast > 2500) boredN = 0;
   boredLast = now; boredN++;
-  if (boredN === 1 || !boredScript) boredScript = boredPickScript();
+  if (boredN === 1 || !boredScript) { boredScript = boredPickScript(); boredPlanNow = boredPlan(); }
   var tx = document.getElementById('boredTx');
   clearTimeout(boredReset);
   if (boredN >= 10) {
     boredN = 0;
-    tx.textContent = boredScript[9];
+    tx.textContent = boredLine(9);
     trackAnalytics('', '', 'bored:10', 'easter_egg');
     // Open inside the tap itself, or popup blockers stop it; same tab if a new one is refused.
     var w = window.open(BORED_URL, '_blank');
@@ -3912,7 +3944,7 @@ function onBored() {
     boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; closeOverflow(); }, 1200);
     return;
   }
-  tx.textContent = boredScript[boredN - 1];
+  tx.textContent = boredLine(boredN - 1);
   tx.classList.remove('bored-pop'); void tx.offsetWidth; tx.classList.add('bored-pop');
   boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; }, 2500);
 }
