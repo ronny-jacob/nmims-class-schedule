@@ -922,6 +922,8 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .top-title{flex:1;min-width:0;font:var(--md-sys-typescale-title-large);color:var(--md-sys-color-on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-actions{display:flex;align-items:center;gap:0}
 @media (min-width:600px){.top-bar{margin:0 -24px;padding-left:24px;padding-right:12px}}
+/* Laptop: the bar lines up with the nav rail, whose first item sits 44px down, so the greeting isn't pressed against the top */
+@media (min-width:840px){.top-bar{min-height:calc(96px + env(safe-area-inset-top));padding-top:calc(34px + env(safe-area-inset-top))}}
 .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-on-surface-variant);cursor:pointer;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
 @media(hover:hover){.icon-btn:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 8%,transparent)}}
 .icon-btn:active,.icon-btn[aria-expanded="true"]{background:color-mix(in srgb,var(--md-sys-color-on-surface-variant) 10%,transparent)}
