@@ -73,26 +73,26 @@ function doGet(e) {
 
   // Page open events
   if (evt === 'pageview' || name === '__page_view__') {
-    logActivity_(sid, did, ts, 'pageview', '', '', '', ua, ref);
+    logActivity_(sid, did, ts, 'pageview', name, roll, extra, ua, ref);
     return ContentService.createTextOutput('ok');
   }
 
   // Button-click easter egg events
   if (evt === 'click' || name === '__do_not_click__') {
-    logActivity_(sid, did, ts, 'click', '', '', extra, ua, ref);
+    logActivity_(sid, did, ts, 'click', name, roll, extra, ua, ref);
     return ContentService.createTextOutput('ok');
   }
 
   // Name search events
   if (evt === 'search') {
-    logActivity_(sid, did, ts, 'search', '', '', extra, ua, ref);
+    logActivity_(sid, did, ts, 'search', name, roll, extra, ua, ref);
     return ContentService.createTextOutput('ok');
   }
 
   // PWA install events
   if (evt === 'install' || evt === 'installed' || evt === 'install_dismissed' ||
       evt === 'install_guide' || evt === 'installed_open') {
-    logActivity_(sid, did, ts, evt, '', '', extra, ua, ref);
+    logActivity_(sid, did, ts, evt, name, roll, extra, ua, ref);
     return ContentService.createTextOutput('ok');
   }
 
