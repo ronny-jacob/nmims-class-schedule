@@ -982,6 +982,8 @@ body.profile-open .id-chips{margin:0!important;width:auto!important;padding:0!im
 #panel-home[data-fit="1"] .un-meal .un-go{margin-top:auto}
 #panel-home[data-fit="1"] .today-search{margin-top:auto}
 #reviewWall.rw-off{display:none}
+/* While fitted, every quote takes the same 3 lines, so rotating quotes never move the layout. */
+#panel-home[data-fit="1"] .rw-q blockquote{height:72px}
 /* Portals on one row on phones: short labels, full names for screen readers (aria-label). */
 .ac-short{display:none}
 @media (max-width:599px){.today-actions .ac-long{display:none}.today-actions .ac-short{display:inline}}
@@ -4420,10 +4422,25 @@ function renderUpNext() {
    then fit is abandoned and the page scrolls. The review wall shows only if it fits without
    squeezing the meal card. */
 var TODAY_FIT_MQ = window.matchMedia ? window.matchMedia('(max-width:599px)') : null;
+// The smallest viewport height (browser bars showing), so the address bar sliding in and out on
+// scroll never changes the layout. Installed app: same as innerHeight.
+var TODAY_VH_PROBE = null;
+function todayStableVH() {
+  if (!TODAY_VH_PROBE && window.CSS && CSS.supports && CSS.supports('height', '100svh')) {
+    TODAY_VH_PROBE = document.createElement('div');
+    TODAY_VH_PROBE.setAttribute('aria-hidden', 'true');
+    TODAY_VH_PROBE.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(TODAY_VH_PROBE);
+  }
+  return TODAY_VH_PROBE ? TODAY_VH_PROBE.offsetHeight : window.innerHeight;
+}
 function todayDocTop(el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
 function layoutToday() {
   var P = document.getElementById('panel-home'), box = document.getElementById('todayFit');
   if (!P || !box) return;
+  // Hidden (another tab, no swipe peek): keep the last fit as it is. It can't be measured while
+  // hidden, and tearing it down would make a swipe back to Today show the old layout, then jump.
+  if (!P.classList.contains('active') && !P.classList.contains('pg-peek')) return;
   var foot = P.querySelector('.today-foot'), wall = document.getElementById('reviewWall');
   var meal = P.querySelector('.upnext > .un-meal'), menu = meal ? meal.querySelector('.un-menu') : null;
   box.style.height = '';
@@ -4431,14 +4448,17 @@ function layoutToday() {
   if (wall) wall.classList.remove('rw-off');
   if (menu) { menu.classList.remove('clip'); menu.style.maxHeight = ''; }
   var nav = document.getElementById('mainNav');
-  if (!(TODAY_FIT_MQ && TODAY_FIT_MQ.matches && window.innerHeight >= 600 && P.classList.contains('active') && nav)) {
+  var vh = todayStableVH();
+  if (!(TODAY_FIT_MQ && TODAY_FIT_MQ.matches && vh >= 600 && nav)) {
     P.setAttribute('data-fit', '0');
     return;
   }
   P.setAttribute('data-fit', '1');   // measure natural sizes with the fit styling, box height auto
   var GAP = 16;
-  // offsetTop ignores the panel's enter animation (a transform), so this is right mid-animation too.
-  var avail = window.innerHeight - nav.offsetHeight - todayDocTop(box) - GAP;
+  // Where the box sits in the page: main's top plus the box's place inside the panel. The two rects
+  // share the panel's transforms (enter animation, swipe peek), so their difference is pure layout.
+  var boxTop = todayDocTop(document.getElementById('main')) + (box.getBoundingClientRect().top - P.getBoundingClientRect().top);
+  var avail = vh - nav.offsetHeight - boxTop - GAP;
   var wallH = wall && wall.offsetHeight ? wall.offsetHeight + GAP : 0;
   var natural = box.offsetHeight - wallH;
   var mealNat = meal ? meal.offsetHeight : 0, mealFloor = 0;
@@ -4461,9 +4481,14 @@ function layoutToday() {
   }
 }
 (function () {
-  var raf = 0;
+  var raf = 0, lastW = window.innerWidth, lastH = window.innerHeight;
   function later() { cancelAnimationFrame(raf); raf = requestAnimationFrame(layoutToday); }
-  window.addEventListener('resize', later);
+  // Ignore height-only changes under 150px: browser bars and the on-screen keyboard.
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < 150) return;
+    lastW = w; lastH = h; later();
+  });
   window.addEventListener('orientationchange', later);
   if (TODAY_FIT_MQ && TODAY_FIT_MQ.addEventListener) TODAY_FIT_MQ.addEventListener('change', later);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
@@ -5354,6 +5379,7 @@ function bindTabSwipe() {
     try { renderTabContent(TAB_ORDER[j]); } catch (er) {}
     g.peek.style.setProperty('--pg-top', (g.cur.offsetTop + window.scrollY - saved) + 'px');
     g.peek.classList.add('pg-peek');
+    if (g.peek.id === 'panel-home') layoutToday();
   }
   function markNav(id) {
     // Instant feedback: highlight the destination and retitle as soon as the swipe commits.
@@ -5849,10 +5875,10 @@ function renderReviewWall() {
   var c = cachedReviews(), list = c ? c.reviews.filter(function(r) { return r && r.text; }) : [];
   if (list.length < REVIEW_MIN) { el.innerHTML = ''; layoutToday(); return; }
   rwItems = shuffled(list); rwIdx = 0;
-  setTimeout(layoutToday, 0);
   el.innerHTML = '<button type="button" class="rw-q" onclick="trackAnalytics(\'\',\'\',\'\',\'wall_next\');rwNext()" aria-label="What classmates say about this app. Tap for another."><figure style="margin:0"><blockquote></blockquote><figcaption></figcaption></figure></button>';
   if (!loveState().reviewed) el.insertAdjacentHTML('beforeend', '<button type="button" class="text-btn rw-add" onclick="openReview(\'wall\')">Add yours</button>');
   rwShow(0);
+  layoutToday();
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) rwTimer = setInterval(function() { if (!document.hidden) rwNext(); }, 8000);
 }
