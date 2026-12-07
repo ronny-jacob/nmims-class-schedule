@@ -526,6 +526,23 @@ def parse_timetable(filepath):
                         existing = e
                         break
                 if not existing:
+                    # The same class written twice in one row: once in a
+                    # headed column and again in a header-less column with
+                    # its own time (e.g. Sat 'SM' at 7:35-9:05 and again
+                    # '7:35pm to 9:00pm'). Overlapping windows for the same
+                    # subject, professor and room are one class; keep the
+                    # first, which is the headed (authoritative) column.
+                    win = _slot_window(entry["time"])
+                    for e in timetable:
+                        if (e["day"] == entry["day"]
+                                and e["subject"] == entry["subject"]
+                                and e["professor"] == entry["professor"]
+                                and e["room"] == entry["room"]):
+                            ew = _slot_window(e["time"])
+                            if win and ew and win[0] < ew[1] and ew[0] < win[1]:
+                                existing = e
+                                break
+                if not existing:
                     timetable.append(entry)
 
     return timetable
