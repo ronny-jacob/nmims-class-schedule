@@ -968,6 +968,21 @@ body.profile-open .id-chips{margin:0!important;width:auto!important;padding:0!im
 }
 /* Today */
 .today-actions{display:flex;flex-wrap:wrap;gap:8px}
+/* Today fits one phone screen (AGENTS.md §3): layoutToday() sets data-fit and the box height.
+   Off (desktop, tablet, short or landscape phones): the wrapper is invisible to layout. */
+.today-fit{display:contents}
+#panel-home[data-fit="1"] .today-fit{display:flex;flex-direction:column;gap:16px;min-height:0}
+#panel-home[data-fit="1"] .upnext{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+#panel-home[data-fit="1"] .upnext>*{flex:none}
+#panel-home[data-fit="1"] .upnext>.un-tile:not(.un-meal){padding:16px 20px 20px}
+#panel-home[data-fit="1"] .un-stack>.un-tile{padding-top:16px;padding-left:20px;padding-right:20px}
+#panel-home[data-fit="1"] .upnext>.un-meal{flex:1 1 auto;min-height:0}
+#panel-home[data-fit="1"] .un-meal .un-menu{display:block;-webkit-line-clamp:unset;flex:1 1 auto;min-height:24px;overflow:hidden}
+#panel-home[data-fit="1"] .un-meal .un-menu.clip{-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+#panel-home[data-fit="1"] .un-meal .un-go{margin-top:auto}
+#panel-home[data-fit="1"] .today-search{margin-top:auto}
+#reviewWall.rw-off{display:none}
+.wrap:has(#panel-home.active[data-fit="1"]){padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .today-search{display:flex;align-items:center;gap:16px;width:100%;height:56px;padding:0 20px;border:none;border-radius:var(--md-sys-shape-corner-full);background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-large);text-align:left;cursor:pointer}
 body:not(.has-student) .today-search{display:none}
 .today-search .msi{width:24px;height:24px;flex:none;color:var(--md-sys-color-on-surface)}
@@ -1312,6 +1327,7 @@ button.tb,button.rn{height:32px}
   <main id="main" tabindex="-1">
   <div id="panel-home" class="panel active">
     <h2 class="sr-only">Today</h2>
+    <div class="today-fit" id="todayFit">
     <section id="upNext" class="upnext" aria-label="Up next" aria-live="polite"></section>
     <button type="button" class="today-search" onclick="openFriendTimetable()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z"/></svg><span>Search a friend&rsquo;s timetable</span></button>
     <div class="today-actions" role="group" aria-label="Portals">
@@ -1321,6 +1337,7 @@ button.tb,button.rn{height:32px}
       <button type="button" class="assist-chip" id="todayExam" hidden onclick="goExams()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm130 210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h340q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Zm0 180q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h219q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Z"/></svg>Exam timetable</button>
     </div>
     <section id="reviewWall" class="rw" aria-label="Wall of love"></section>
+    </div>
     <div class="today-foot"><div class="tf-love"><button type="button" class="love-link" onclick="openLove('footer')"><span class="sr-only">Buy me a chai</span><span class="px-title sm" aria-hidden="true"><svg class="px-word" viewBox="0 0 15 5" width="30" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 10 5" width="20" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 4 5" width="8" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/></svg><svg class="px-word" viewBox="0 0 18 5" width="36" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/></svg></span><svg class="love-px-cup mini" viewBox="0 0 8 8" width="16" height="16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect class="px-steam" x="1" y="0" width="1" height="1"/><rect class="px-steam" x="3" y="0" width="1" height="1"/><rect class="px-chai" x="1" y="3" width="4" height="3"/><rect x="0" y="2" width="6" height="1"/><rect x="0" y="3" width="1" height="3"/><rect x="5" y="3" width="1" height="3"/><rect x="1" y="6" width="4" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect class="px-dim" x="0" y="7" width="7" height="1"/></svg></button></div></div>
   </div>
   <div id="panel-food" class="panel">
@@ -2950,6 +2967,7 @@ function renderExams() {
   var card = document.getElementById('examCard');
   if (card) card.style.display = EXAMS && EXAMS.length ? '' : 'none';
   var te = document.getElementById('todayExam'); if (te) te.hidden = !(EXAMS && EXAMS.length);
+  layoutToday();
   if (!EXAMS || !EXAMS.length) return;
   var mine = examTab === 'mine';
   var days = mine ? examMineOnly() : EXAMS;
@@ -4389,8 +4407,63 @@ function renderUpNext() {
   if (!el || !window.DATA) return;
   try { el.innerHTML = upNextClassHtml() + upNextMealHtml(); }
   catch (err) { el.innerHTML = ''; }
+  layoutToday();
   if (!el.classList.contains('ready')) setTimeout(function(){ el.classList.add('ready'); }, 700);
 }
+/* ── Today fits one phone screen (AGENTS.md §3, decision log Dec 2026) ──
+   Phones only (<600px wide, >=600px tall). The class card keeps its size; the meal card takes the
+   spare room. When room runs short: the meal menu shrinks to one line, then chai drops below the fold,
+   then fit is abandoned and the page scrolls. The review wall shows only if it fits without
+   squeezing the meal card. */
+var TODAY_FIT_MQ = window.matchMedia ? window.matchMedia('(max-width:599px)') : null;
+function todayDocTop(el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
+function layoutToday() {
+  var P = document.getElementById('panel-home'), box = document.getElementById('todayFit');
+  if (!P || !box) return;
+  var foot = P.querySelector('.today-foot'), wall = document.getElementById('reviewWall');
+  var meal = P.querySelector('.upnext > .un-meal'), menu = meal ? meal.querySelector('.un-menu') : null;
+  box.style.height = '';
+  P.classList.remove('chai-out');
+  if (wall) wall.classList.remove('rw-off');
+  if (menu) { menu.classList.remove('clip'); menu.style.maxHeight = ''; }
+  var nav = document.getElementById('mainNav');
+  if (!(TODAY_FIT_MQ && TODAY_FIT_MQ.matches && window.innerHeight >= 600 && P.classList.contains('active') && nav)) {
+    P.setAttribute('data-fit', '0');
+    return;
+  }
+  P.setAttribute('data-fit', '1');   // measure natural sizes with the fit styling, box height auto
+  var GAP = 16;
+  // offsetTop ignores the panel's enter animation (a transform), so this is right mid-animation too.
+  var avail = window.innerHeight - nav.offsetHeight - todayDocTop(box) - GAP;
+  var wallH = wall && wall.offsetHeight ? wall.offsetHeight + GAP : 0;
+  var natural = box.offsetHeight - wallH;
+  var mealNat = meal ? meal.offsetHeight : 0, mealFloor = 0;
+  if (meal && menu) {
+    var lh = parseFloat(getComputedStyle(menu).lineHeight) || 24;
+    mealFloor = mealNat - menu.offsetHeight + Math.min(menu.offsetHeight, lh);
+  } else mealFloor = mealNat;
+  var floor = natural - mealNat + mealFloor;
+  var chaiH = foot ? foot.offsetHeight + GAP : 0, h;
+  if (floor + chaiH <= avail) h = avail - chaiH;
+  else if (floor <= avail) { h = avail; P.classList.add('chai-out'); }
+  else { P.setAttribute('data-fit', '0'); return; }
+  if (wallH && natural + wallH > h) wall.classList.add('rw-off');
+  box.style.height = h + 'px';
+  if (menu && menu.scrollHeight > menu.clientHeight + 1) {
+    // Whole lines only, so the fade covers a full last line instead of slicing one in half.
+    var line = parseFloat(getComputedStyle(menu).lineHeight) || 24;
+    menu.style.maxHeight = Math.max(1, Math.floor(menu.clientHeight / line)) * line + 'px';
+    menu.classList.add('clip');
+  }
+}
+(function () {
+  var raf = 0;
+  function later() { cancelAnimationFrame(raf); raf = requestAnimationFrame(layoutToday); }
+  window.addEventListener('resize', later);
+  window.addEventListener('orientationchange', later);
+  if (TODAY_FIT_MQ && TODAY_FIT_MQ.addEventListener) TODAY_FIT_MQ.addEventListener('change', later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+})();
 function goMainTab(id, forward) {
   if (forward) {
     document.body.setAttribute('data-nav', 'fwd');
@@ -4482,6 +4555,7 @@ window.addEventListener('DOMContentLoaded', function () {
 function showMainTab(id, btn) {
   var prevTab = document.body.getAttribute('data-tab');
   if (prevTab !== id && typeof sessTab === 'function') sessTab(id);
+  if (id === 'home') requestAnimationFrame(layoutToday);
   if (document.body.getAttribute('data-tab') !== id) trackAnalytics('', '', 'tab:' + id, 'view');
   var tabs = document.getElementById('mainNav').children;
   for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); tabs[i].removeAttribute('aria-current'); }
@@ -5143,6 +5217,7 @@ window.addEventListener('appinstalled', function() {
 function updateOfflineBanner() {
   var el = document.getElementById('offlineBanner');
   if (el) el.hidden = navigator.onLine !== false;
+  layoutToday();
 }
 window.addEventListener('online', updateOfflineBanner);
 window.addEventListener('offline', updateOfflineBanner);
@@ -5767,8 +5842,9 @@ function renderReviewWall() {
   if (!el) return;
   clearInterval(rwTimer);
   var c = cachedReviews(), list = c ? c.reviews.filter(function(r) { return r && r.text; }) : [];
-  if (list.length < REVIEW_MIN) { el.innerHTML = ''; return; }
+  if (list.length < REVIEW_MIN) { el.innerHTML = ''; layoutToday(); return; }
   rwItems = shuffled(list); rwIdx = 0;
+  setTimeout(layoutToday, 0);
   el.innerHTML = '<button type="button" class="rw-q" onclick="trackAnalytics(\'\',\'\',\'\',\'wall_next\');rwNext()" aria-label="What classmates say about this app. Tap for another."><figure style="margin:0"><blockquote></blockquote><figcaption></figcaption></figure></button>';
   if (!loveState().reviewed) el.insertAdjacentHTML('beforeend', '<button type="button" class="text-btn rw-add" onclick="openReview(\'wall\')">Add yours</button>');
   rwShow(0);
