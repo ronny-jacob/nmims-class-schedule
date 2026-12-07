@@ -1241,7 +1241,7 @@ button.tb,button.rn{height:32px}
   <div class="celeb-body">
     <div class="celeb-track" id="celebTrack"><div class="celeb-inner" id="celebInner"></div></div>
   </div>
-  <button type="button" class="celeb-x" onclick="dismissCelebration()" aria-label="Dismiss">&#215;</button>
+  <button type="button" class="celeb-x" onclick="trackAnalytics('','','','celebrate_dismiss');dismissCelebration()" aria-label="Dismiss">&#215;</button>
 </div>
 <div id="celebConfetti" class="celeb-confetti" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1326,10 +1326,10 @@ button.tb,button.rn{height:32px}
   <div id="panel-food" class="panel">
     <h2 class="sr-only">Food</h2>
     <div class="pill-group" id="foodRangeNav">
-      <button class="pill sm active" data-range="today" onclick="setFoodRange('today',this)">Today</button>
-      <button class="pill sm" data-range="tomorrow" onclick="setFoodRange('tomorrow',this)">Tomorrow</button>
-      <button class="pill sm" data-range="thisweek" onclick="setFoodRange('thisweek',this)">This week</button>
-      <button class="pill sm" data-range="nextweek" onclick="setFoodRange('nextweek',this)">Next week</button>
+      <button class="pill sm active" data-range="today" onclick="rangeTap('food','today');setFoodRange('today',this)">Today</button>
+      <button class="pill sm" data-range="tomorrow" onclick="rangeTap('food','tomorrow');setFoodRange('tomorrow',this)">Tomorrow</button>
+      <button class="pill sm" data-range="thisweek" onclick="rangeTap('food','thisweek');setFoodRange('thisweek',this)">This week</button>
+      <button class="pill sm" data-range="nextweek" onclick="rangeTap('food','nextweek');setFoodRange('nextweek',this)">Next week</button>
     </div>
     <div id="foodView"></div>
   </div>
@@ -1352,10 +1352,10 @@ button.tb,button.rn{height:32px}
     <div id="ttModeTimetable">
     <div class="tt-controls">
       <div class="pill-group" id="ttRangeNav">
-        <button class="pill sm active" data-range="today" onclick="setTimeRange('today',this)">Today</button>
-        <button class="pill sm" data-range="tomorrow" onclick="setTimeRange('tomorrow',this)">Tomorrow</button>
-        <button class="pill sm" data-range="week" onclick="setTimeRange('week',this)">This week</button>
-        <button class="pill sm" data-range="next" onclick="setTimeRange('next',this)">Next week</button>
+        <button class="pill sm active" data-range="today" onclick="rangeTap('tt','today');setTimeRange('today',this)">Today</button>
+        <button class="pill sm" data-range="tomorrow" onclick="rangeTap('tt','tomorrow');setTimeRange('tomorrow',this)">Tomorrow</button>
+        <button class="pill sm" data-range="week" onclick="rangeTap('tt','week');setTimeRange('week',this)">This week</button>
+        <button class="pill sm" data-range="next" onclick="rangeTap('tt','next');setTimeRange('next',this)">Next week</button>
       </div>
       
     </div>
@@ -1418,10 +1418,10 @@ button.tb,button.rn{height:32px}
         <div id="freeChips" class="free-chips"></div>
         <div class="free-pills">
           <div class="pill-group">
-            <button class="pill sm active" onclick="setFreeRange('today',this)">Today</button>
-            <button class="pill sm" onclick="setFreeRange('tomorrow',this)">Tomorrow</button>
-            <button class="pill sm" onclick="setFreeRange('week',this)">This week</button>
-            <button class="pill sm" onclick="setFreeRange('next',this)">Next week</button>
+            <button class="pill sm active" onclick="rangeTap('free','today');setFreeRange('today',this)">Today</button>
+            <button class="pill sm" onclick="rangeTap('free','tomorrow');setFreeRange('tomorrow',this)">Tomorrow</button>
+            <button class="pill sm" onclick="rangeTap('free','week');setFreeRange('week',this)">This week</button>
+            <button class="pill sm" onclick="rangeTap('free','next');setFreeRange('next',this)">Next week</button>
           </div>
         </div>
         <div id="freeCount" class="tt-count"></div>
@@ -1498,7 +1498,7 @@ button.tb,button.rn{height:32px}
     <div class="pview" data-v="directory" hidden>
     <div class="card dir-card">
       <input id="dirSearch" class="si" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search name, roll or email&hellip;" aria-label="Search the directory" oninput="renderDirectory()">
-      <div class="dir-meta"><label class="dir-who"><span class="sr-only">Show</span><select id="dirWho" onchange="renderDirectory()"><option value="all">Everyone</option><option value="spc">SPCs</option></select></label><span id="dirCount" class="sr-only" aria-live="polite"></span><button type="button" class="text-btn" id="dirCopyAll" onclick="copyShownEmails()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg>Copy shown emails</button></div>
+      <div class="dir-meta"><label class="dir-who"><span class="sr-only">Show</span><select id="dirWho" onchange="trackAnalytics('','','who:'+this.value,'dir_filter');renderDirectory()"><option value="all">Everyone</option><option value="spc">SPCs</option></select></label><span id="dirCount" class="sr-only" aria-live="polite"></span><button type="button" class="text-btn" id="dirCopyAll" onclick="copyShownEmails()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg>Copy shown emails</button></div>
       <div id="dirList" class="dir-list" role="list"></div>
     </div>
     </div>
@@ -1709,6 +1709,13 @@ function trackAnalytics(name, roll, extra, evt) {
       }).catch(function(){});
       return;
     }
+    if ((evt === 'session_end' || evt === 'perf') && navigator.sendBeacon) {
+      var bd = new URLSearchParams();
+      bd.append('s', SESSION_ID); bd.append('d', DEVICE_ID); bd.append('name', name); bd.append('roll', roll);
+      bd.append('ts', ts); bd.append('ua', navigator.userAgent); bd.append('ref', document.referrer || '');
+      bd.append('extra', extra || ''); bd.append('evt', evt);
+      if (navigator.sendBeacon(ANALYTICS_URL, bd)) return;
+    }
     var params =
       '?s=' + encodeURIComponent(SESSION_ID) +
       '&d=' + encodeURIComponent(DEVICE_ID) +
@@ -1731,12 +1738,27 @@ function openContext_() {
   var age = '';
   try { var u = DATA.last_updated && DATA.last_updated.updated_at; if (u) age = Math.round((Date.now() - Date.parse(u)) / 3600000); } catch (e) {}
   return 'mode:' + (pwa ? 'pwa' : 'browser') + ';net:' + (navigator.onLine === false ? 'off' : 'on') +
-    ';hash:' + (location.hash || '-') + ';pf:' + pf + ';w:' + window.innerWidth + ';data_age_h:' + age;
+    ';hash:' + (location.hash || '-') + ';pf:' + pf + ';w:' + window.innerWidth + ';data_age_h:' + age + visitContext_();
+}
+// Retention without sheet formulas: loads and distinct days on this device, days since the last one,
+// and where the link came from (?src=whatsapp, or utm_source). Counted once per load.
+function visitContext_() {
+  var v = {};
+  try { v = JSON.parse(localStorage.getItem('tt_visit') || '{}') || {}; } catch (e) {}
+  var d = new Date(Date.now() + 330 * 60000), today = d.toISOString().slice(0, 10), gap = '';
+  if (v.last && v.last !== today) gap = Math.round((Date.parse(today) - Date.parse(v.last)) / 864e5);
+  else if (v.last) gap = 0;
+  v.n = (v.n || 0) + 1;
+  if (v.last !== today) { v.days = (v.days || 0) + 1; v.last = today; }
+  try { localStorage.setItem('tt_visit', JSON.stringify(v)); } catch (e) {}
+  var m = /[?&](?:src|utm_source)=([^&#]*)/.exec(location.search);
+  var src = m ? decodeURIComponent(m[1]).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20) : '';
+  return ';visit:' + v.n + ';day_n:' + v.days + ';gap_d:' + gap + (src ? ';src:' + src : '');
 }
 (function () {
-  var sent = false;
+  var sent = 0;
   function report(msg, where) {
-    if (sent) return; sent = true;
+    if (sent >= 3) return; sent++;
     trackAnalytics('', '', String(msg || '').slice(0, 120) + (where ? ' @' + where : ''), 'error');
   }
   window.addEventListener('error', function (e) { report(e.message, e.lineno ? 'L' + e.lineno : ''); });
@@ -1996,6 +2018,7 @@ function updateStudentClear() {
   if (btn) btn.classList.toggle('show', has);
 }
 function clearStudent() {
+  if (selectedStudent) trackAnalytics('', '', '', 'unselect');
   var input = document.getElementById('studentSelect');
   input.value = '';
   selectedStudent = null;
@@ -3159,6 +3182,7 @@ function closeFreeBusy() {
 }
 
 function onFreeCellTap(idx) {
+  trackAnalytics('', '', 'slot:' + idx + ';group:' + (typeof freeGroup !== 'undefined' ? freeGroup.length : ''), 'free_cell');
   showFreeBusy(idx);
 }
 
@@ -3755,6 +3779,7 @@ function toggleFacItem(id) {
     facRange = 'week';
     var fName = head ? head.querySelector('.fac-name').textContent : '';
     el.innerHTML = facDropHtml(fName);
+    trackAnalytics('', '', 'fac:' + fName, 'fac_open');
   } else {
     facOpenId = '';
     el.innerHTML = '';
@@ -3938,7 +3963,7 @@ function onBored() {
   if (boredN >= 10) {
     boredN = 0;
     tx.textContent = boredLine(9);
-    trackAnalytics('', '', 'bored:10', 'easter_egg');
+    trackAnalytics('', '', 'bored:10;lang:' + boredNative(), 'easter_egg');
     // Open inside the tap itself, or popup blockers stop it; same tab if a new one is refused.
     var w = window.open(BORED_URL, '_blank');
     if (w) { try { w.opener = null; } catch (e) {} } else { location.href = BORED_URL; return; }
@@ -3947,7 +3972,11 @@ function onBored() {
   }
   tx.textContent = boredLine(boredN - 1);
   tx.classList.remove('bored-pop'); void tx.offsetWidth; tx.classList.add('bored-pop');
-  boredReset = setTimeout(function () { tx.textContent = 'I\u2019m bored'; }, 2500);
+  boredReset = setTimeout(function () {
+    tx.textContent = 'I\u2019m bored';
+    trackAnalytics('', '', 'taps:' + boredN + ';lang:' + boredNative(), 'bored');
+    boredN = 0;
+  }, 2500);
 }
 function dismissDontClick(){
   var toast = document.getElementById('dontClickToast');
@@ -4245,7 +4274,7 @@ var UN_CHEV = '<svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focu
 function unGo(label) { return '<span class="un-go">' + label + UN_CHEV + '</span>'; }
 function upNextClassHtml() {
   if (!selectedStudent) {
-    return '<button type="button" class="un-tile un-pick" onclick="openProfile()">' +
+    return '<button type="button" class="un-tile un-pick" onclick="cardTap(\'pick\');openProfile()">' +
       '<span class="un-eyebrow">Up next</span>' +
       '<span class="un-title">See your next class</span>' +
       '<span class="un-meta">Choose your name once. Your classes, rooms and free time show up here.</span>' +
@@ -4269,7 +4298,7 @@ function upNextClassHtml() {
     var head = today && today.holiday ? he(today.holiday) : (today && today.items.length ? 'Done for today' : (today && today.unknown ? 'Timetable not out yet' : 'No classes today'));
     var sub = first ? 'Tomorrow starts at <b>' + he(normTimes(first.label)) + '</b> with ' + he(subjectName(first.entry.subject)) + (first.entry.room ? ' &middot; ' + he(first.entry.room) : '')
                     : (tmr && tmr.holiday ? 'Tomorrow: ' + he(tmr.holiday) : (tmr && tmr.unknown ? (today && today.unknown ? 'This week&rsquo;s timetable hasn&rsquo;t arrived. The latest one is for ' + lastWeekLabel_() + '.' : 'Tomorrow&rsquo;s timetable isn&rsquo;t out yet.') : 'No classes tomorrow.'));
-    var tile = '<button type="button" class="un-tile un-class un-free" onclick="goMainTab(\'tt\',true)">' +
+    var tile = '<button type="button" class="un-tile un-class un-free" onclick="cardTap(\'class_free\');goMainTab(\'tt\',true)">' +
       '<span class="un-eyebrow">' + (today && today.holiday ? 'Holiday' : 'Your classes') + '</span>' +
       '<span class="un-title">' + head + '</span>' +
       '<span class="un-meta">' + sub + '</span>' + unGo('All classes') + '</button>';
@@ -4293,7 +4322,7 @@ function upNextClassHtml() {
   var fac = en.professor ? '<span class="un-sep un-sep-fac" aria-hidden="true">&middot;</span><span class="un-fac">' + he(en.professor) + '</span>' : '';
   var after = cur ? next : later[0];
   var laterHtml = after ? '<span class="un-later">Then <b>' + he(after.label) + '</b> &middot; ' + he(subjectName(after.entry.subject)) + (after.entry.room ? ' &middot; ' + he(after.entry.room) : '') + '</span>' : '';
-  return '<button type="button" class="un-tile un-class" style="--h:' + h + '" onclick="goMainTab(\'tt\',true)">' +
+  return '<button type="button" class="un-tile un-class" style="--h:' + h + '" onclick="cardTap(\'class\');goMainTab(\'tt\',true)">' +
     '<span class="un-eyebrow">' + eyebrow + status + '</span>' +
     '<span class="un-title"><span class="un-code">' + he(dispCode(en.subject)) + '</span>' + he(subjectName(en.subject)) + '</span>' +
     '<span class="un-meta">' + meta.join('<span class="un-sep" aria-hidden="true">&middot;</span>') + fac + '</span>' +
@@ -4338,7 +4367,7 @@ function upNextMealHtml() {
   var when = state === 'now' ? '<span class="un-live">Serving now</span><span class="un-count">till ' + (w ? fmtMinutes(w[1]) : '') + '</span>'
            : (offset ? 'Tomorrow' : 'Next meal') + (w && !offset ? '<span class="un-count">in ' + fmtDuration(w[0] - istNowMinutes()) + '</span>' : '');
   var styl = (FM_MEAL_STYLE[pick.key] || {});
-  return '<button type="button" class="un-tile un-meal ' + (styl.label || '') + '" onclick="goMainTab(\'food\',true)">' +
+  return '<button type="button" class="un-tile un-meal ' + (styl.label || '') + '" onclick="cardTap(\'meal\');goMainTab(\'food\',true)">' +
     '<span class="un-eyebrow">' + when + '</span>' +
     '<span class="un-title"><span class="un-emoji" aria-hidden="true">' + (styl.emoji || '') + '</span>' + he(pick.label) + ' <span class="un-time">' + he(pick.time.replace(/\s*to\s*/i, '–')) + '</span></span>' +
     '<span class="un-menu">' + (text ? he(tidyMenu(text)) : 'Menu not listed') + '</span>' + unGo('Full menu') + '</button>';
@@ -4452,6 +4481,7 @@ window.addEventListener('DOMContentLoaded', function () {
 });
 function showMainTab(id, btn) {
   var prevTab = document.body.getAttribute('data-tab');
+  if (prevTab !== id && typeof sessTab === 'function') sessTab(id);
   if (document.body.getAttribute('data-tab') !== id) trackAnalytics('', '', 'tab:' + id, 'view');
   var tabs = document.getElementById('mainNav').children;
   for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); tabs[i].removeAttribute('aria-current'); }
@@ -4593,7 +4623,7 @@ function showTab(id,btn){
   btn.classList.add('active');at=id;
   if(id==='matrix')rMx();}
 function sFlt(v){sq=v;rSu();}
-function sSrt(v,btn){ss=v;
+function sSrt(v,btn){if(ss!==v)trackAnalytics('','','sort:'+v,'people_sort');ss=v;
   document.getElementById('srtTrim').classList.remove('active');
   document.getElementById('srtCnt').classList.remove('active');
   document.getElementById('srtNm').classList.remove('active');
@@ -5022,6 +5052,56 @@ attachSuggestionListeners();
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeSuggestion(); closeFreeBusy(); closeInstallGuide(); } });
 trackAnalytics('', '', openContext_(), 'pageview');
 
+/* ── Session time (AGENTS.md §9.2: session_end) ─────────────────────
+   One event each time the app leaves the screen: active seconds, seconds per tab, and taps on views. */
+var SESS = { on: Date.now(), tab: '', tabAt: Date.now(), t: {}, views: 0, sent: false };
+function sessTab(id) {
+  if (typeof SESS === 'undefined' || !SESS) return;
+  var now = Date.now();
+  if (!SESS.tab) SESS.tab = document.body.getAttribute('data-tab') || 'home';
+  if (SESS.tab && !document.hidden) SESS.t[SESS.tab] = (SESS.t[SESS.tab] || 0) + (now - SESS.tabAt);
+  if (SESS.tab && SESS.tab !== id) SESS.views++;
+  SESS.tab = id; SESS.tabAt = now;
+}
+function sessEnd() {
+  if (SESS.sent) return;
+  var now = Date.now(), secs = Math.round((now - SESS.on) / 1000);
+  sessTab(SESS.tab || document.body.getAttribute('data-tab') || 'home');
+  SESS.sent = true;
+  if (secs < 2 || secs > 4 * 3600) return;
+  var parts = [];
+  for (var k in SESS.t) if (SESS.t[k] >= 1000) parts.push(k + '=' + Math.round(SESS.t[k] / 1000));
+  trackAnalytics('', '', 'secs:' + secs + ';tabs:' + (parts.join(',') || '-') + ';switches:' + SESS.views, 'session_end');
+}
+function sessStart() {
+  SESS.on = Date.now(); SESS.tabAt = SESS.on; SESS.t = {}; SESS.views = 0; SESS.sent = false;
+  SESS.tab = document.body.getAttribute('data-tab') || 'home';
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden) sessEnd(); else sessStart(); });
+window.addEventListener('pagehide', sessEnd);
+
+/* ── Load performance (AGENTS.md §8, §9.2: perf), once per session ── */
+(function () {
+  var lcp = 0, done = false;
+  try { new PerformanceObserver(function (l) { var e = l.getEntries(); if (e.length) lcp = e[e.length - 1].startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
+  function send() {
+    if (done) return; done = true;
+    var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!n) return;
+    var r = function (x) { return Math.max(0, Math.round(x)); };
+    trackAnalytics('', '', 'ttfb:' + r(n.responseStart) + ';dcl:' + r(n.domContentLoadedEventEnd) + ';load:' + r(n.loadEventEnd) +
+      ';lcp:' + r(lcp) + ';sw:' + (navigator.serviceWorker && navigator.serviceWorker.controller ? 1 : 0) +
+      ';kb:' + Math.round((n.transferSize || 0) / 1024) + ';nav:' + (n.type || ''), 'perf');
+  }
+  window.addEventListener('load', function () { setTimeout(send, 4000); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) send(); });
+})();
+
+/* ── Small taps worth counting (AGENTS.md §9.2) ── */
+function cardTap(card) { trackAnalytics('', '', 'card:' + card, 'card_tap'); }
+function rangeTap(kind, range) { trackAnalytics('', '', 'range:' + range, kind + '_range'); }
+
+
 var installPrompt = null;
 var installDismissed = false;
 var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
@@ -5032,7 +5112,10 @@ function alreadyInstalled() {
 var installBtnTimer = null;
 function showInstallBtn() {
   var b = document.getElementById('instBtn');
-  if (b && !installDismissed && !alreadyInstalled()) b.style.display = 'flex';
+  if (b && !installDismissed && !alreadyInstalled()) {
+    b.style.display = 'flex';
+    if (!window.__instShown) { window.__instShown = 1; trackAnalytics('', '', '', 'install_prompt_shown'); }
+  }
   if (installBtnTimer) clearTimeout(installBtnTimer);
   installBtnTimer = setTimeout(hideInstallBtn, 10000);
 }
@@ -5475,6 +5558,7 @@ function openLove(source) {
   el.classList.remove('out');
   el.hidden = false;
   var st = loveState();
+  el.setAttribute('data-round', source === 'auto' ? (loveDue(st) || 'auto') : (source || 'link'));
   // Asked for the chai (menu, footer, a link): straight to the chai card.
   if (source !== 'auto' && source !== 'review' && source !== 'rate') { loveShowStep('pay'); loveTrack('love_open', source || 'link'); return; }
   // The one-time timed prompt, "Rate this app" in the menu (any time) and the 'review' source start with the hearts.
@@ -5501,6 +5585,8 @@ function closeLoveCard() {
   setTimeout(function() { el.hidden = true; el.classList.remove('out'); }, 230);
 }
 function dismissLove() {
+  var lv = document.getElementById('love'), vis = lv ? lv.querySelector('.love-step:not([hidden])') : null;
+  loveTrack('love_dismiss', 'step:' + (vis ? vis.getAttribute('data-step') : '-') + ';round:' + (lv && lv.getAttribute('data-round') || '-'));
   var st = loveState();
   if (!st.done) { st.done = 'dismissed'; saveLoveState(st); }
   closeLoveCard();
@@ -5676,7 +5762,7 @@ function renderReviewWall() {
   var c = cachedReviews(), list = c ? c.reviews.filter(function(r) { return r && r.text; }) : [];
   if (list.length < REVIEW_MIN) { el.innerHTML = ''; return; }
   rwItems = shuffled(list); rwIdx = 0;
-  el.innerHTML = '<button type="button" class="rw-q" onclick="rwNext()" aria-label="What classmates say about this app. Tap for another."><figure style="margin:0"><blockquote></blockquote><figcaption></figcaption></figure></button>';
+  el.innerHTML = '<button type="button" class="rw-q" onclick="trackAnalytics(\'\',\'\',\'\',\'wall_next\');rwNext()" aria-label="What classmates say about this app. Tap for another."><figure style="margin:0"><blockquote></blockquote><figcaption></figcaption></figure></button>';
   if (!loveState().reviewed) el.insertAdjacentHTML('beforeend', '<button type="button" class="text-btn rw-add" onclick="openReview(\'wall\')">Add yours</button>');
   rwShow(0);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5837,6 +5923,7 @@ function syncIdentity() {
   try { renderPlacedMetric(); initCountUp(); } catch (e) {}
 }
 function openProfile() {
+  trackAnalytics('', '', 'named:' + (selectedStudent ? 1 : 0), 'profile_open');
   closeOverflow();
   document.body.classList.add('profile-open', 'modal-open');
   document.body.classList.toggle('pf-search', !selectedStudent);
@@ -5873,6 +5960,7 @@ function toggleOverflow(e) {
     var inst = document.getElementById('menuInstall');
     if (inst) inst.hidden = alreadyInstalled();
     m.hidden = false;
+    trackAnalytics('', '', 'tab:' + (document.body.getAttribute('data-tab') || ''), 'menu_open');
     document.getElementById('overflowBtn').setAttribute('aria-expanded', 'true');
     var first = m.querySelector('.menu-item');
     if (first && (!e || e.detail === 0)) first.focus({ preventScroll: true });

@@ -33,14 +33,14 @@ You are acting as the product manager, designer and engineer of a Google app tea
 3. **Frame success** with Goals → Signals → Metrics (§9).
 4. **Explore at least two options**, always including "smaller" and "don't build it". Recommend one.
 5. **Run the second-order review (0.4).** This is where most product mistakes are caught.
-6. **Get approval, then build the smallest complete version**, with every state (§10) and the guide updated in the same commit.
+6. **Get approval, then build the smallest complete version**, with every state (§10), its tracking (§9.4) and the guide updated in the same commit.
 7. **Launch** by pushing to `main` (`GITHUB_FLOW.md`). Test locally or on a branch first.
 8. **Measure and prune.** Check the metric after real use. Improve it, or propose removing it (§9.3).
 
 ### 0.3 Product brief template
 Keep it to about 20–30 lines and fill in every heading. Write "none" rather than skipping one.
 1. **Problem and journey.** Who, in what moment, how often, and which CUJ (§3.2), or which new CUJ, with its success bar.
-2. **Success.** Goal → Signal → Metric, and the analytics event name(s) (§9). Include what would make us remove it.
+2. **Success.** Goal → Signal → Metric, and the analytics event name(s) (§9.4 decides which). Include what would make us remove it.
 3. **Options.** At least two, including smaller and "don't build". Recommend one and say why.
 4. **Scope.** What ships now, what comes later, and what we're deliberately not doing.
 5. **Placement.** The §3.1 rules applied in order, and what it pushes down or displaces.
@@ -64,6 +64,7 @@ Keep it to about 20–30 lines and fill in every heading. Write "none" rather th
 - **Consistency:** Is there already a pattern for this in the app or in M3? Use it rather than inventing one.
 - **Reversibility:** One-way door or two-way door (0.1 #12)?
 - **Opportunity cost:** Is there a more valuable thing to fix first (§13 open issues)?
+- **Tracking:** What would tell us this works, or that nobody uses it? Add that event now (§9.4), not later.
 
 ### 0.5 Proactive duties
 Even when a request is narrow, **flag anything you notice** that breaks these principles: privacy exposures, broken journeys, data errors, redundancy, inconsistency or performance regressions. Put it in one or two lines at the end of your reply, and add it to §13 if it isn't fixed now. Never fix something outside the request silently: raise it, recommend, and let the owner decide.
@@ -426,7 +427,7 @@ Design for a mid-range Android phone on patchy 4G, with data that costs money.
 
 | Budget | Target | Now |
 |---|---|---|
-| `index.html` transferred (gzip) | ≤ 120 KB | about 90 KB |
+| `index.html` transferred (gzip) | ≤ 120 KB | about 116 KB (Dec 2026: close to budget) |
 | Fonts | 1 file, ≤ 60 KB | 51 KB (Google Sans Flex, weight axis only) |
 | Third-party scripts / CSS / fonts | 0 | 0 |
 | Largest Contentful Paint (slow 4G, mid-range phone) | < 2.5 s | — measure in Chrome DevTools before big changes |
@@ -460,7 +461,20 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 
 | `evt` | When | `extra` |
 |---|---|---|
-| `pageview` | Every load | `mode:pwa\|browser;net:on\|off;hash:#tt;pf:android\|ios\|desktop;w:412;data_age_h:<hours since the timetable was updated>` |
+| `pageview` | Every load | `mode:pwa\|browser;net:on\|off;hash:#tt;pf:android\|ios\|desktop;w:412;data_age_h:<hours since the timetable was updated>;visit:<loads on this device>;day_n:<distinct days used>;gap_d:<days since last used, blank on first>;src:<?src= or utm_source, if any>` |
+| `session_end` | Each time the app leaves the screen (hidden, closed, switched away); sent with `sendBeacon` so it survives closing | `secs:<on-screen seconds>;tabs:home=40,tt=12;switches:<tab changes>`. Tabs under 1s are left out |
+| `perf` | Once per load, 4s after `load` (or when hidden first) | `ttfb;dcl;load;lcp` in ms, `sw:1\|0` (service worker served it), `kb` transferred, `nav:navigate\|reload\|back_forward` |
+| `card_tap` | A Today tile tapped | `card:class\|class_free\|meal\|pick`. The `view` that follows says where it went |
+| `food_range` / `tt_range` / `free_range` | Range pill tapped by the student (not the automatic reset to Today) | `range:today\|tomorrow\|thisweek\|nextweek…` |
+| `fac_open` | A faculty member expanded | `fac:<name>` |
+| `dir_filter` / `people_sort` | Directory Everyone/SPCs changed / subject chart sort changed | `who:all\|spc` / `sort:trim\|count\|name` |
+| `free_cell` | A slot tapped in the Free together grid | `slot:<index>;group:<friends in the group>` |
+| `profile_open` / `unselect` | The You sheet opened (tap or the app asking for a name) / name cleared | `named:1\|0` / — |
+| `menu_open` | ⋮ menu opened | `tab:<where>` |
+| `bored` / `easter_egg` | "I'm bored" streak ended before the game / reached the game on tap 10 | `taps:<n>;lang:<code>` / `bored:10;lang:<code>` |
+| `wall_next` | Student tapped the Wall of love for another review (not the 8s auto-rotate) | — |
+| `celebrate_dismiss` | Placement banner closed by hand (not the auto-hide) | — |
+| `install_prompt_shown` | Install button actually shown, once per session | — (with `install`/`installed`, gives the install rate) |
 | `view` | Switching destination, People tab or Classes view | `tab:home\|tt\|food\|faculty\|students`, `people:<tab>` or `classes:tt\|free` |
 | `select` | Student picks their name | `from:search\|recent\|free` |
 | `search` / `search_none` | Name search (after 0.9s) | `q:<text>;matches:<n>`. `search_none` means a student may be missing from the roster |
@@ -477,21 +491,46 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `fms_click`, `student_portal_click`, `attendance_click` | Portal chips | where it was tapped |
 | `install`, `installed`, `install_dismissed`, `install_guide`, `installed_open` | Install flow; `installed` fires once, from `appinstalled`; `installed_open` once per IST day | — |
 | `suggest_open`, `suggest_cancel*`, `suggest` | Feedback | `suggest` carries the submitted text |
-| `love_*`, `review` | Support/review flow | as before; `love_open_app` fires with `razorpay` when the Razorpay button is tapped |
+| `love_*`, `review` | Support/review flow | as before; `love_open_app` fires with `razorpay` when the Razorpay button is tapped. `love_open` carries the source (`auto`, `auto_follow`, `rate`, `menu`, `footer`, `wall`) |
+| `love_dismiss` | Hearts/review/chai card closed without finishing | `step:rate\|review\|pay\|meh;round:first\|follow\|rate\|menu…` (where the review drive loses people) |
 | `dont_click` | "Don't click" button | `quote#<n>;count:<n>` |
-| `error` | First uncaught error in a session | message and line |
+| `error` | Uncaught error or unhandled promise rejection, up to 3 per session | message and line |
 
 **Reading the sheet** (owner's weekly scorecard):
 - **Most active students:** count rows per `roll` for the last 7 days, e.g. `=QUERY(A:I,"select <roll>, count(<evt>) where <ts> > date '…' group by <roll> order by count(<evt>) desc")`.
 - **Friendship chart:** filter `evt = free`, take `roll` and the roll after `friend:` in `extra` as an edge, and count each pair. Paste the pair list into any network-graph tool, or a pivot table for a matrix.
 - **Adoption:** distinct `roll` (or `d`) per week compared with the roster size. **Retention:** share of last week's rolls seen again this week.
 - **What's used:** `view` rows by `extra`. **Search failures:** `search_none` rows. **Stale data:** `data_age_h` on `pageview` above ~168. **Errors:** `error` rows per day.
+- **Time spent:** sum `secs` from `session_end` per `roll` per week; median per visit. Split `tabs:` to see which destination holds attention.
+- **Return rate without joins:** `pageview` rows with `gap_d` 1–7 vs. above 7; `day_n` shows how many days each device has used the app.
+- **Review drive funnel:** `love_open` (`auto`, `auto_follow`) → `love_rating` → `review`; `love_dismiss` by `step` and `round` shows where people drop.
+- **Today as a launcher:** `card_tap` per `pageview`. **Food planning:** share of `food_range` that isn't `today`.
+- **Shared links:** `pageview` with `src:`. **Install rate:** `installed` ÷ `install_prompt_shown`.
+- **Speed:** median and 90th percentile `lcp` from `perf`, split by `sw` (cached vs. network). Budget in §8.
+- **Sheet size:** all of this is roughly 15–25 rows per active student per day. Archive the Activity Log each term (copy the sheet, clear rows) before it nears Sheets' limit.
 
 ### 9.3 Prune
 At the start of each term, check usage and data correctness:
 - Features with almost no use for a whole term are candidates for removal, which the owner decides.
 - Fix stale copy, dead links and wrong data.
 - Update this guide.
+
+### 9.4 Every change ships with its tracking (standing owner instruction, Dec 2026)
+Whenever anything new is added or changed (feature, control, screen, prompt, setting, flow), decide whether it should be tracked and **add the tracking in the same change, without being asked**. Don't wait for the owner to request it.
+
+1. **Ask what decision the data would drive.** Is it used? Does it work? Where do people drop out? Should it be removed (§9.3)? If no decision would change, don't track it.
+2. **Reuse before adding.** If an existing event fits, add a key to its `extra` (as `pageview` gained `visit`, `love_open` gained `auto_follow`). Add a new `evt` only for a new kind of action.
+3. **Follow the existing shape:**
+   - snake_case `evt`, named for the action (`fac_open`, `card_tap`, `<area>_range`);
+   - `extra` as `key:value;key:value`;
+   - call `trackAnalytics('', '', extra, evt)` so the student is filled in, and put other people in `extra` as `person:` / `friend:` (§9.2);
+   - user actions only: never on render, timers or programmatic calls. Put the call in the `onclick` or after a user-only check, as `rangeTap()` and `wall_next` do;
+   - one action, one event. A destination change already logs `view`, so log only the source (`card_tap`), not the destination again.
+4. **Funnels get every step.** For any multi-step flow, track the open (with its source), each step, completion, and where people close it (like `love_dismiss`).
+5. **Respect the limits:** no typed text except name search and what the student submits; no emails; no new kind of personal data without the owner's approval (§7); nothing noisy (scroll, hover, per-render). Keep the sheet's growth in mind.
+6. **Unknown `evt` values need no Apps Script change**: they land in the Activity Log. Only add a dedicated sheet in `google-apps-script/Code.gs` if the owner wants one.
+7. **Document it in the same commit:** a row in the §9.2 table, a scorecard line if it answers a new question, and a mention in the decision-log entry.
+8. **Verify** in the browser by stubbing `trackAnalytics` (it does nothing on localhost) and checking each event fires once, with the right `extra`.
 
 ---
 
@@ -511,6 +550,7 @@ At the start of each term, check usage and data correctness:
    - [ ] Every CUJ (§3.2) still meets its success bar, walked on a phone
    - [ ] Every state: first run, no name, empty, offline, long names and many items, seasonal (holiday, exams, empty next week)
    - [ ] Anything made redundant was removed or merged as agreed
+   - [ ] Tracking (§9.4): the change was considered for tracking; events added, verified and listed in §9.2 (or a one-line reason none were needed in the decision log)
    - [ ] Privacy (§7): no new personal data without approval; new analytics events carry no content or personal data
    - [ ] Performance (§8): `gzip -c index.html | wc -c` stays within budget; no third-party requests added
    - [ ] One-way doors (§0.1 #12) are approved and logged; the change can be undone by reverting one commit
@@ -590,7 +630,7 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | 3 | **Today shows only the current/next class and the one after** | CUJ 1 and 4: students want the rest of today at a glance | A compact "Later today" list under the hero |
 | 4 | **The timetable sender's email** sits in the page data (`last_updated.sender`) | Not needed; only the name is shown (§7) | Strip the address in `extract.py` |
 | 5 | **Earlier versions published all emails**, personal ones included, and they remain in git history and old deploys | Can't be fully undone; publishing is a one-way door | Owner to decide whether to rewrite history (disruptive) or accept it |
-| 6 | **Load metrics (LCP / INP / CLS) not yet measured** on a real mid-range phone | Performance budget in §8 is unverified | Measure once on the live site with Chrome DevTools throttling |
+| 6 | **Load metrics (LCP / INP / CLS) not yet measured** on a real mid-range phone | Performance budget in §8 is unverified | Measure once on the live site with Chrome DevTools throttling. Update Dec 2026: the `perf` event now reports real-phone LCP and load timings to the sheet; INP and CLS still unmeasured. |
 | 8 | **First run shows the portal chips twice** on Today (in the inline name search and in the portal row) | Redundancy (§0.1 #3) introduced when the portals moved to Today | Show the portal links only in the profile sheet once it's a sheet, and hide them inline |
 | 10 | **The hidden celebration "Dismiss" button is first in the tab order**, before "Skip to content" | Keyboard and screen-reader users hit an invisible control first | Make the banner `inert`/`hidden` while it isn't shown |
 | 14 | ~~Touch targets below 48dp~~ **Fixed (Dec 2026 M3 audit).** Every control now has a 48dp target | Segmented buttons, chips, text buttons, sheet buttons and icon buttons keep their M3 look (40/32dp) with an invisible 48dp hit area; chip rows use at least 16px of row gap so areas never overlap; the People roster chips are 40dp with 8px gaps | Keep it this way for new controls |
@@ -613,3 +653,4 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | "I'm bored" mixes in each person's native language (owner, Dec 2026). Each 10-tap streak: tap 1 always English, then 6 English / 2 Hindi / 2 native in shuffled slots; tap 10 still opens the game. Native language comes from the State column of the batch profile, which agreed with the group-details xlsx for 92 of 96 people in both and covers 144 of 145; the profile wins on the 4 differences. Only a per-roll language code is published (§7), not the state. Lines are romanised and in the same beats as the English script (okay → okay fine → what can I do → stop poking me …); a native speaker should check each language. The app's roll numbers are the correct ones (owner); where the profile uses a different roll for five people (Pratham Kamath, Chandrakant Narwani, Prerna Tekade, Tharani S S, Rohit Ranjan), they were matched by name and keyed by the app's roll. Don't change roster rolls to match other sheets. |
 | "Rate this app" back in the ⋮ menu (owner, Dec 2026). After the Today footer became just "Buy me a chai", the only way to rate was the one-time timed prompt. A menu item under Send feedback (star icon) now opens the same hearts card any time, as source `rate`; it doesn't mark the timed prompt as shown. 4–5 hearts still lead to the review step, 1–3 to feedback. |
 | Review drive: everyone sees the hearts, one follow-up (owner, Dec 2026). From 2026-12-07 (`LOVE_CAMPAIGN`) the timed prompt no longer waits for a per-device day count: everyone who hasn't reviewed gets it on their first visit, after the usual 15–40 s and never mid-class or mid-typing. Anyone who still hasn't left a review gets one follow-up 3 days later (`LOVE_FOLLOWUP_DAYS`): the hearts again if they closed it, straight to the review line if they gave 4–5 hearts. Never a third time. People who gave 1–3 hearts in the drive are sent to feedback and get no follow-up. Earlier prompt history is ignored, so people who already saw the old prompt are included; anyone who already reviewed is skipped. |
+| Tracking expanded, and tracking becomes automatic (owner, Dec 2026). Added: `session_end` (on-screen seconds and per-tab time, via `sendBeacon`), visit counters and `src` on `pageview`, `perf` (load timings), `love_dismiss` (review drive drop-off), `card_tap`, `food_range`/`tt_range`/`free_range`, `fac_open`, `dir_filter`, `people_sort`, `free_cell`, `profile_open`, `unselect`, `menu_open`, `bored` (+ language on `easter_egg`), `wall_next`, `celebrate_dismiss`, `install_prompt_shown`; `error` now captures up to 3 per session. No new kind of personal data, no typed text. Standing rule added as §9.4: every change decides its tracking and ships it in the same commit, unasked. |
