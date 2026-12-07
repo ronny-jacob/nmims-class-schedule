@@ -973,6 +973,7 @@ body.profile-open .id-chips{margin:0!important;width:auto!important;padding:0!im
 .today-fit{display:contents}
 #panel-home[data-fit="1"] .today-fit{display:flex;flex-direction:column;gap:16px;min-height:0}
 #panel-home[data-fit="1"] .upnext{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+#panel-home[data-fit="1"] .upnext:empty{display:none}
 #panel-home[data-fit="1"] .upnext>*{flex:none}
 #panel-home[data-fit="1"] .upnext>.un-tile:not(.un-meal){padding:16px 20px 20px}
 #panel-home[data-fit="1"] .un-stack>.un-tile{padding-top:16px;padding-left:20px;padding-right:20px}
@@ -1338,8 +1339,8 @@ button.tb,button.rn{height:32px}
     <div class="today-actions" role="group" aria-label="Portals">
       <a href="https://sdc-sppap1.svkm.ac.in:50001/irj/portal" target="_blank" rel="noopener noreferrer" class="assist-chip" aria-label="Check attendance" onclick="trackPortalClick('attendance','today')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M132-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h696q24 0 42 18t18 42v600q0 24-18 42t-42 18H132Zm0-60h696v-600H132v600Zm228-100q17 0 28.5-11.5T400-320q0-17-11.5-28.5T360-360H240q-17 0-28.5 11.5T200-320q0 17 11.5 28.5T240-280h120Zm222-193-29-29q-12-12-28-11.5T497-501q-11 12-11.5 28t11.5 28l64 64q9 9 21 9t21-9l149-149q12-12 12-28t-12-28q-12-12-28.5-12T695-586L582-473Zm-222 33q17 0 28.5-11.5T400-480q0-17-11.5-28.5T360-520H240q-17 0-28.5 11.5T200-480q0 17 11.5 28.5T240-440h120Zm0-160q17 0 28.5-11.5T400-640q0-17-11.5-28.5T360-680H240q-17 0-28.5 11.5T200-640q0 17 11.5 28.5T240-600h120ZM132-180v-600 600Z"/></svg><span class="ac-long">Check attendance</span><span class="ac-short" aria-hidden="true">Attendance</span></a>
       <a href="https://nmimshyd.in/nmims/login.php" target="_blank" rel="noopener noreferrer" class="assist-chip" aria-label="FMS Portal" onclick="trackPortalClick('fms','today')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg><span class="ac-long">FMS Portal</span><span class="ac-short" aria-hidden="true">FMS</span></a>
-      <a href="https://portal.svkm.ac.in/usermgmt/login" target="_blank" rel="noopener noreferrer" class="assist-chip" aria-label="Student Portal" onclick="trackPortalClick('student_portal','today')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M220-262q-14-8-22.5-21.88Q189-297.75 189-315v-204L89-574q-8-5-12-11.53-4-6.52-4-14.5 0-7.97 4-14.47 4-6.5 12-11.5l361-198q7-4 14-5.5t15-1.5q8 0 15 1.5t14 5.5l396 215q8 5 12 11.97 4 6.96 4 15.03v269q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-252l-91 46v204q0 17.25-8.5 31.12Q752-270 738-262L508-136q-7 4-14 5.5t-15 1.5q-8 0-15-1.5t-14-5.5L220-262Zm259-166 315-172-315-169-313 169 313 172Zm0 240 230-127v-168L508-375q-7 4-14 5.5t-15 1.5q-8 0-14.5-1.5T451-375L249-485v170l230 127Zm1-240Zm-1 90Zm0 0Z"/></svg><span class="ac-long">Student Portal</span><span class="ac-short" aria-hidden="true">Portal</span></a>
-      <button type="button" class="assist-chip" id="todayExam" hidden onclick="goExams()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm130 210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h340q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Zm0 180q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h219q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Z"/></svg>Exam timetable</button>
+      <a href="https://portal.svkm.ac.in/usermgmt/login" target="_blank" rel="noopener noreferrer" class="assist-chip" aria-label="Student Portal" onclick="trackPortalClick('student_portal','today')"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M220-262q-14-8-22.5-21.88Q189-297.75 189-315v-204L89-574q-8-5-12-11.53-4-6.52-4-14.5 0-7.97 4-14.47 4-6.5 12-11.5l361-198q7-4 14-5.5t15-1.5q8 0 15 1.5t14 5.5l396 215q8 5 12 11.97 4 6.96 4 15.03v269q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-252l-91 46v204q0 17.25-8.5 31.12Q752-270 738-262L508-136q-7 4-14 5.5t-15 1.5q-8 0-15-1.5t-14-5.5L220-262Zm259-166 315-172-315-169-313 169 313 172Zm0 240 230-127v-168L508-375q-7 4-14 5.5t-15 1.5q-8 0-14.5-1.5T451-375L249-485v170l230 127Zm1-240Zm-1 90Zm0 0Z"/></svg><span class="ac-long">Student Portal</span><span class="ac-short" aria-hidden="true">Student</span></a>
+      <button type="button" class="assist-chip" aria-label="Exam timetable" id="todayExam" hidden onclick="goExams()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm130 210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h340q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Zm0 180q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h219q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H310Z"/></svg><span class="ac-long">Exam timetable</span><span class="ac-short" aria-hidden="true">Exams</span></button>
     </div>
     <section id="reviewWall" class="rw" aria-label="Wall of love"></section>
     </div>
@@ -1761,7 +1762,7 @@ function openContext_() {
   try { var u = DATA.last_updated && DATA.last_updated.updated_at; if (u) age = Math.round((Date.now() - Date.parse(u)) / 3600000); } catch (e) {}
   return 'mode:' + (pwa ? 'pwa' : 'browser') + ';net:' + (navigator.onLine === false ? 'off' : 'on') +
     ';hash:' + (location.hash || '-') + ';pf:' + pf + ';w:' + window.innerWidth + ';data_age_h:' + age + visitContext_() +
-    ';fit:' + ((document.getElementById('panel-home') || {}).getAttribute ? (document.getElementById('panel-home').getAttribute('data-fit') || '0') : '0') + ';vh:' + window.innerHeight;
+    ';fit:' + ((document.getElementById('panel-home') || {}).getAttribute ? (document.getElementById('panel-home').getAttribute('data-fit') || '-') : '-') + ';vh:' + window.innerHeight;
 }
 // Retention without sheet formulas: loads and distinct days on this device, days since the last one,
 // and where the link came from (?src=whatsapp, or utm_source). Counted once per load.
@@ -4443,16 +4444,17 @@ function layoutToday() {
   if (!P.classList.contains('active') && !P.classList.contains('pg-peek')) return;
   var foot = P.querySelector('.today-foot'), wall = document.getElementById('reviewWall');
   var meal = P.querySelector('.upnext > .un-meal'), menu = meal ? meal.querySelector('.un-menu') : null;
+  var nav = document.getElementById('mainNav');
+  var vh = TODAY_FIT_MQ && TODAY_FIT_MQ.matches ? todayStableVH() : 0;
+  var eligible = vh >= 600 && !!nav;
+  // data-fit: '1' fitted, '0' a phone where it didn't fit, '-' not a fitting screen (desktop,
+  // tablet, landscape, short). Not eligible and already reset: nothing to do (desktop resizes).
+  if (!eligible && P.getAttribute('data-fit') === '-') return;
   box.style.height = '';
   P.classList.remove('chai-out');
   if (wall) wall.classList.remove('rw-off');
   if (menu) { menu.classList.remove('clip'); menu.style.maxHeight = ''; }
-  var nav = document.getElementById('mainNav');
-  var vh = todayStableVH();
-  if (!(TODAY_FIT_MQ && TODAY_FIT_MQ.matches && vh >= 600 && nav)) {
-    P.setAttribute('data-fit', '0');
-    return;
-  }
+  if (!eligible) { P.setAttribute('data-fit', '-'); return; }
   P.setAttribute('data-fit', '1');   // measure natural sizes with the fit styling, box height auto
   var GAP = 16;
   // Where the box sits in the page: main's top plus the box's place inside the panel. The two rects
