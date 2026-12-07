@@ -5400,6 +5400,22 @@ var LOVE_RZP = 'https://razorpay.me/@ronnyjacob'; // Razorpay Payment Page URL (
 var LOVE_NAME = 'Ronny Jacob';
 var LOVE_KEY = 'tt_love';
 var LOVE_DAYS_KEY = 'tt_love_days';
+// Review drive (owner, Dec 2026): everyone gets the hearts on their first visit from this date,
+// and anyone who hasn't left a review gets one follow-up LOVE_FOLLOWUP_DAYS later. Never a third time.
+var LOVE_CAMPAIGN = '2026-12-07', LOVE_FOLLOWUP_DAYS = 3;
+function loveDaysBetween(a, b) {
+  var pa = a.split('-'), pb = b.split('-');
+  return Math.round((Date.UTC(+pb[0], pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], pa[1] - 1, +pa[2])) / 864e5);
+}
+// '' = nothing due; 'first' = the drive's first prompt; 'follow' = the one follow-up.
+function loveDue(st) {
+  var today = isoForOffset(0);
+  if (st.reviewed || today < LOVE_CAMPAIGN) return '';
+  if (!st.c1) return 'first';
+  // Someone who rated 1–3 was sent to feedback; asking them for a review again would be tone-deaf.
+  if (st.c2 || (st.rated1 && st.rating <= 3)) return '';
+  return loveDaysBetween(st.c1, today) >= LOVE_FOLLOWUP_DAYS ? 'follow' : '';
+}
 var LOVE_TEXT = {
   rate: ['How much do you love this app?', 'Quick vibe check: how much do you love this thing?', 'Be honest. How much do you love this app?', 'Rate your relationship with this app.', 'On a scale of hearts, how is this app treating you?'],
   thanks: ['Thank you so much, really appreciate it 🙏', 'Means a lot — thank you ❤️', 'Thank you! Really grateful for the support.', 'Thank you so much. Chai’s on me next time ☕']
@@ -5464,7 +5480,18 @@ function openLove(source) {
   // The one-time timed prompt, "Rate this app" in the menu (any time) and the 'review' source start with the hearts.
   document.getElementById('loveTitle').textContent = lovePick('rate');
   loveShowStep('rate');
-  if (source === 'auto') { st.shown = isoForOffset(0); saveLoveState(st); }
+  if (source === 'auto') {
+    var due = loveDue(st);
+    st.shown = isoForOffset(0);
+    if (due === 'first') st.c1 = st.shown; else if (due === 'follow') st.c2 = st.shown;
+    saveLoveState(st);
+    // Follow-up for someone who already gave 4–5 hearts: skip the hearts, ask for the line.
+    if (due === 'follow' && st.rated1 && st.rating >= 4 && setupReviewStep('done')) {
+      loveShowStep('review'); loveTrack('love_open', 'auto_follow'); return;
+    }
+    loveTrack('love_open', due === 'follow' ? 'auto_follow' : 'auto');
+    return;
+  }
   loveTrack('love_open', source);
 }
 function closeLoveCard() {
@@ -5481,6 +5508,7 @@ function dismissLove() {
 function rateLove(v) {
   var st = loveState();
   st.rating = v; st.done = 'rated';
+  if (st.c1) st.rated1 = 1;
   saveLoveState(st);
   loveTrack('love_rating', 'rating=' + v);
   setTimeout(function() { if (v >= 4) { if (setupReviewStep('done')) loveShowStep('review'); else loveShowStep('pay'); } else loveShowStep('meh'); }, 380);
@@ -5521,15 +5549,14 @@ function initLove() {
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !el.hidden) dismissLove(); });
 
   var force = /[?&]love=1\b/.test(location.search);
-  var days = recordLoveDay();
-  var st = loveState();
-  if (!force && (st.done || st.shown || days < loveTriggerDay())) return;
+  recordLoveDay();
+  if (!force && !loveDue(loveState())) return;
   var wait = force ? 800 : (15000 + Math.floor(Math.random() * 25000));
   var tries = 0;
   (function attempt() {
     setTimeout(function() {
       if (!force && loveBusyNow()) { if (++tries < 30) { wait = 60000; attempt(); } return; }
-      if (loveState().done && !force) return;
+      if (!force && !loveDue(loveState())) return;
       openLove('auto');
     }, wait);
   })();
