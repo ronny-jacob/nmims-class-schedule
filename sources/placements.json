@@ -361,6 +361,25 @@
           "roster": "Krish Siddharth Negi"
         }
       ]
+    },
+    {
+      "company": "Zoetis",
+      "type": "final",
+      "announced_on": "2026-12-07",
+      "names": [
+        "Aryan Agnihotri",
+        "Shreya Shivangi",
+        "Lakshmi S"
+      ]
+    },
+    {
+      "company": "South Indian Bank",
+      "role": "Probationary Officer",
+      "type": "final",
+      "announced_on": "2026-12-07",
+      "names": [
+        "Sraeya Balakrishnan"
+      ]
     }
   ]
 }

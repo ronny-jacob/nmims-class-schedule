@@ -3230,6 +3230,34 @@
       "date": "2026-11-23",
       "roster": "Krish Siddharth Negi",
       "type": "final"
+    },
+    {
+      "name": "Aryan Agnihotri",
+      "company": "Zoetis",
+      "date": "2026-12-07",
+      "roster": null,
+      "type": "final"
+    },
+    {
+      "name": "Shreya Shivangi",
+      "company": "Zoetis",
+      "date": "2026-12-07",
+      "roster": null,
+      "type": "final"
+    },
+    {
+      "name": "Lakshmi S",
+      "company": "Zoetis",
+      "date": "2026-12-07",
+      "roster": null,
+      "type": "final"
+    },
+    {
+      "name": "Sraeya Balakrishnan",
+      "company": "South Indian Bank",
+      "date": "2026-12-07",
+      "roster": null,
+      "type": "final"
     }
   ],
   "placements_window_days": 2,
