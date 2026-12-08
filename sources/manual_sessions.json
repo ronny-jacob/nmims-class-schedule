@@ -4,8 +4,17 @@
     "note": "Reschedule notice to students: sessions on 6.12.2026 (Sunday). Room not stated in the notice. Faculty assumed to be the same as the regular class.",
     "entries": [
       {"day": "Sun", "time": "10:10-11:40", "subject": "SBM_A", "div": "Div A", "professor": "Prof Murtuza", "room": ""},
-      {"day": "Sun", "time": "11:50-1:20",  "subject": "SBM_B", "div": "Div B", "professor": "Prof Murtuza", "room": ""},
-      {"day": "Sun", "time": "2:00-3:30",   "subject": "SM",    "div": "",      "professor": "Prof Murtuza", "room": ""}
+      {"day": "Sun", "time": "11:50-1:20", "subject": "SBM_B", "div": "Div B", "professor": "Prof Murtuza", "room": ""},
+      {"day": "Sun", "time": "2:00-3:30", "subject": "SM", "div": "", "professor": "Prof Murtuza", "room": ""}
+    ]
+  },
+  {
+    "week_start": "2026-12-07",
+    "note": "Reschedule notice to students: sessions on Friday 11.12.2026. Room not stated in the notice. Faculty assumed to be the same as the regular class.",
+    "entries": [
+      {"day": "Fri", "time": "2:00-3:30", "subject": "SBM_A", "div": "Div A", "professor": "Prof Murtuza", "room": ""},
+      {"day": "Fri", "time": "3:40-5:10", "subject": "SBM_B", "div": "Div B", "professor": "Prof Murtuza", "room": ""},
+      {"day": "Fri", "time": "6:00-7:30", "subject": "SM", "div": "", "professor": "Prof Murtuza", "room": ""}
     ]
   }
 ]

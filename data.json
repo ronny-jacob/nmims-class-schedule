@@ -2536,6 +2536,33 @@
       "professor": "Dr Sasmita Misra",
       "room": "L012, 3rd floor",
       "div": ""
+    },
+    {
+      "day": "Fri",
+      "time": "2:00-3:30",
+      "subject": "SBM_A",
+      "raw_text": "SBM_A\nRescheduled class\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "",
+      "div": "Div A"
+    },
+    {
+      "day": "Fri",
+      "time": "3:40-5:10",
+      "subject": "SBM_B",
+      "raw_text": "SBM_B\nRescheduled class\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "",
+      "div": "Div B"
+    },
+    {
+      "day": "Fri",
+      "time": "6:00-7:30",
+      "subject": "SM",
+      "raw_text": "SM\nRescheduled class\nProf Murtuza",
+      "professor": "Prof Murtuza",
+      "room": "",
+      "div": ""
     }
   ],
   "timetable_next": [],
@@ -3280,7 +3307,7 @@
     "Fri",
     "Sat"
   ],
-  "date_range": "Mon 7 Dec – Sun 13 Dec 2026",
+  "date_range": "Mon 7 Dec \u2013 Sun 13 Dec 2026",
   "date_range_next": "",
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
