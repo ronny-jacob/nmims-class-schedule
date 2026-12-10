@@ -3292,6 +3292,13 @@
       "date": "2026-12-07",
       "roster": null,
       "type": "final"
+    },
+    {
+      "name": "Aby K Mathai",
+      "company": "Sleepwell Mattress",
+      "date": "2026-12-10",
+      "roster": null,
+      "type": "final"
     }
   ],
   "placements_window_days": 2,
@@ -3307,7 +3314,7 @@
     "Fri",
     "Sat"
   ],
-  "date_range": "Mon 7 Dec \u2013 Sun 13 Dec 2026",
+  "date_range": "Mon 7 Dec – Sun 13 Dec 2026",
   "date_range_next": "",
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
