@@ -4336,6 +4336,8 @@ function upNextClassHtml() {
   var focus = cur || next;
   var eyebrow, status = '', dayNote = '';
   if (!focus) {
+    var exTile = upNextExamHtml();
+    if (exTile) return exTile;
     var tmr = myClassesForOffset(1);
     var first = tmr && tmr.items.length ? tmr.items[0] : null;
     var head = today && today.holiday ? he(today.holiday) : (today && today.items.length ? 'Done for today' : (today && today.unknown ? 'Timetable not out yet' : 'No classes today'));
@@ -4370,6 +4372,59 @@ function upNextClassHtml() {
     '<span class="un-title"><span class="un-code">' + he(dispCode(en.subject)) + '</span>' + he(subjectName(en.subject)) + '</span>' +
     '<span class="un-meta">' + meta.join('<span class="un-sep" aria-hidden="true">&middot;</span>') + fac + '</span>' +
     dayNote + laterHtml + unGo('All classes') + '</button>';
+}
+/* Exam days (AGENTS.md §3): with no class left today, from the day before your first exam to your
+   last one, Up next shows your exam instead: today's (before / during), else the next one. */
+var EXAM_SLOT = { m: { s: 660, e: 780, t: '11:00 am–1:00 pm', by: '10:30', byM: 630 }, a: { s: 840, e: 960, t: '2:00–4:00 pm', by: '1:30', byM: 810 } };   // notice: be at the centre 30 min early
+var EXAM_MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function myExams_() {
+  var st = selectedStudent, out = [];
+  if (!st || !EXAMS || !EXAMS.length) return out;
+  for (var i = 0; i < EXAMS.length; i++) {
+    var p = String(EXAMS[i].sub).split(', ')[1].split(' ');
+    var date = new Date(+p[2], EXAM_MON.indexOf(p[1]), +p[0]);
+    ['m', 'a'].forEach(function (sl) {
+      EXAMS[i][sl].forEach(function (s) {
+        if (!s.k) return;
+        var code = null;
+        for (var j = 0; j < st.subjects.length; j++) if (st.subjects[j] === s.k || st.subjects[j].indexOf(s.k + '_') === 0) { code = st.subjects[j]; break; }
+        if (code) out.push({ date: date, d: String(EXAMS[i].d).replace(',', ''), sl: sl, n: s.n, code: code });
+      });
+    });
+  }
+  return out.sort(function (a, b) { return a.date - b.date || (a.sl === 'm' ? -1 : 1); });
+}
+function upNextExamHtml() {
+  var list = myExams_();
+  if (!list.length) return '';
+  var t = getISTDate(0), today = new Date(t.getFullYear(), t.getMonth(), t.getDate()), now = istNowMinutes();
+  var days = function (d) { return Math.round((d - today) / 864e5); };
+  var last = list[list.length - 1];
+  if (days(list[0].date) > 1 || days(last.date) < 0) return '';
+  var x = null, k = 0;
+  for (; k < list.length; k++) { var dd = days(list[k].date); if (dd > 0 || (dd === 0 && now < EXAM_SLOT[list[k].sl].e)) { x = list[k]; break; } }
+  if (!x) {
+    return '<button type="button" class="un-tile un-class un-free" onclick="cardTap(\'exam_done\');goExams()">' +
+      '<span class="un-eyebrow">Your exams</span><span class="un-title">Exams done 🎉</span>' +
+      '<span class="un-meta">That was the last one. Enjoy the break.</span>' + unGo('All exams') + '</button>';
+  }
+  var slot = EXAM_SLOT[x.sl], dx = days(x.date), on = dx === 0 && now >= slot.s, eyebrow, meta, bar = '';
+  if (on) {
+    eyebrow = '<span class="un-live">Exam on now</span><span class="un-count">' + fmtDuration(slot.e - now) + ' left</span>';
+    bar = '<span class="un-progress" aria-hidden="true"><span style="transform:scaleX(' + ((now - slot.s) / (slot.e - slot.s)).toFixed(3) + ')"></span></span>';
+  } else if (dx === 0) {
+    eyebrow = 'Exam today<span class="un-count">in ' + fmtDuration(slot.s - now) + '</span>';
+  } else {
+    eyebrow = 'Next exam<span class="un-count">' + (dx === 1 ? 'tomorrow' : 'in ' + dx + ' days') + '</span>';
+  }
+  meta = dx === 0 ? '<b>' + slot.t + '</b><span class="un-sep" aria-hidden="true">&middot;</span>' + (on ? 'Good luck' : now < slot.byM ? 'Be there by ' + slot.by : 'Head to the hall now')
+                  : '<b>' + he(x.d) + '</b><span class="un-sep" aria-hidden="true">&middot;</span>' + slot.t;
+  var after = list[k + 1];
+  var laterHtml = '<span class="un-later">' + (after ? 'Then <b>' + (+after.date === +x.date ? (dx === 0 ? '2:00 pm today' : '2:00 pm') : he(after.d)) + '</b> &middot; ' + he(after.n) : 'Your last exam') + '</span>';
+  return '<button type="button" class="un-tile un-class" style="--h:' + subjectHue(x.code) + '" onclick="cardTap(\'exam\');goExams()">' +
+    '<span class="un-eyebrow">' + eyebrow + '</span>' +
+    '<span class="un-title"><span class="un-code">' + he(dispCode(x.code)) + '</span>' + he(x.n) + '</span>' +
+    '<span class="un-meta">' + meta + '</span>' + bar + laterHtml + unGo('All exams') + '</button>';
 }
 // Display helpers (AGENTS.md §5): codes without underscores, times as 5:40–7:10, tidy menu commas.
 // Timetable grid: show the professor as title + first name ("Dr Dileep Kumar" -> "Dr Dileep").
