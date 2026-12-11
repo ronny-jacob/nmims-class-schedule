@@ -4865,7 +4865,7 @@ function shortPlaceName(name, all){
   return lb;
 }
 /* Congrats card: recent placements (DATA.placements_window_days) as a static card at the top of Today.
-   Dismissed = hidden until a new placement arrives (celebSeen holds the set it was dismissed for). */
+   Dismissed = hidden for this visit only; it shows again on the next app open. */
 var CG = null;
 function cgList_(arr, max, more, all) {
   var a = all || arr.length <= max ? arr.slice() : arr.slice(0, max).concat([(arr.length - max) + more]);
@@ -4893,9 +4893,9 @@ function renderCongrats_() {
 function buildCelebration() {
   var el = document.getElementById('congrats'); if (!el) return;
   var rec = recentPlacements();
-  var sig = rec.map(function (r) { return r.date + ':' + r.name; }).join('|'), seen = '', burst = '';
-  try { seen = localStorage.getItem('celebSeen') || ''; burst = localStorage.getItem('celebBurst') || ''; } catch (e) {}
-  if (!rec.length || seen === sig) { el.hidden = true; return; }
+  var sig = rec.map(function (r) { return r.date + ':' + r.name; }).join('|'), burst = '';
+  try { burst = localStorage.getItem('celebBurst') || ''; localStorage.removeItem('celebSeen'); } catch (e) {}
+  if (!rec.length) { el.hidden = true; return; }
   CG = { rec: rec, sig: sig, all: false };
   renderCongrats_();
   el.hidden = false;
@@ -4910,7 +4910,6 @@ function buildCelebration() {
 function dismissCelebration() {
   var el = document.getElementById('congrats'); if (!el) return;
   el.hidden = true;
-  if (CG) try { localStorage.setItem('celebSeen', CG.sig); } catch (e) {}
   layoutToday();
 }
 function placedMatch(name){
