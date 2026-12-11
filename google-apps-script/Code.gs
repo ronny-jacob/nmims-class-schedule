@@ -56,6 +56,12 @@ function doGet(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 
+  // Read-only: congratulation counts for placed students (?action=cheers&k=key1|key2)
+  if (p.action === 'cheers') {
+    return ContentService.createTextOutput(JSON.stringify({ counts: cheerCounts_(String(p.k || '').split('|')) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
   // One-time repair: fix rows written with shifted columns after the Device column was added
   if (p.repair === '1') {
     return ContentService.createTextOutput('repaired: ' + repairActivityLog_());
@@ -129,6 +135,12 @@ function doGet(e) {
   // Love rating + chip-in card events
   if (evt.indexOf('love_') === 0) {
     logLove_(sid, did, ts, evt, extra, name, roll);
+    return ContentService.createTextOutput('ok');
+  }
+
+  // Congrats card: a classmate congratulated placed students (extra = key1|key2, key = name@date)
+  if (evt === 'cheer') {
+    logCheer_(did, ts, extra, name, roll);
     return ContentService.createTextOutput('ok');
   }
 
@@ -228,6 +240,46 @@ function approvedReviews_() {
 function logLove_(sid, did, ts, evt, extra, name, roll) {
   var sheet = ensureSheet_('Love', ['Session ID', 'Timestamp', 'Event', 'Detail', 'Name', 'Roll', 'Device']);
   prepend_(sheet, [sid, ts, evt, extra, name, roll, did]);
+}
+
+// Congratulations: one per device per placement. The sheet is private; only the counts are served.
+var CHEER_HEADERS = ['Timestamp', 'Key', 'Device', 'Name', 'Roll'];
+
+function cheerRows_() {
+  var sh = ensureSheet_('Cheers', CHEER_HEADERS);
+  if (sh.getLastRow() < 2) return { sh: sh, rows: [] };
+  return { sh: sh, rows: sh.getRange(2, 2, sh.getLastRow() - 1, 2).getValues() };
+}
+
+function logCheer_(did, ts, extra, name, roll) {
+  var keys = String(extra || '').split('|').map(function (k) { return k.trim().slice(0, 80); }).filter(Boolean).slice(0, 40);
+  if (!keys.length || !did) return;
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(10000); } catch (err) { return; }
+  try {
+    var c = cheerRows_(), seen = {};
+    for (var i = 0; i < c.rows.length; i++) seen[c.rows[i][0] + '\n' + c.rows[i][1]] = true;
+    for (var j = 0; j < keys.length; j++) {
+      if (seen[keys[j] + '\n' + did]) continue;
+      seen[keys[j] + '\n' + did] = true;
+      prepend_(c.sh, [ts, keys[j], did, name, roll]);
+    }
+    CacheService.getScriptCache().remove('cheers');
+  } finally { lock.releaseLock(); }
+}
+
+function cheerCounts_(keys) {
+  var cache = CacheService.getScriptCache(), all = null, hit = cache.get('cheers');
+  if (hit) { try { all = JSON.parse(hit); } catch (err) {} }
+  if (!all) {
+    all = {};
+    var rows = cheerRows_().rows;
+    for (var i = 0; i < rows.length; i++) { var k = String(rows[i][0]); all[k] = (all[k] || 0) + 1; }
+    try { cache.put('cheers', JSON.stringify(all), 60); } catch (err) {}
+  }
+  var out = {};
+  for (var j = 0; j < keys.length; j++) if (keys[j]) out[keys[j]] = all[keys[j]] || 0;
+  return out;
 }
 
 function doPost(e) {

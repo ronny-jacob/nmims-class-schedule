@@ -721,17 +721,49 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .offline-banner{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;border-radius:var(--md-sys-shape-corner-medium);background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium)}
 .offline-banner::before{content:'';flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i-wifi-off) center/contain no-repeat;mask:var(--i-wifi-off) center/contain no-repeat}
 .celeb-confetti{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
-/* Congrats card (Today, top): M3 filled card in the celebration role. Static text, no motion but one burst. */
-.congrats{display:flex;align-items:flex-start;gap:16px;padding:12px 4px 12px 16px;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
+/* Congrats card (Today, top): M3 filled card in the celebration role. People first: avatar, big name, company chip.
+   The placed student gets a hero version (.cg-me) with Share; everyone else gets Congratulate. */
+.congrats{display:flex;flex-direction:column;gap:12px;padding:12px 4px 16px 16px;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
 .congrats[hidden]{display:none}
-.cg-ic{flex:none;width:24px;height:24px;margin-top:2px;color:var(--md-sys-color-tertiary)}
-.cg-text{flex:1;min-width:0}
-.cg-title{font:var(--md-sys-typescale-title-medium);letter-spacing:.15px}
-.cg-title b{font-weight:500}
-.cg-sub{margin-top:4px;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px}
-.cg-sub em{font-style:normal;font-weight:500}
-.cg-more{height:40px;margin:4px 0 -8px -12px;color:var(--md-sys-color-on-tertiary-container)}
+.congrats.cg-in{animation:m3-enter var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
+.cg-head{display:flex;align-items:center;gap:8px;min-height:40px}
+.cg-ic{flex:none;width:24px;height:24px;color:var(--md-sys-color-tertiary)}
+.cg-eyebrow{flex:1;min-width:0;font:var(--md-sys-typescale-label-large);letter-spacing:.1px;color:var(--md-sys-color-tertiary)}
 .congrats .celeb-x{margin:-4px 0;color:var(--md-sys-color-on-tertiary-container)}
+.cg-rows{display:flex;flex-direction:column;gap:12px;padding-right:12px}
+.cg-row{display:flex;align-items:center;gap:12px;min-width:0}
+.cg-av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary);font:var(--md-sys-typescale-title-medium)}
+.cg-who{flex:1;min-width:0}
+.cg-name{display:inline;padding:0;border:none;background:none;color:inherit;font:var(--md-sys-typescale-title-large);text-align:left;cursor:pointer;text-decoration:underline transparent;text-underline-offset:3px;transition:text-decoration-color var(--md-sys-motion-duration-short4)}
+@media(hover:hover){.cg-name:hover{text-decoration-color:currentColor}}
+.cg-rows.many .cg-name{font:var(--md-sys-typescale-title-medium)}
+.cg-co{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px}
+.cg-chip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--md-sys-shape-corner-small);background:color-mix(in srgb,var(--md-sys-color-tertiary) 14%,transparent);font:var(--md-sys-typescale-label-large);letter-spacing:.1px}
+.cg-n{flex:none;font:var(--md-sys-typescale-label-large);color:var(--md-sys-color-tertiary);white-space:nowrap}
+.cg-stack{display:flex;padding-left:8px}
+.cg-stack .cg-av{margin-left:-8px;box-shadow:0 0 0 2px var(--md-sys-color-tertiary-container)}
+.cg-stack .cg-av.more{background:var(--md-sys-color-on-tertiary-container);color:var(--md-sys-color-tertiary-container);font:var(--md-sys-typescale-label-large)}
+.cg-sum{font:var(--md-sys-typescale-title-large)}
+.cg-sum b{font-weight:500}
+.cg-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-right:12px}
+.cg-btn{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 24px 0 16px;border:none;border-radius:var(--md-sys-shape-corner-full);background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;cursor:pointer;overflow:hidden}
+.cg-btn::after{content:'';position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity var(--md-sys-motion-duration-short2)}
+@media(hover:hover){.cg-btn:hover::after{opacity:.08}}
+.cg-btn:active::after{opacity:.1}
+.cg-btn .msi{width:18px;height:18px}
+.cg-i{display:inline-block;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-heart-fill) center/contain no-repeat;mask:var(--i-heart-fill) center/contain no-repeat}
+.cg-i.ok{-webkit-mask-image:var(--i-check);mask-image:var(--i-check)}
+.cg-n{display:inline-flex;align-items:center;gap:4px}.cg-n .cg-i{width:16px;height:16px}
+.cg-btn.done{background:color-mix(in srgb,var(--md-sys-color-tertiary) 14%,transparent);color:var(--md-sys-color-on-tertiary-container);cursor:default}
+.cg-btn.done::after{display:none}
+.cg-more{height:40px;color:var(--md-sys-color-on-tertiary-container)}
+.cg-note{font:var(--md-sys-typescale-body-medium);letter-spacing:.25px}
+.cg-note b{font-weight:500}
+.cg-me .cg-hero{padding-right:12px}
+.cg-me .cg-hero h3{margin:0;font:var(--md-sys-typescale-headline-small)}
+.cg-me .cg-hero p{margin:4px 0 0;font:var(--md-sys-typescale-body-large)}
+.cg-me .cg-hero p b{font-weight:500}
+.cg-also{padding-right:12px;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px;opacity:.9}
 #panel-home[data-fit="1"] .congrats{flex:none}
 .celeb-burst{position:absolute;border-radius:50%;animation:celebBurst .95s var(--md-sys-motion-easing-emphasized-decelerate) forwards}
 @keyframes celebBurst{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--bx,0px),var(--by,0px)) scale(.2);opacity:0}}
@@ -4864,47 +4896,113 @@ function shortPlaceName(name, all){
   }
   return lb;
 }
-/* Congrats card: recent placements (DATA.placements_window_days) as a static card at the top of Today.
-   Dismissed = hidden for this visit only; it shows again on the next app open. */
-var CG = null;
-function cgList_(arr, max, more, all) {
-  var a = all || arr.length <= max ? arr.slice() : arr.slice(0, max).concat([(arr.length - max) + more]);
-  return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+/* Congrats card: recent placements (DATA.placements_window_days) at the top of Today, people first.
+   Shows on every app open; Dismiss hides it for this visit only. The placed student sees a hero version
+   with Share. Classmates tap Congratulate (one per device per placement, counted by Apps Script). */
+var CG = null, CG_COUNTS = {};
+var CG_IC = '<svg class="msi cg-ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m80-80 200-560 360 360L80-80Zm132-132 282-100-182-182-100 282Zm370-246-42-42 224-224q32-32 77-32t77 32l24 24-42 42-24-24q-14-14-35-14t-35 14L582-458ZM422-618l-42-42 24-24q14-14 14-34t-14-34l-26-26 42-42 26 26q32 32 32 76t-32 76l-24 24Zm80 80-42-42 144-144q14-14 14-35t-14-35l-64-64 42-42 64 64q32 32 32 77t-32 77L502-538Zm160 160-42-42 64-64q32-32 77-32t77 32l64 64-42 42-64-64q-14-14-35-14t-35 14l-64 64ZM212-212Z"/></svg>';
+var CG_CLAP = '<i class="cg-i" aria-hidden="true"></i>';
+var CG_SHARE = '<svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M680-80q-50 0-85-35t-35-85q0-6 3-28L282-392q-16 15-37 23.5t-45 8.5q-50 0-85-35t-35-85q0-50 35-85t85-35q24 0 45 8.5t37 23.5l281-164q-2-7-2.5-13.5T560-760q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35q-24 0-45-8.5T598-672L317-508q2 7 2.5 13.5t.5 14.5q0 8-.5 14.5T317-452l281 164q16-15 37-23.5t45-8.5q50 0 85 35t35 85q0 50-35 85t-85 35Z"/></svg>';
+var CG_CHECK = '<i class="cg-i ok" aria-hidden="true"></i>';
+function cgKey_(r) { return r.name + '@' + r.date; }
+function cgCheered_() { try { return JSON.parse(localStorage.getItem('cgCheered') || '[]'); } catch (e) { return []; } }
+function cgJoin_(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function cgPhr_(r) { return r.type === 'final' ? 'Final placement' : 'PPO'; }
+function cgCount_(n) { return n ? CG_CLAP + n : ''; }
+function cgRow_(r) {
+  var who = r.roster || r.name, n = CG_COUNTS[cgKey_(r)] || 0;
+  return '<div class="cg-row"><span class="cg-av" aria-hidden="true">' + he(initialsOf(r.name)) + '</span><div class="cg-who">' +
+    '<button type="button" class="cg-name" onclick="cgPerson_(this.dataset.n)" data-n="' + he(who) + '">' + he(r.name) + '</button>' + (isSPCName(r.name) || isSPCName(r.roster) ? SPC_MARK : '') +
+    '<div class="cg-co"><span class="cg-chip">' + he(r.company || '') + '</span><span>' + cgPhr_(r) + '</span></div></div>' +
+    (n ? '<span class="cg-n" aria-label="' + n + ' congratulations">' + cgCount_(n) + '</span>' : '') + '</div>';
 }
 function renderCongrats_() {
   var el = document.getElementById('congrats'); if (!el || !CG) return;
-  var rec = CG.rec, names = [], raw = [], fin = [], ppo = [];
-  for (var i = 0; i < rec.length; i++) raw.push(rec[i].name);
-  for (var j = 0; j < rec.length; j++) {
-    var r = rec[j];
-    names.push('<b>' + he(shortPlaceName(r.name, raw)) + '</b>' + (isSPCName(r.name) || isSPCName(r.roster) ? SPC_MARK : ''));
-    var list = r.type === 'final' ? fin : ppo, c = he(r.company || '');
-    if (c && list.indexOf(c) < 0) list.push(c);
+  var rec = CG.rec, mine = CG.mine, others = rec.filter(function (r) { return mine.indexOf(r) < 0; });
+  var x = '<button type="button" class="celeb-x" onclick="trackAnalytics(\'\',\'\',\'\',\'celebrate_dismiss\');dismissCelebration()" aria-label="Dismiss congratulations"></button>';
+  var html;
+  if (mine.length) {
+    // Hero: the placed student's own moment.
+    var m = mine[0], cos = mine.map(function (r) { return '<b>' + he(r.company) + '</b>'; });
+    var total = 0; for (var i = 0; i < mine.length; i++) total += CG_COUNTS[cgKey_(mine[i])] || 0;
+    var first = String(selectedStudent.name).trim().split(/\s+/)[0];
+    html = '<div class="cg-head">' + CG_IC + '<span class="cg-eyebrow">Congratulations</span>' + x + '</div>' +
+      '<div class="cg-hero"><h3>You did it, ' + he(first) + '!</h3><p>' + cgPhr_(m) + ' at ' + cgJoin_(cos) + '</p></div>' +
+      '<div class="cg-foot"><button type="button" class="cg-btn" onclick="cgShare_()">' + CG_SHARE + 'Share</button>' +
+      '<span class="cg-note">' + (total ? '<b>' + total + (total === 1 ? ' classmate' : ' classmates') + '</b> congratulated you' : 'Your classmates can congratulate you here') + '</span></div>' +
+      (others.length ? '<div class="cg-also">Also placed: ' + cgJoin_(others.slice(0, 3).map(function (r) { return he(shortPlaceName(r.name, rec.map(function (q) { return q.name; }))); }).concat(others.length > 3 ? [(others.length - 3) + ' more'] : [])) + '</div>' : '');
+  } else {
+    var many = rec.length > 3 && !CG.all, body;
+    if (many) {
+      var raw = rec.map(function (r) { return r.name; }), av = '', names = [];
+      for (var a = 0; a < Math.min(4, rec.length); a++) av += '<span class="cg-av">' + he(initialsOf(rec[a].name)) + '</span>';
+      if (rec.length > 4) av += '<span class="cg-av more">+' + (rec.length - 4) + '</span>';
+      for (var b = 0; b < 3; b++) names.push('<b>' + he(shortPlaceName(rec[b].name, raw)) + '</b>');
+      body = '<div class="cg-rows"><div class="cg-stack" aria-hidden="true">' + av + '</div><div class="cg-sum">' + cgJoin_(names.concat([(rec.length - 3) + ' others'])) + '</div></div>';
+    } else body = '<div class="cg-rows' + (rec.length > 3 ? ' many' : '') + '">' + rec.map(cgRow_).join('') + '</div>';
+    var keys = rec.map(cgKey_), done = cgCheered_(), all = keys.every(function (k) { return done.indexOf(k) >= 0; });
+    html = '<div class="cg-head">' + CG_IC + '<span class="cg-eyebrow">' + (rec.length > 1 ? rec.length + ' new placements' : 'New placement') + '</span>' + x + '</div>' + body +
+      '<div class="cg-foot">' + (all ? '<button type="button" class="cg-btn done" aria-disabled="true">' + CG_CHECK + 'Congratulated</button>'
+        : '<button type="button" class="cg-btn" onclick="cgCheer_(this)">' + CG_CLAP + (rec.length > 1 ? 'Congratulate all' : 'Congratulate') + '</button>') +
+      (many ? '<button type="button" class="text-btn cg-more" onclick="CG.all=true;trackAnalytics(\'\',\'\',\'\',\'celebrate_expand\');renderCongrats_();layoutToday()">Show all</button>' : '') + '</div>';
   }
-  var cut = !CG.all && (names.length > 3 || fin.length > 3 || ppo.length > 3);
-  var sub = [];
-  if (fin.length) sub.push((fin.length > 1 ? 'Final placements at ' : 'Final placement at ') + '<em>' + cgList_(fin, 3, ' more', CG.all) + '</em>');
-  if (ppo.length) sub.push((ppo.length > 1 ? 'PPOs at ' : 'PPO at ') + '<em>' + cgList_(ppo, 3, ' more', CG.all) + '</em>');
-  el.innerHTML = '<svg class="msi cg-ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m80-80 200-560 360 360L80-80Zm132-132 282-100-182-182-100 282Zm370-246-42-42 224-224q32-32 77-32t77 32l24 24-42 42-24-24q-14-14-35-14t-35 14L582-458ZM422-618l-42-42 24-24q14-14 14-34t-14-34l-26-26 42-42 26 26q32 32 32 76t-32 76l-24 24Zm80 80-42-42 144-144q14-14 14-35t-14-35l-64-64 42-42 64 64q32 32 32 77t-32 77L502-538Zm160 160-42-42 64-64q32-32 77-32t77 32l64 64-42 42-64-64q-14-14-35-14t-35 14l-64 64ZM212-212Z"/></svg>' +
-    '<div class="cg-text"><p class="cg-title">Congrats ' + cgList_(names, 3, ' others', CG.all) + '</p><p class="cg-sub">' + sub.join(' &middot; ') + '</p>' +
-    (cut ? '<button type="button" class="text-btn cg-more" onclick="CG.all=true;trackAnalytics(\'\',\'\',\'\',\'celebrate_expand\');renderCongrats_();layoutToday()">Show all</button>' : '') + '</div>' +
-    '<button type="button" class="celeb-x" onclick="trackAnalytics(\'\',\'\',\'\',\'celebrate_dismiss\');dismissCelebration()" aria-label="Dismiss congratulations"></button>';
+  el.classList.toggle('cg-me', !!mine.length);
+  el.innerHTML = html;
+}
+function cgPerson_(n) { trackAnalytics('', '', 'person:' + n, 'celebrate_person'); openPerson(n); }
+function cgCheer_(btn) {
+  if (!CG) return;
+  var done = cgCheered_(), add = [];
+  for (var i = 0; i < CG.rec.length; i++) { var k = cgKey_(CG.rec[i]); if (done.indexOf(k) < 0) { add.push(k); done.push(k); CG_COUNTS[k] = (CG_COUNTS[k] || 0) + 1; } }
+  try { localStorage.setItem('cgCheered', JSON.stringify(done.slice(-200))); } catch (e) {}
+  if (add.length) trackAnalytics('', '', add.join('|'), 'cheer');
+  ceBurst_(btn);
+  renderCongrats_(); layoutToday();
+  showSnack(CG.rec.length > 1 ? 'Congrats sent to all ' + CG.rec.length : 'Congrats sent to ' + String(CG.rec[0].name).split(/\s+/)[0]);
+}
+function cgShare_() {
+  var m = CG && CG.mine[0]; if (!m) return;
+  var cos = cgJoin_(CG.mine.map(function (r) { return r.company; }));
+  var text = 'I’ve secured a ' + (m.type === 'final' ? 'final placement' : 'PPO') + ' at ' + cos + '! 🎉';
+  var url = location.origin + location.pathname;
+  trackAnalytics('', '', 'company:' + cos, 'celebrate_share');
+  if (navigator.share) navigator.share({ text: text, url: url }).catch(function () {});
+  else copyText(text + ' ' + url, 'Copied. Paste it anywhere to share');
+}
+function cgLoadCounts_() {
+  if (!CG || !ANALYTICS_URL || !window.fetch) return;
+  fetch(ANALYTICS_URL + '?action=cheers&k=' + encodeURIComponent(CG.rec.map(cgKey_).join('|')), { cache: 'no-store' })
+    .then(function (r) { return r.json(); }).then(function (d) {
+      var c = (d && d.counts) || {}, done = cgCheered_();
+      // Never show fewer than this device's own tap (the server may lag behind it).
+      for (var k in c) CG_COUNTS[k] = Math.max(c[k] || 0, done.indexOf(k) >= 0 ? 1 : 0);
+      var el = document.getElementById('congrats');
+      if (el && !el.hidden) { renderCongrats_(); layoutToday(); }
+    }).catch(function () {});
 }
 function buildCelebration() {
   var el = document.getElementById('congrats'); if (!el) return;
   var rec = recentPlacements();
-  var sig = rec.map(function (r) { return r.date + ':' + r.name; }).join('|'), burst = '';
-  try { burst = localStorage.getItem('celebBurst') || ''; localStorage.removeItem('celebSeen'); } catch (e) {}
+  var sig = rec.map(cgKey_).join('|'), burst = '', day = new Date().toDateString(), inDay = '';
+  try { burst = localStorage.getItem('celebBurst') || ''; inDay = localStorage.getItem('celebIn') || ''; localStorage.removeItem('celebSeen'); } catch (e) {}
   if (!rec.length) { el.hidden = true; return; }
-  CG = { rec: rec, sig: sig, all: false };
+  var me = (typeof selectedStudent !== 'undefined' && selectedStudent) ? selectedStudent : null, mp = me ? placedMatch(me.name) : null;
+  var mine = mp ? rec.filter(function (r) { return r.name === mp.name; }) : [];
+  var done = cgCheered_();
+  for (var i = 0; i < rec.length; i++) { var k = cgKey_(rec[i]); if (!(k in CG_COUNTS)) CG_COUNTS[k] = done.indexOf(k) >= 0 ? 1 : 0; }
+  CG = { rec: rec, sig: sig, all: false, mine: mine };
   renderCongrats_();
   el.hidden = false;
+  // Rise in once a day, so it catches the eye without repeating on every tab switch.
+  if (inDay !== day) { el.classList.remove('cg-in'); void el.offsetWidth; el.classList.add('cg-in'); try { localStorage.setItem('celebIn', day); } catch (e) {} }
   layoutToday();
-  trackAnalytics('', '', 'n:' + rec.length, 'celebrate_shown');
-  // One burst per new set of placements, only while Today is on screen.
-  if (burst !== sig && document.getElementById('panel-home').classList.contains('active')) {
-    try { localStorage.setItem('celebBurst', sig); } catch (e) {}
-    setTimeout(function () { ceBurst_(el.querySelector('.cg-ic')); }, 450);
+  trackAnalytics('', '', 'n:' + rec.length + (mine.length ? ',me' : ''), 'celebrate_shown');
+  cgLoadCounts_();
+  // Confetti: the placed student on every open; everyone else once per new set.
+  var onToday = document.getElementById('panel-home').classList.contains('active');
+  if (onToday && (mine.length || burst !== sig)) {
+    if (!mine.length) try { localStorage.setItem('celebBurst', sig); } catch (e) {}
+    setTimeout(function () { var ic = el.querySelector('.cg-ic'); ceBurst_(ic); if (mine.length) setTimeout(function () { ceBurst_(el.querySelector('.cg-hero h3')); }, 350); }, 450);
   }
 }
 function dismissCelebration() {
