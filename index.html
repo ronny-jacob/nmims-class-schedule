@@ -476,15 +476,6 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .exam-card.open .exam-body>*,.fac-body.open>*,.rp.open>*{opacity:1;transform:none}
 .free-card.open,.free-card.open>.exam-body{overflow:visible}
 .exam-tabs{margin:0 0 4px;padding:0 8px}
-.exam-who{display:flex;align-items:center;flex-wrap:wrap;column-gap:4px;padding:0 8px 4px 16px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
-.exam-who:empty{display:none}
-.exam-who .text-btn{gap:8px}
-.exam-who>.text-btn{margin-left:-12px}
-.exam-who .msi{width:18px;height:18px}
-.exw-label{flex:1 1 auto;min-width:0;padding:10px 0}
-.exw-acts{display:flex;margin-right:-4px}
-.exw-box{flex:0 0 100%;padding:4px 8px 8px 0}
-@media (max-width:599px){.exw-label{flex-basis:100%;padding-bottom:0}.exw-acts{margin-left:-12px}}
 .exam-scroll{overflow-x:auto}
 .exam-table{width:100%;border-collapse:collapse;font:var(--md-sys-typescale-body-medium)}
 .exam-table th{padding:12px 16px;text-align:left;font:var(--md-sys-typescale-label-large);letter-spacing:.1px;color:var(--md-sys-color-on-surface-variant);border-bottom:1px solid var(--md-sys-color-outline-variant)}
@@ -945,7 +936,7 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 body[data-tab]:not([data-tab="home"]) .top-back{display:inline-flex}
 .top-bar .tt-view-toggle{display:none;height:40px;margin:0 4px 0 0}
 body[data-tab=tt] .top-bar .tt-view-toggle{display:flex}
-body[data-classes=free] .top-bar .tt-view-toggle{display:none!important}
+body[data-classes=free] .top-bar .tt-view-toggle,body[data-classes=exams] .top-bar .tt-view-toggle{display:none!important}
 .top-bar .tt-vt-btn{min-width:48px;padding:0 12px}
 .top-bar .tt-vt-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 @media (max-width:599px){.tt-controls .pill-group{flex:1 1 auto}}
@@ -1149,8 +1140,8 @@ button.tb:active,button.rn:active{box-shadow:inset 0 0 0 100px color-mix(in srgb
 /* Timetable <-> Free together: the switch stays put and only the content below slides sideways */
 @keyframes m3-swap-r{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes m3-swap-l{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-body[data-mswap="r"] #ttModeFree:not([hidden]),body[data-mswap="r"] #ttModeTimetable:not([hidden])>*,body[data-mswap="r"] #ttWho:not([hidden]) .who-row{animation:m3-swap-r var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
-body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimetable:not([hidden])>*,body[data-mswap="l"] #ttWho:not([hidden]) .who-row{animation:m3-swap-l var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
+body[data-mswap="r"] #ttModeFree:not([hidden]),body[data-mswap="r"] #ttModeExams:not([hidden]),body[data-mswap="r"] #ttModeTimetable:not([hidden])>*,body[data-mswap="r"] #ttWho:not([hidden]) .who-row{animation:m3-swap-r var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
+body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeExams:not([hidden]),body[data-mswap="l"] #ttModeTimetable:not([hidden])>*,body[data-mswap="l"] #ttWho:not([hidden]) .who-row{animation:m3-swap-l var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) backwards}
 /* Laptop: who chip, Timetable/Free switch and day range share one row, so the grid starts higher */
 @media (min-width:840px){
 #panel-tt.active{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:12px}
@@ -1163,9 +1154,11 @@ body[data-mswap="l"] #ttModeFree:not([hidden]),body[data-mswap="l"] #ttModeTimet
 #ttModeTimetable>.tt-controls{order:3;flex:0 0 auto}
 #ttWho .who-search{order:4;flex:0 0 100%;margin-top:0}
 #ttModeTimetable>*:not(.tt-controls){order:5;flex:0 0 100%}
-#ttModeFree{order:6}
+#ttModeFree,#ttModeExams{order:6}
 }
 #ttModeFree .free-card>.exam-hd{display:none}
+#ttModeExams .exam-card{margin-top:0}
+#ttModeExams .exam-body{border-top:0}
 #ttModeFree .free-card{margin-top:0}
 
 /* ══ M3 touch targets ══ Controls drawn smaller than 48dp keep their M3 size (40dp buttons and
@@ -1371,6 +1364,7 @@ button.tb,button.rn{height:32px}
     <h2 class="sr-only">Classes</h2>
     <div class="pill-group tt-mode" id="ttModeNav" role="group" aria-label="Classes view">
       <button class="pill sm active" data-mode="tt" aria-pressed="true" onclick="setClassesMode('tt')">Timetable</button>
+      <button class="pill sm" data-mode="exams" aria-pressed="false" onclick="setClassesMode('exams')" id="ttExamsPill" hidden>Exams</button>
       <button class="pill sm" data-mode="free" aria-pressed="false" onclick="setClassesMode('free')">Free together</button>
     </div>
     <div class="tt-who" id="ttWho">
@@ -1400,16 +1394,13 @@ button.tb,button.rn{height:32px}
     <div id="ttNoData"></div>
     <button type="button" class="text-btn who-compare" id="whoCompare" onclick="compareWithViewed()" hidden></button>
     <div id="examPrompt" class="exam-prompt" hidden></div>
-    <div class="exam-card" id="examCard" style="display:none">
-      <button class="exam-hd" type="button" onclick="toggleExams(this)" aria-expanded="false">
-        <span class="exam-badge">New</span>
-        <span class="exam-hd-text"><span class="exam-title">End-term exams</span></span>
-        <span class="rt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </button>
+    </div>
+    <div id="ttModeExams" hidden>
+    <div class="exam-card open" id="examCard">
       <div class="exam-body"><div class="exam-tabs">
         <button class="exam-tab" type="button" data-ex="all" onclick="setExamTab('all',this)">Full Schedule</button>
         <button class="exam-tab active" type="button" data-ex="mine" onclick="setExamTab('mine',this)">Yours</button>
-      </div><div class="exam-who" id="examWho"></div><div class="sr-only" id="examLive" role="status" aria-live="polite"></div><div class="exam-scroll"><table class="exam-table">
+      </div><div class="exam-scroll"><table class="exam-table">
         <thead><tr>
           <th class="exam-th-date">Date</th>
           <th class="exam-th-slot">Morning<small>11:00 am&ndash;1:00 pm</small></th>
@@ -1821,10 +1812,11 @@ function syncWho() {
   else av.innerHTML = '<svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/></svg>';
   chip.classList.toggle('viewing', viewing);
   chip.classList.toggle('prompt', !who);
-  chip.setAttribute('aria-label', who ? (viewing ? 'Showing ' + who.name + '\u2019s timetable' : 'Showing your timetable') + '. Change whose timetable' : 'Choose your name to see your timetable');
+  var noun = classesMode === 'exams' ? 'exams' : 'timetable';
+  chip.setAttribute('aria-label', who ? (viewing ? 'Showing ' + who.name + '\u2019s ' + noun : 'Showing your ' + noun) + '. Change whose ' + noun : 'Choose your name to see your ' + noun);
   var back = document.getElementById('whoBack');
   back.hidden = !viewing;
-  back.textContent = selectedStudent ? 'Back to my timetable' : 'Show everyone\u2019s classes';
+  back.textContent = selectedStudent ? (classesMode === 'exams' ? 'Back to my exams' : 'Back to my timetable') : 'Show everyone\u2019s classes';
   var mineTab = document.querySelector('.exam-tab[data-ex="mine"]');
   if (mineTab) mineTab.textContent = viewing ? who.name.split(' ')[0] + '\u2019s' : 'Yours';
 }
@@ -1903,12 +1895,12 @@ document.addEventListener('click', function (e) {
   if (it) { pickWho_(it.getAttribute('data-roll')); return; }
   var box = document.getElementById('whoSearch');
   if (box && !box.hidden && !e.target.closest('#ttWho, .today-search, #personTt')) closeWhoSearch();
-  if (EXW_OPEN && e.target.isConnected && !e.target.closest('#examWho')) exwClose(false);   // isConnected: the tap may have re-rendered its own control
 });
 function setClassesMode(mode) {
-  if (mode !== 'tt' && mode !== 'free') return;
+  if (mode !== 'tt' && mode !== 'free' && mode !== 'exams') return;
+  var ORDER = { tt: 0, exams: 1, free: 2 };
   if (classesMode !== mode) trackAnalytics('', '', 'classes:' + mode, 'view');
-  var swapDir = (classesMode !== mode && document.body.getAttribute('data-tab') === 'tt') ? (mode === 'free' ? 'r' : 'l') : '';
+  var swapDir = (classesMode !== mode && document.body.getAttribute('data-tab') === 'tt') ? (ORDER[mode] > ORDER[classesMode] ? 'r' : 'l') : '';
   classesMode = mode;
   document.body.setAttribute('data-classes', mode);
   if (swapDir) {
@@ -1923,7 +1915,9 @@ function setClassesMode(mode) {
   }
   document.getElementById('ttModeTimetable').hidden = mode !== 'tt';
   document.getElementById('ttModeFree').hidden = mode !== 'free';
-  document.getElementById('ttWho').hidden = mode !== 'tt';
+  document.getElementById('ttModeExams').hidden = mode !== 'exams';
+  syncWho();
+  document.getElementById('ttWho').hidden = mode === 'free';   // the person chip picks whose timetable or exams
   if (mode === 'free') {
     var card = document.getElementById('freeCard');
     if (card) {
@@ -1932,6 +1926,16 @@ function setClassesMode(mode) {
     }
     if (!selectedStudent) promptForName('Choose <b>your name</b> to use Free together.');
     renderFreeTogether();
+  }
+  if (mode === 'exams') {
+    var savedRoll = ''; try { savedRoll = localStorage.getItem('tt_saved_roll') || ''; } catch (e) {}
+    if (!ttWho() && !savedRoll && examTab === 'mine') {   // no name yet: the full schedule still works for anyone
+      examTab = 'all';
+      var et = document.querySelectorAll('#examCard .exam-tab');
+      for (var k = 0; k < et.length; k++) et[k].classList.toggle('active', et[k].getAttribute('data-ex') === 'all');
+    }
+    renderExams();
+    trackAnalytics('', '', 'tab:' + examTab, 'exam_open');
   }
   if (window.syncTtViewButtons) syncTtViewButtons();
 }
@@ -3003,12 +3007,11 @@ function examChips(subs) {
 function renderExams() {
   var el = document.getElementById('examList');
   if (!el) return;
-  var card = document.getElementById('examCard');
-  if (card) card.style.display = EXAMS && EXAMS.length ? '' : 'none';
+  var pill = document.getElementById('ttExamsPill'); if (pill) pill.hidden = !(EXAMS && EXAMS.length);
+  if (classesMode === 'exams' && !(EXAMS && EXAMS.length)) setClassesMode('tt');
   var te = document.getElementById('todayExam'); if (te) te.hidden = !(EXAMS && EXAMS.length);
   layoutToday();
   if (!EXAMS || !EXAMS.length) return;
-  renderExamWho();
   var mine = examTab === 'mine';
   var days = mine ? examMineOnly() : EXAMS;
   var h = '';
@@ -3036,112 +3039,12 @@ function examMineOnly() {
   return out;
 }
 
-/* Friends' exams: a person search inside the exam card, so picking a friend never leaves the exams.
-   Same matching and rows as the Classes person search (whoMatches_, sdRowHtml). */
-var EXW_OPEN = false;
-function renderExamWho() {
-  var el = document.getElementById('examWho'); if (!el) return;
-  if (!ttWho()) { el.innerHTML = ''; EXW_OPEN = false; return; }
-  var h;
-  if (viewStudent) {
-    h = '<span class="exw-label">Showing <b>' + he(viewStudent.name.split(' ')[0]) + '</b>’s exams</span>' +
-      '<span class="exw-acts"><button type="button" class="text-btn" id="exwOpenBtn" onclick="examFriend()" aria-expanded="' + EXW_OPEN + '" aria-controls="exwBox">Change</button>' +
-      (selectedStudent ? '<button type="button" class="text-btn" id="exwBackBtn" onclick="examBackMine()">Back to mine</button>' : '') + '</span>';
-  } else {
-    h = '<button type="button" class="text-btn" id="exwOpenBtn" onclick="examFriend()" aria-expanded="' + EXW_OPEN + '" aria-controls="exwBox"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M38-160v-94q0-35 18-63.5t50-42.5q73-32 131.5-46T358-420q62 0 120 14t131 46q32 14 50.5 42.5T678-254v94H38Zm700 0v-94q0-63-32-103.5T622-423q69 8 130 23.5t99 35.5q33 19 52 47t19 63v94H738ZM358-481q-66 0-108-42t-42-108q0-66 42-108t108-42q66 0 108 42t42 108q0 66-42 108t-108 42Zm360-150q0 66-42 108t-108 42q-11 0-24.5-1.5T519-488q24-25 36.5-61.5T568-631q0-45-12.5-79.5T519-774q11-3 24.5-5t24.5-2q66 0 108 42t42 108Z"/></svg>Check a friend’s exams</button>';
-  }
-  if (EXW_OPEN) {
-    h += '<div class="exw-box" id="exwBox"><input id="exwInput" class="si" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search any name or roll…" aria-label="Find a friend’s exams" aria-controls="exwList" aria-autocomplete="list" oninput="exwRender()" onkeydown="exwKey(event)">' +
-      '<div id="exwList" class="who-list" role="listbox" aria-label="Classmates" onclick="exwClick(event)"></div></div>';
-  }
-  el.innerHTML = h;
-  if (EXW_OPEN) exwRender();
-}
-function exwRender() {
-  var inp = document.getElementById('exwInput'), list = document.getElementById('exwList'); if (!inp || !list) return;
-  var q = inp.value, m = whoMatches_(q), h = '';
-  if (!q.trim()) h = '<div class="who-hint">Type a name or roll number to see their exams.</div>';
-  else if (!m.length) h = sdEmptyHtml(q.trim(), 'Try part of the name, or a roll number like H002.');
-  else for (var i = 0; i < m.length; i++) {
-    var me = selectedStudent && m[i].roll === selectedStudent.roll;
-    h += '<button type="button" class="who-item' + (i === 0 ? ' active' : '') + '" role="option" data-roll="' + he(m[i].roll) + '" tabindex="-1">' + sdRowHtml(m[i], q.trim()) + (me ? '<span class="sd-roll">You</span>' : '') + '</button>';
-  }
-  list.innerHTML = h;
-}
-function examFriend() {
-  if (EXW_OPEN) { exwClose(true); return; }
-  trackAnalytics('', '', viewStudent ? 'change' : 'open', 'exam_friend');
-  EXW_OPEN = true; renderExamWho();
-  var inp = document.getElementById('exwInput'); if (inp) inp.focus();
-}
-function exwClose(refocus) {
-  EXW_OPEN = false; renderExamWho();
-  if (refocus) { var b = document.getElementById('exwOpenBtn'); if (b) b.focus(); }
-}
-function exwPick_(roll) {
-  var s = null;
-  for (var i = 0; i < DATA.students.length; i++) if (String(DATA.students[i].roll) === String(roll)) { s = DATA.students[i]; break; }
-  if (!s) return;
-  EXW_OPEN = false;
-  if (examTab !== 'mine') { examTab = 'mine'; var c = document.getElementById('examCard'), mt = c && c.querySelector('.exam-tab[data-ex="mine"]'); if (mt) { var tabs = mt.parentNode.querySelectorAll('.exam-tab'); for (var j = 0; j < tabs.length; j++) tabs[j].classList.toggle('active', tabs[j] === mt); } }
-  setViewStudent(s, 'exam');
-  renderExams();
-  examAnnounce_();
-}
-function exwClick(e) { var it = e.target.closest('.who-item'); if (it) exwPick_(it.getAttribute('data-roll')); }
-function exwKey(e) {
-  var items = [].slice.call(document.querySelectorAll('#exwList .who-item'));
-  var idx = items.findIndex(function (x) { return x.classList.contains('active'); });
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-    e.preventDefault(); if (!items.length) return;
-    if (idx >= 0) items[idx].classList.remove('active');
-    idx = e.key === 'ArrowDown' ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
-    items[idx].classList.add('active'); items[idx].scrollIntoView({ block: 'nearest' });
-  } else if (e.key === 'Enter') {
-    e.preventDefault(); if (idx >= 0) exwPick_(items[idx].getAttribute('data-roll'));
-  } else if (e.key === 'Escape') {
-    e.preventDefault(); exwClose(true);
-  }
-}
-/* After a switch: say whose exams these are, and keep focus in the card. */
-function examAnnounce_() {
-  var live = document.getElementById('examLive');
-  if (live) live.textContent = viewStudent ? 'Showing ' + viewStudent.name + '’s exams' : 'Showing your exams';
-  var f = document.getElementById(viewStudent && selectedStudent ? 'exwBackBtn' : 'exwOpenBtn');
-  if (f) f.focus();
-}
-function examBackMine() {
-  trackAnalytics('', '', 'back', 'exam_friend');
-  EXW_OPEN = false;
-  setViewStudent(null);
-  renderExams();
-  examAnnounce_();
-}
 function setExamTab(tab, btn) {
   examTab = tab;
   var tabs = btn.parentNode.querySelectorAll('.exam-tab');
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i] === btn);
   renderExams();
   trackAnalytics('', '', 'tab:' + tab, 'exam_tab');
-}
-
-function toggleExams(btn) {
-  var card = btn.closest('.exam-card');
-  var open = card.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  btn.querySelector('.rt').classList.toggle('open', open);
-  if (open && !ttWho()) {
-    card.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.querySelector('.rt').classList.remove('open');
-    promptForName('Choose <b>your name</b> to see your exam timetable.');
-    trackAnalytics('', '', '', 'exam_blocked_noname');
-    return;
-  }
-  try { localStorage.setItem('examsSeen', '1'); } catch (e) {}
-  var badge = btn.querySelector('.exam-badge');
-  if (badge) badge.style.display = 'none';
-  trackAnalytics('', '', 'tab:' + examTab, open ? 'exam_open' : 'exam_close');
 }
 
 function promptForName(msg) {
@@ -4679,6 +4582,7 @@ window.addEventListener('popstate', function (e) {
 function openTabFromUrl() {
   var id = location.hash.slice(1) || 'home';
   if (id === 'free') { goFreeTogether(); return; }
+  if (id === 'exams' && EXAMS && EXAMS.length) { goMainTab('tt'); setClassesMode('exams'); return; }
   if (['home','tt','faculty','food','students','subjects'].indexOf(id) < 0) id = 'home';
   var map = { home: 0, food: 1, tt: 2, faculty: 3, students: 4, subjects: 5 };
   var view = id === 'subjects' ? 'subjects' : null;
@@ -5394,7 +5298,7 @@ window.addEventListener('offline', updateOfflineBanner);
 var HDR = (function () {
   var st = null, raf = null;
   function hasBack(id) { return !!id && id !== 'home'; }
-  function hasToggle(id) { return id === 'tt' && document.body.getAttribute('data-classes') !== 'free'; }
+  function hasToggle(id) { return id === 'tt' && (document.body.getAttribute('data-classes') || 'tt') === 'tt'; }
   function title(id) { return titleHtml(id); }
   function begin(from, to, dir) {
     end();
@@ -6234,10 +6138,8 @@ function showPeopleView(v) {
 function goExams() {
   if (viewStudent) setViewStudent(null);   // the Today chip is personal: always your exams
   goMainTab('tt');
-  var c = document.getElementById('examCard');
-  if (!c) return;
-  if (!c.classList.contains('open')) { var hd = c.querySelector('.exam-hd'); if (hd) hd.click(); }
-  setTimeout(function () { c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+  setClassesMode('exams');
+  window.scrollTo(0, 0);
 }
 
 /* Top app bar picks up a container colour once content scrolls under it (M3 "on scroll" state) */
