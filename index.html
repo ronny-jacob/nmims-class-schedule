@@ -737,6 +737,8 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .cg-name{display:inline;padding:0;border:none;background:none;color:inherit;font:var(--md-sys-typescale-title-large);text-align:left;cursor:pointer;text-decoration:underline transparent;text-underline-offset:3px;transition:text-decoration-color var(--md-sys-motion-duration-short4)}
 @media(hover:hover){.cg-name:hover{text-decoration-color:currentColor}}
 .cg-rows.many .cg-name{font:var(--md-sys-typescale-title-medium)}
+.cg-grp{margin:4px 0 -4px;font:var(--md-sys-typescale-label-large);letter-spacing:.1px;color:var(--md-sys-color-tertiary)}
+.cg-rows.many .cg-row{gap:16px}.cg-rows.many .cg-av{width:32px;height:32px;font:var(--md-sys-typescale-label-large)}
 .cg-co{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px}
 .cg-chip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--md-sys-shape-corner-small);background:color-mix(in srgb,var(--md-sys-color-tertiary) 14%,transparent);font:var(--md-sys-typescale-label-large);letter-spacing:.1px}
 .cg-n{flex:none;font:var(--md-sys-typescale-label-large);color:var(--md-sys-color-tertiary);white-space:nowrap}
@@ -4909,12 +4911,22 @@ function cgCheered_() { try { return JSON.parse(localStorage.getItem('cgCheered'
 function cgJoin_(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 function cgPhr_(r) { return r.type === 'final' ? 'Final placement' : 'PPO'; }
 function cgCount_(n) { return n ? CG_CLAP + n : ''; }
-function cgRow_(r) {
+function cgRow_(r, slim) {
   var who = r.roster || r.name, n = CG_COUNTS[cgKey_(r)] || 0;
   return '<div class="cg-row"><span class="cg-av" aria-hidden="true">' + he(initialsOf(r.name)) + '</span><div class="cg-who">' +
     '<button type="button" class="cg-name" onclick="cgPerson_(this.dataset.n)" data-n="' + he(who) + '">' + he(r.name) + '</button>' + (isSPCName(r.name) || isSPCName(r.roster) ? SPC_MARK : '') +
-    '<div class="cg-co"><span class="cg-chip">' + he(r.company || '') + '</span><span>' + cgPhr_(r) + '</span></div></div>' +
+    (slim ? '' : '<div class="cg-co"><span class="cg-chip">' + he(r.company || '') + '</span><span>' + cgPhr_(r) + '</span></div>') + '</div>' +
     (n ? '<span class="cg-n" aria-label="' + n + ' congratulations">' + cgCount_(n) + '</span>' : '') + '</div>';
+}
+// Same company and type together, biggest group first (ties keep announcement order).
+function cgGroups_(rec) {
+  var g = [], ix = {};
+  for (var i = 0; i < rec.length; i++) {
+    var k = rec[i].company + '|' + rec[i].type;
+    if (!(k in ix)) { ix[k] = g.length; g.push({ company: rec[i].company, type: rec[i].type, people: [], at: i }); }
+    g[ix[k]].people.push(rec[i]);
+  }
+  return g.sort(function (a, b) { return b.people.length - a.people.length || a.at - b.at; });
 }
 function renderCongrats_() {
   var el = document.getElementById('congrats'); if (!el || !CG) return;
@@ -4932,16 +4944,26 @@ function renderCongrats_() {
       '<span class="cg-note">' + (total ? '<b>' + total + (total === 1 ? ' classmate' : ' classmates') + '</b> congratulated you' : 'Your classmates can congratulate you here') + '</span></div>' +
       (others.length ? '<div class="cg-also">Also placed: ' + cgJoin_(others.slice(0, 3).map(function (r) { return he(shortPlaceName(r.name, rec.map(function (q) { return q.name; }))); }).concat(others.length > 3 ? [(others.length - 3) + ' more'] : [])) + '</div>' : '');
   } else {
-    var many = rec.length > 3 && !CG.all, body;
+    var big = rec.length > 3, many = big && !CG.all, gs = cgGroups_(rec), body;
+    var ordered = [].concat.apply([], gs.map(function (q) { return q.people; }));
+    var cos = [], cn = {};  // distinct companies (PPO and final at one company count once), biggest first
+    for (var o = 0; o < ordered.length; o++) { var co = ordered[o].company; if (!(co in cn)) { cn[co] = 0; cos.push(co); } cn[co]++; }
+    cos.sort(function (a, b) { return cn[b] - cn[a]; });
     if (many) {
-      var raw = rec.map(function (r) { return r.name; }), av = '', names = [];
-      for (var a = 0; a < Math.min(4, rec.length); a++) av += '<span class="cg-av">' + he(initialsOf(rec[a].name)) + '</span>';
-      if (rec.length > 4) av += '<span class="cg-av more">+' + (rec.length - 4) + '</span>';
-      for (var b = 0; b < 3; b++) names.push('<b>' + he(shortPlaceName(rec[b].name, raw)) + '</b>');
-      body = '<div class="cg-rows"><div class="cg-stack" aria-hidden="true">' + av + '</div><div class="cg-sum">' + cgJoin_(names.concat([(rec.length - 3) + ' others'])) + '</div></div>';
-    } else body = '<div class="cg-rows' + (rec.length > 3 ? ' many' : '') + '">' + rec.map(cgRow_).join('') + '</div>';
+      var raw = rec.map(function (r) { return r.name; }), av = '', names = [], chips = '';
+      for (var a = 0; a < Math.min(4, ordered.length); a++) av += '<span class="cg-av">' + he(initialsOf(ordered[a].name)) + '</span>';
+      if (ordered.length > 4) av += '<span class="cg-av more">+' + (ordered.length - 4) + '</span>';
+      for (var b = 0; b < 3; b++) names.push('<b>' + he(shortPlaceName(ordered[b].name, raw)) + '</b>');
+      for (var c = 0; c < Math.min(3, cos.length); c++) chips += '<span class="cg-chip">' + he(cos[c]) + (cn[cos[c]] > 1 ? ' &middot; ' + cn[cos[c]] : '') + '</span>';
+      if (cos.length > 3) chips += '<span class="cg-chip">+' + (cos.length - 3) + '</span>';
+      body = '<div class="cg-rows"><div class="cg-stack" aria-hidden="true">' + av + '</div><div class="cg-sum">' + cgJoin_(names.concat([(rec.length - 3) + ' others'])) + '</div><div class="cg-co">' + chips + '</div></div>';
+    } else if (big) {
+      body = '<div class="cg-rows many">' + gs.map(function (q) {
+        return '<div class="cg-grp">' + he(q.company) + ' &middot; ' + cgPhr_(q) + '</div>' + q.people.map(function (r) { return cgRow_(r, true); }).join('');
+      }).join('') + '</div>';
+    } else body = '<div class="cg-rows">' + rec.map(function (r) { return cgRow_(r); }).join('') + '</div>';
     var keys = rec.map(cgKey_), done = cgCheered_(), all = keys.every(function (k) { return done.indexOf(k) >= 0; });
-    html = '<div class="cg-head">' + CG_IC + '<span class="cg-eyebrow">' + (rec.length > 1 ? rec.length + ' new placements' : 'New placement') + '</span>' + x + '</div>' + body +
+    html = '<div class="cg-head">' + CG_IC + '<span class="cg-eyebrow">' + (rec.length > 1 ? rec.length + ' new placements' + (cos.length > 1 ? ' &middot; ' + cos.length + ' companies' : '') : 'New placement') + '</span>' + x + '</div>' + body +
       '<div class="cg-foot">' + (all ? '<button type="button" class="cg-btn done" aria-disabled="true">' + CG_CHECK + 'Congratulated</button>'
         : '<button type="button" class="cg-btn" onclick="cgCheer_(this)">' + CG_CLAP + (rec.length > 1 ? 'Congratulate all' : 'Congratulate') + '</button>') +
       (many ? '<button type="button" class="text-btn cg-more" onclick="CG.all=true;trackAnalytics(\'\',\'\',\'\',\'celebrate_expand\');renderCongrats_();layoutToday()">Show all</button>' : '') + '</div>';
