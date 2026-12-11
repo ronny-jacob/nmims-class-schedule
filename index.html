@@ -486,7 +486,7 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .exam-table td.exam-day{font:var(--md-sys-typescale-title-small);color:var(--md-sys-color-on-surface)}
 .exam-table td.exam-day small{display:block;font:var(--md-sys-typescale-body-small);color:var(--md-sys-color-on-surface-variant)}
 .exam-subs{display:flex;flex-wrap:wrap;gap:4px}
-.exam-sub{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--md-sys-shape-corner-small);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-label-medium);letter-spacing:.5px}
+.exam-sub{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:3px 8px;border-radius:var(--md-sys-shape-corner-small);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-label-medium);letter-spacing:.5px}
 .exam-sub.own{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);box-shadow:none}
 .exam-you{font:var(--md-sys-typescale-label-medium);color:var(--md-sys-color-primary)}
 .exam-noexam{font:var(--md-sys-typescale-body-small);color:var(--md-sys-color-on-surface-variant);font-style:italic}
@@ -2946,7 +2946,27 @@ function renderTimetable() {
   gridEl.innerHTML = html;
 }
 
-var EXAMS = [];
+/* Trim V end-term exams (notice dated 16 Nov 2026). k = our subject code, so "Yours" matches IB_A/IB_B etc.; null = not taught in this batch. */
+var EXAMS = [
+  { d: 'Mon, 4 Jan', sub: 'Monday, 4 January 2027',
+    m: [{ n: 'Digital Marketing', c: '803MK0E002', k: 'DM' }],
+    a: [{ n: 'Financial Risk Management', c: '803FI0E021', k: null }, { n: 'International Finance', c: '803FI0E023', k: 'IF' }, { n: 'Organization Development & Change', c: '803HR0E016', k: null }] },
+  { d: 'Tue, 5 Jan', sub: 'Tuesday, 5 January 2027',
+    m: [{ n: 'Mergers, Acquisitions and Corporate Restructuring', c: '803BE0E015', k: 'MACR' }],
+    a: [{ n: 'Business Strategies for the New Economy', c: '803BE0E042', k: null }] },
+  { d: 'Wed, 6 Jan', sub: 'Wednesday, 6 January 2027',
+    m: [{ n: 'Services Marketing', c: '803MK0E021', k: 'SM' }],
+    a: [{ n: 'Games of Strategy', c: '803BE0E039', k: 'GS' }, { n: 'Fixed Income Securities & Debt Markets', c: '803FI0E022', k: null }] },
+  { d: 'Thu, 7 Jan', sub: 'Thursday, 7 January 2027',
+    m: [{ n: 'Investment Banking', c: '803FI0E024', k: 'IB' }],
+    a: [{ n: 'Performance Management at Work', c: '803HR0E037', k: 'PM' }, { n: 'Machine Learning for Managers', c: '803AN0E034', k: null }] },
+  { d: 'Fri, 8 Jan', sub: 'Friday, 8 January 2027',
+    m: [{ n: 'Strategic Brand Management', c: '803MK0E063', k: 'SBM' }],
+    a: [{ n: 'Retail Strategy', c: '803MK0E077', k: null }] },
+  { d: 'Sat, 9 Jan', sub: 'Saturday, 9 January 2027',
+    m: [{ n: 'Wealth Management', c: '803FI0E027', k: 'WM' }, { n: 'People Analytics', c: '803AN0E031', k: null }],
+    a: [{ n: 'Logistics Management', c: '803OP0E015', k: null }, { n: 'Corporate Turnaround', c: '803BE0E002', k: 'CTA' }, { n: 'Behavioural Finance', c: '803FI0E054', k: null }] }
+];
 
 function examOwn(siteKey) {
   var who = ttWho();
@@ -5023,6 +5043,7 @@ return null;
 rL();rB();rT('iv');rT('v');rT('vi');
 renderFoodMenu();
 renderUpNext();
+renderExams(); // exam chip on Today even before a name is chosen
 setInterval(renderUpNext, 60000);
 setInterval(function () { try { syncHeaderTitle(true); } catch (e) {} }, 60000);
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) { renderUpNext(); if (foodRange === 'today') renderFoodMenu(); } });
