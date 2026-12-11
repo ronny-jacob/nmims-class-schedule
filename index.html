@@ -720,32 +720,21 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 /* ══ Banners, snackbars, FAB ══ */
 .offline-banner{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;border-radius:var(--md-sys-shape-corner-medium);background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium)}
 .offline-banner::before{content:'';flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i-wifi-off) center/contain no-repeat;mask:var(--i-wifi-off) center/contain no-repeat}
-.celeb{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:12px;max-height:0;overflow:hidden;padding:0 8px 0 16px;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);opacity:0;box-shadow:none;transition:max-height var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized),padding var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized),opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
-.celeb{visibility:hidden}
-.celeb.show,.celeb.hiding{visibility:visible}
-.celeb.show{max-height:96px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px 16px;opacity:1;box-shadow:var(--md-sys-elevation-level2)}
-.celeb.hiding{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
-@media (min-width:600px){.celeb{left:80px}}
-.celeb-icon{font-size:20px;line-height:1}
-.celeb-body{flex:1;min-width:0;display:flex;align-items:center}
-.celeb-track{overflow:hidden;white-space:nowrap;font:var(--md-sys-typescale-body-medium);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.celeb-track.drag{cursor:grabbing}
-.celeb-inner{display:inline-block;white-space:nowrap;will-change:transform}
-.celeb-item{display:inline-block;white-space:nowrap}
-.celeb-item b{font-weight:700}
-.celeb-item em{font-style:normal;font-weight:500;color:var(--md-sys-color-tertiary)}
-.celeb-item .ce-emoji{font-style:normal}
-.celeb-sep{margin:0 24px;opacity:.6}
-.celeb-x{color:var(--md-sys-color-on-tertiary-container)}
 .celeb-confetti{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
-.celeb-confetti div{position:absolute;border-radius:2px;animation:celebFall linear infinite}
-.celeb-confetti .rib{width:8px;height:13px;border-radius:2px}
-.celeb-confetti .dot{border-radius:50%}
-.celeb-confetti .sq{border-radius:2px}
-@keyframes celebFall{0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}8%{opacity:.85}100%{transform:translate3d(var(--drift,0px),108vh,0) rotate(var(--rot,720deg));opacity:.85}}
+/* Congrats card (Today, top): M3 filled card in the celebration role. Static text, no motion but one burst. */
+.congrats{display:flex;align-items:flex-start;gap:16px;padding:12px 4px 12px 16px;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
+.congrats[hidden]{display:none}
+.cg-ic{flex:none;width:24px;height:24px;margin-top:2px;color:var(--md-sys-color-tertiary)}
+.cg-text{flex:1;min-width:0}
+.cg-title{font:var(--md-sys-typescale-title-medium);letter-spacing:.15px}
+.cg-title b{font-weight:500}
+.cg-sub{margin-top:4px;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px}
+.cg-sub em{font-style:normal;font-weight:500}
+.cg-more{height:40px;margin:4px 0 -8px -12px;color:var(--md-sys-color-on-tertiary-container)}
+.congrats .celeb-x{margin:-4px 0;color:var(--md-sys-color-on-tertiary-container)}
+#panel-home[data-fit="1"] .congrats{flex:none}
 .celeb-burst{position:absolute;border-radius:50%;animation:celebBurst .95s var(--md-sys-motion-easing-emphasized-decelerate) forwards}
 @keyframes celebBurst{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--bx,0px),var(--by,0px)) scale(.2);opacity:0}}
-.celeb-fade{opacity:0!important;transition:opacity 1.2s var(--md-sys-motion-easing-standard)}
 /* snackbar */
 .dntc-toast{position:fixed;z-index:60;left:16px;right:16px;bottom:calc(80px + 16px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;padding:14px 8px 14px 16px;border-radius:var(--md-sys-shape-corner-extra-small);background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);box-shadow:var(--md-sys-elevation-level3);opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none;transition:opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate),visibility var(--md-sys-motion-duration-medium2)}
 .dntc-toast.show{opacity:1;transform:none;visibility:visible;pointer-events:auto}
@@ -1179,7 +1168,6 @@ button.tb,button.rn{height:32px}
 .love-more>summary::before{content:'';position:absolute;left:0;right:0;top:50%;height:48px;transform:translateY(-50%)}
 .id-actions{gap:16px 8px}
 .celeb-x::after,.sf-x::after,.love-x::after,.dntc-x::after{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%)}
-.celeb-x{width:48px;height:48px}
 #mainTabs.pill-group:not(#mainNav) .pill{height:48px;min-height:48px}
 @media(max-width:359px){.top-bar .tt-vt-btn{min-width:40px;padding:0 8px}.top-bar .tt-view-toggle{margin-right:0}.top-title{font:var(--md-sys-typescale-title-medium)}.pill-group:not(#mainNav) .pill{padding:0 8px}}
 /* Header during a page change: two titles cross-fade (M3 fade-through) while sliding a little
@@ -1261,13 +1249,6 @@ button.tb,button.rn{height:32px}
 </style>
 </head>
 <body data-tab="home">
-<div id="celebrate" class="celeb" aria-live="polite">
-  <div class="celeb-icon">&#127881;</div>
-  <div class="celeb-body">
-    <div class="celeb-track" id="celebTrack"><div class="celeb-inner" id="celebInner"></div></div>
-  </div>
-  <button type="button" class="celeb-x" onclick="trackAnalytics('','','','celebrate_dismiss');dismissCelebration()" aria-label="Dismiss">&#215;</button>
-</div>
 <div id="celebConfetti" class="celeb-confetti" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <h1 class="sr-only"><span translate="no">NMIMS</span> Class Companion</h1>
@@ -1338,6 +1319,7 @@ button.tb,button.rn{height:32px}
   <div id="panel-home" class="panel active">
     <h2 class="sr-only">Today</h2>
     <div class="today-fit" id="todayFit">
+    <section id="congrats" class="congrats" aria-label="Placement news" hidden></section>
     <section id="upNext" class="upnext" aria-label="Up next" aria-live="polite"></section>
     <button type="button" class="today-search" onclick="openFriendTimetable()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z"/></svg><span>Search a friend&rsquo;s timetable</span></button>
     <div class="today-actions" role="group" aria-label="Portals">
@@ -4821,36 +4803,13 @@ function rAll(){rL();rB();rT('iv');rT('v');rT('vi');
   if(at==='matrix')rMx();
   var sp=document.getElementById('panel-subjects');
   if(sp&&sp.classList.contains('active'))rSu();}
-function ceBombard_(){
-  var host = document.getElementById('celebConfetti');
-  if (!host || host.__started) return;
-  var colors = ['#e8b23c','#c67840','#7a9a5a','#766096','#e05a3c','#9fb86a','#c98bdb','#f0a33d'];
-  var n = Math.min(46, Math.max(14, Math.floor(window.innerWidth / 34)));
-  var shapes = ['rib','dot','sq'];
-  for (var i = 0; i < n; i++) {
-    var p = document.createElement('div');
-    p.className = shapes[i % 3];
-    p.style.left = (Math.random() * 100) + '%';
-    p.style.width = (5 + Math.random() * 4) + 'px';
-    p.style.height = (7 + Math.random() * 7) + 'px';
-    p.style.background = colors[i % colors.length];
-    p.style.setProperty('--drift', ((Math.random() * 140) - 70) + 'px');
-    p.style.setProperty('--rot', (Math.random() > .5 ? '' : '-') + (360 + Math.random() * 540) + 'deg');
-    p.style.animationDuration = (5 + Math.random() * 5) + 's';
-    p.style.animationDelay = (Math.random() * 7) + 's';
-    p.style.opacity = 0.35 + Math.random() * 0.35;
-    host.appendChild(p);
-  }
-  host.__started = true;
-  setTimeout(function(){ host.classList.add('celeb-fade'); }, 9000);
-  setTimeout(function(){ dismissCelebration(); }, Math.max(19200, celebPassMs || 19200));
-}
 function ceBurst_(el) {
   var host = document.getElementById('celebConfetti');
   if (!host || !el) return;
   var r = el.getBoundingClientRect();
   var x = r.left + r.width / 2, y = r.top + r.height / 2;
-  var colors = ['#e8b03c','#c67840','#7a9a5a','#766096','#e05a3c','#f0a33d'];
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cs = getComputedStyle(document.documentElement), colors = ['primary','tertiary','secondary','error','primary-container','tertiary-container'].map(function (t) { return cs.getPropertyValue('--md-sys-color-' + t).trim(); });
   for (var i = 0; i < 20; i++) {
     var p = document.createElement('div');
     p.className = 'celeb-burst';
@@ -4905,124 +4864,54 @@ function shortPlaceName(name, all){
   }
   return lb;
 }
-var celebInner = null, celebPos = 0, celebLoop = 0, celebAuto = true, celebRaf = null, celebVel = 110, celebHold = 0, celebShift = 0, celebPassMs = 0;function celebWrap_(p){
-   if (celebLoop <= 0) return 0;
-   var m = p % celebLoop;
-   if (m < 0) m += celebLoop;
-   return m;
- }
- function celebFrame_(ts){
-   if (!celebInner) return;
-   if (celebHold > 0) { celebHold--; celebLast_ = ts; celebInner.style.transform = 'translate3d(' + (celebShift - celebPos) + 'px,0,0)'; celebRaf = requestAnimationFrame(celebFrame_); return; }
-   if (celebAuto) celebPos = celebWrap_(celebPos + celebVel * (ts - (celebLast_ || ts)) / 1000);
-   celebLast_ = ts;
-   celebInner.style.transform = 'translate3d(' + (celebShift - celebPos) + 'px,0,0)';
-   celebRaf = requestAnimationFrame(celebFrame_);
-  }
-var celebLast_ = 0;
-var celebStartX_ = 0, celebStartPos_ = 0;
-function celebDown_(e){
-  celebAuto = false;
-  celebStartX_ = e.clientX;
-  celebStartPos_ = celebPos;
-  var t = document.getElementById('celebTrack');
-  if (t) t.classList.add('drag');
-  try { e.preventDefault(); } catch(err) {}
+/* Congrats card: recent placements (DATA.placements_window_days) as a static card at the top of Today.
+   Dismissed = hidden until a new placement arrives (celebSeen holds the set it was dismissed for). */
+var CG = null;
+function cgList_(arr, max, more, all) {
+  var a = all || arr.length <= max ? arr.slice() : arr.slice(0, max).concat([(arr.length - max) + more]);
+  return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 }
-function celebMove_(e){
-  if (celebAuto) return;
-  var dx = e.clientX - celebStartX_;
-  celebPos = celebWrap_(celebStartPos_ - dx);
-}
-function celebUp_(){
-  celebAuto = true;
-  var t = document.getElementById('celebTrack');
-  if (t) t.classList.remove('drag');
-}
-function buildCelebration(){
-  var rec = recentPlacements();
-  var banner = document.getElementById('celebrate');
-  if (!rec.length || !banner) return;
-  var track = document.getElementById('celebTrack');
-  var allNames = [];
-  for (var a = 0; a < rec.length; a++) allNames.push(rec[a].name);
-  var items = [];
-  var ce = ['🎉','🎊','🥳','🎈','🎆','🎇','🎺','🥇','🏆','🌟'];
-  function pickEmojis() {
-    var i = (Math.random() * ce.length) | 0;
-    var j = (Math.random() * (ce.length - 1)) | 0;
-    if (j >= i) j++;
-    return [ce[i], ce[j]];
-  }
-  // Group every placement in the window into one line per type — "Congrats
-  // A, B and C, on securing Final Placements at X, Y and Z" — instead of
-  // one sentence per student, per company or per day.
-  var groups = [], gIndex = {};
+function renderCongrats_() {
+  var el = document.getElementById('congrats'); if (!el || !CG) return;
+  var rec = CG.rec, names = [], raw = [], fin = [], ppo = [];
+  for (var i = 0; i < rec.length; i++) raw.push(rec[i].name);
   for (var j = 0; j < rec.length; j++) {
-    var key = rec[j].type || '';
-    if (!(key in gIndex)) { gIndex[key] = groups.length; groups.push({ type: rec[j].type, companies: [], names: [] }); }
-    var grp = groups[gIndex[key]];
-    var comp = rec[j].company || '';
-    if (grp.companies.indexOf(comp) === -1) grp.companies.push(comp);
-    grp.names.push(rec[j].name); (grp.spc = grp.spc || []).push(isSPCName(rec[j].name) || isSPCName(rec[j].roster));
+    var r = rec[j];
+    names.push('<b>' + he(shortPlaceName(r.name, raw)) + '</b>' + (isSPCName(r.name) || isSPCName(r.roster) ? SPC_MARK : ''));
+    var list = r.type === 'final' ? fin : ppo, c = he(r.company || '');
+    if (c && list.indexOf(c) < 0) list.push(c);
   }
-  for (var g = 0; g < groups.length; g++) {
-    var grp = groups[g];
-    var e = pickEmojis();
-    var multi = grp.companies.length > 1;
-    var phr = (grp.type === 'final')
-      ? (multi ? 'on securing final placements at' : 'on securing a final placement at')
-      : (multi ? 'on securing PPOs at' : 'on securing a PPO at');
-    var comps = [];
-    for (var c = 0; c < grp.companies.length; c++) comps.push(he(grp.companies[c]));
-    var compTxt = comps.length === 1 ? comps[0]
-      : (comps.length === 2 ? comps[0] + ' and ' + comps[1]
-      : comps.slice(0, -1).join(', ') + ' and ' + comps[comps.length - 1]);
-    var short = [];
-    for (var n = 0; n < grp.names.length; n++) short.push(shortPlaceName(grp.names[n], allNames));
-    var joined;
-    var esc = [];
-    for (var s = 0; s < short.length; s++) esc.push(he(short[s]) + (grp.spc[s] ? SPC_MARK : ''));
-    if (esc.length === 1) joined = '<b>' + esc[0] + '</b>';
-    else if (esc.length === 2) joined = '<b>' + esc[0] + '</b> and <b>' + esc[1] + '</b>';
-    else joined = '<b>' + esc.slice(0, -1).join('</b>, <b>') + '</b> and <b>' + esc[esc.length - 1] + '</b>';
-    items.push('<span class="celeb-sep">&#183;</span><span class="celeb-item"><i class="ce-emoji">' + e[0] + '</i> Congrats ' + joined + ', ' + phr + ' <em>' + compTxt + '</em> <i class="ce-emoji">' + e[1] + '</i></span>');
-  }
-  items.push('<span class="celeb-sep">&#183;</span>');
-  var seq = items.join('');
-  var inner = document.getElementById('celebInner');
-  inner.innerHTML = seq;
-  var w = inner.getBoundingClientRect().width;
-  var trackW = track.clientWidth || banner.clientWidth || window.innerWidth;
-  var reps = Math.max(8, Math.ceil((trackW * 2) / (w || 1)));
-  if (reps % 2 !== 0) reps++;
-  inner.innerHTML = new Array(reps + 1).join(seq);
-  var halfW = inner.getBoundingClientRect().width / 2;
-celebInner = inner;
-  celebLoop = halfW;
-  celebShift = 0;
-  celebPos = 0;
-  celebAuto = true;
-  celebVel = Math.max(24, Math.min(55, window.innerWidth / 26));
-  celebHold = 45;
-  celebPassMs = Math.ceil((w + trackW) / celebVel * 1000) + Math.ceil(celebHold / 60 * 1000);
-  track.addEventListener('pointerdown', celebDown_);
-  track.addEventListener('pointermove', celebMove_);
-  track.addEventListener('pointerup', celebUp_);
-  track.addEventListener('pointercancel', celebUp_);
-  track.addEventListener('pointerleave', celebUp_);
-  celebRaf = requestAnimationFrame(celebFrame_);
-  banner.classList.add('show');
-  ceBombard_();
-  if (groups.length <= 3) {
-    setTimeout(function(){ ceBurst_(banner); }, 520);
+  var cut = !CG.all && (names.length > 3 || fin.length > 3 || ppo.length > 3);
+  var sub = [];
+  if (fin.length) sub.push((fin.length > 1 ? 'Final placements at ' : 'Final placement at ') + '<em>' + cgList_(fin, 3, ' more', CG.all) + '</em>');
+  if (ppo.length) sub.push((ppo.length > 1 ? 'PPOs at ' : 'PPO at ') + '<em>' + cgList_(ppo, 3, ' more', CG.all) + '</em>');
+  el.innerHTML = '<svg class="msi cg-ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m80-80 200-560 360 360L80-80Zm132-132 282-100-182-182-100 282Zm370-246-42-42 224-224q32-32 77-32t77 32l24 24-42 42-24-24q-14-14-35-14t-35 14L582-458ZM422-618l-42-42 24-24q14-14 14-34t-14-34l-26-26 42-42 26 26q32 32 32 76t-32 76l-24 24Zm80 80-42-42 144-144q14-14 14-35t-14-35l-64-64 42-42 64 64q32 32 32 77t-32 77L502-538Zm160 160-42-42 64-64q32-32 77-32t77 32l64 64-42 42-64-64q-14-14-35-14t-35 14l-64 64ZM212-212Z"/></svg>' +
+    '<div class="cg-text"><p class="cg-title">Congrats ' + cgList_(names, 3, ' others', CG.all) + '</p><p class="cg-sub">' + sub.join(' &middot; ') + '</p>' +
+    (cut ? '<button type="button" class="text-btn cg-more" onclick="CG.all=true;trackAnalytics(\'\',\'\',\'\',\'celebrate_expand\');renderCongrats_();layoutToday()">Show all</button>' : '') + '</div>' +
+    '<button type="button" class="celeb-x" onclick="trackAnalytics(\'\',\'\',\'\',\'celebrate_dismiss\');dismissCelebration()" aria-label="Dismiss congratulations"></button>';
+}
+function buildCelebration() {
+  var el = document.getElementById('congrats'); if (!el) return;
+  var rec = recentPlacements();
+  var sig = rec.map(function (r) { return r.date + ':' + r.name; }).join('|'), seen = '', burst = '';
+  try { seen = localStorage.getItem('celebSeen') || ''; burst = localStorage.getItem('celebBurst') || ''; } catch (e) {}
+  if (!rec.length || seen === sig) { el.hidden = true; return; }
+  CG = { rec: rec, sig: sig, all: false };
+  renderCongrats_();
+  el.hidden = false;
+  layoutToday();
+  trackAnalytics('', '', 'n:' + rec.length, 'celebrate_shown');
+  // One burst per new set of placements, only while Today is on screen.
+  if (burst !== sig && document.getElementById('panel-home').classList.contains('active')) {
+    try { localStorage.setItem('celebBurst', sig); } catch (e) {}
+    setTimeout(function () { ceBurst_(el.querySelector('.cg-ic')); }, 450);
   }
 }
 function dismissCelebration() {
-  var b = document.getElementById('celebrate');
-  if (b) { b.classList.add('hiding'); b.classList.remove('show'); }
-  var host = document.getElementById('celebConfetti');
-  if (host) host.innerHTML = '';
+  var el = document.getElementById('congrats'); if (!el) return;
+  el.hidden = true;
+  if (CG) try { localStorage.setItem('celebSeen', CG.sig); } catch (e) {}
+  layoutToday();
 }
 function placedMatch(name){
   if (!DATA.placements) return null;
