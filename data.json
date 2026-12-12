@@ -2565,7 +2565,224 @@
       "div": ""
     }
   ],
-  "timetable_next": [],
+  "timetable_next": [
+    {
+      "day": "Mon",
+      "time": "10:10-11:40",
+      "subject": "IF",
+      "raw_text": "IF\nProf Vittal\nLR 07, 2nd floor",
+      "professor": "Prof Vittal",
+      "room": "LR 07, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Mon",
+      "time": "11:50-1:20",
+      "subject": "IF",
+      "raw_text": "IF\nProf Vittal\nLR 07, 2nd floor",
+      "professor": "Prof Vittal",
+      "room": "LR 07, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Mon",
+      "time": "2:00-3:30",
+      "subject": "MACR",
+      "raw_text": "MACR\nL07, 2nd floor\nDr Narender Vunyale",
+      "professor": "Dr Narender Vunyale",
+      "room": "L07, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Mon",
+      "time": "10:10-11:40",
+      "subject": "DM",
+      "raw_text": "DM\nProf Venugopal\nLR 06, 2nd floor",
+      "professor": "Prof Venugopal",
+      "room": "LR 06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Mon",
+      "time": "11:50-1:20",
+      "subject": "DM",
+      "raw_text": "DM\nProf Venugopal\nLR 06, 2nd floor",
+      "professor": "Prof Venugopal",
+      "room": "LR 06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Mon",
+      "time": "3:40-5:10",
+      "subject": "WM",
+      "raw_text": "WM\n5:20 pm to 6:50 pm\nDr Showkat Ahmad\nL06, 2nd floor",
+      "professor": "Dr Showkat Ahmad",
+      "room": "L06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Tue",
+      "time": "10:10-11:40",
+      "subject": "IB_B",
+      "raw_text": "IB Div B\nDr Narender Vunyale\nL07, 2nd floor",
+      "professor": "Dr Narender Vunyale",
+      "room": "L07, 2nd floor",
+      "div": "Div B"
+    },
+    {
+      "day": "Tue",
+      "time": "11:50-1:20",
+      "subject": "PM",
+      "raw_text": "PM\n(11:55am to 1:25pm)\nL06, 2nd floor\nDr Sasmita Misra",
+      "professor": "Dr Sasmita Misra",
+      "room": "L06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Tue",
+      "time": "2:00-3:30",
+      "subject": "VA",
+      "raw_text": "VA\nDr Kamran\nL06, 2nd floor",
+      "professor": "Dr Kamran",
+      "room": "L06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Tue",
+      "time": "3:40-5:10",
+      "subject": "CTA_A",
+      "raw_text": "CT-A\nRescheduled class\nDr Dileep Kumar\nL06,2nd floor",
+      "professor": "Dr Dileep Kumar",
+      "room": "L06,2nd floor",
+      "div": "Div A"
+    },
+    {
+      "day": "Tue",
+      "time": "6:00-7:30",
+      "subject": "CTA_B",
+      "raw_text": "CT-B\nRescheduled class\nDr Dileep Kumar\nL06,2nd floor",
+      "professor": "Dr Dileep Kumar",
+      "room": "L06,2nd floor",
+      "div": "Div B"
+    },
+    {
+      "day": "Tue",
+      "time": "10:10-11:40",
+      "subject": "PM",
+      "raw_text": "PM\nL06, 2nd floor\nDr Sasmita Misra",
+      "professor": "Dr Sasmita Misra",
+      "room": "L06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Wed",
+      "time": "10:10-11:40",
+      "subject": "CTA_A",
+      "raw_text": "CT-A\nDr Dileep Kumar\nL06,2nd floor",
+      "professor": "Dr Dileep Kumar",
+      "room": "L06,2nd floor",
+      "div": "Div A"
+    },
+    {
+      "day": "Wed",
+      "time": "11:50-1:20",
+      "subject": "IB_A",
+      "raw_text": "IB Div A\nDr Narender Vunyale\nL07, 2nd floor",
+      "professor": "Dr Narender Vunyale",
+      "room": "L07, 2nd floor",
+      "div": "Div A"
+    },
+    {
+      "day": "Wed",
+      "time": "2:00-3:30",
+      "subject": "IB_B",
+      "raw_text": "IBDiv B\nDr Narender Vunyale\nL07, 2nd floor",
+      "professor": "Dr Narender Vunyale",
+      "room": "L07, 2nd floor",
+      "div": "Div B"
+    },
+    {
+      "day": "Wed",
+      "time": "3:40-5:10",
+      "subject": "VA",
+      "raw_text": "VA\nDr Kamran\nL06, 2nd floor",
+      "professor": "Dr Kamran",
+      "room": "L06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Wed",
+      "time": "6:00-7:30",
+      "subject": "GS",
+      "raw_text": "GOS\nRescheduled class\nDr Srividya Raghavan\nLR06, 2nd floor",
+      "professor": "Dr Srividya Raghavan",
+      "room": "LR06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Wed",
+      "time": "7:35 to 9:05",
+      "subject": "GS",
+      "raw_text": "GOS\nRescheduled class\nDr Srividya Raghavan\nLR06, 2nd floor",
+      "professor": "Dr Srividya Raghavan",
+      "room": "LR06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Wed",
+      "time": "11:50-1:20",
+      "subject": "CTA_B",
+      "raw_text": "CT-B\nDr Dileep Kumar\nL06,2nd floor",
+      "professor": "Dr Dileep Kumar",
+      "room": "L06,2nd floor",
+      "div": "Div B"
+    },
+    {
+      "day": "Thu",
+      "time": "10:10-11:40",
+      "subject": "MACR",
+      "raw_text": "MACR\nL07, 2nd floor\nDr Narender Vunyale",
+      "professor": "Dr Narender Vunyale",
+      "room": "L07, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Thu",
+      "time": "11:50-1:20",
+      "subject": "CTA_A",
+      "raw_text": "CT-A\nDr Dileep Kumar\nL06,2nd floor",
+      "professor": "Dr Dileep Kumar",
+      "room": "L06,2nd floor",
+      "div": "Div A"
+    },
+    {
+      "day": "Thu",
+      "time": "2:00-3:30",
+      "subject": "IB_A",
+      "raw_text": "IBDiv A\nDr Narender Vunyale\nL07, 2nd floor",
+      "professor": "Dr Narender Vunyale",
+      "room": "L07, 2nd floor",
+      "div": "Div A"
+    },
+    {
+      "day": "Thu",
+      "time": "3:40-5:10",
+      "subject": "WM",
+      "raw_text": "WM\nDr Showkat Ahmad\nL06, 2nd floor\n(5:20 to 6:50pm)",
+      "professor": "Dr Showkat Ahmad",
+      "room": "L06, 2nd floor",
+      "div": ""
+    },
+    {
+      "day": "Thu",
+      "time": "2:00-3:30",
+      "subject": "CTA_B",
+      "raw_text": "CT-B\nDr Dileep Kumar\nL06,2nd floor",
+      "professor": "Dr Dileep Kumar",
+      "room": "L06,2nd floor",
+      "div": "Div B"
+    }
+  ],
   "time_slots": [
     "8:30-10:00",
     "10:10-11:40",
@@ -2576,7 +2793,15 @@
     "6:00-7:30",
     "7:35 to 9:05"
   ],
-  "time_slots_next": [],
+  "time_slots_next": [
+    "10:10-11:40",
+    "11:50-1:20",
+    "1:20-1:50",
+    "2:00-3:30",
+    "3:40-5:10",
+    "6:00-7:30",
+    "7:35 to 9:05"
+  ],
   "food_menu": {
     "week1": {
       "Mon": {
@@ -3314,12 +3539,12 @@
     "Fri",
     "Sat"
   ],
-  "date_range": "Mon 7 Dec – Sun 13 Dec 2026",
-  "date_range_next": "",
+  "date_range": "Mon 7 Dec \u2013 Sun 13 Dec 2026",
+  "date_range_next": "Mon 14 Dec \u2013 Sun 20 Dec 2026",
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
-  "week_start_next": "",
-  "week_end_next": "",
+  "week_start_next": "2026-12-14",
+  "week_end_next": "2026-12-20",
   "classes": {
     "v": [
       {
@@ -4700,8 +4925,8 @@
   "mx": 69,
   "last_updated": {
     "sender": "Sadashiv Bhimanna <sadashiv.bhimanna@nmims.edu>",
-    "received_at": "11:51 AM IST on 6 Dec 2026",
-    "subject": "TrimV_Next week time table",
-    "updated_at": "2026-12-06T19:26:37.521163+00:00"
+    "received_at": "4:44 PM IST on 12 Dec 2026",
+    "subject": "Next week time table 14.12.2026 to 20.12.2026",
+    "updated_at": "2026-12-12T11:47:28.292354+00:00"
   }
 }
