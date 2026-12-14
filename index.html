@@ -1780,7 +1780,14 @@ function openContext_() {
   try { var u = DATA.last_updated && DATA.last_updated.updated_at; if (u) age = Math.round((Date.now() - Date.parse(u)) / 3600000); } catch (e) {}
   return 'mode:' + (pwa ? 'pwa' : 'browser') + ';net:' + (navigator.onLine === false ? 'off' : 'on') +
     ';hash:' + (location.hash || '-') + ';pf:' + pf + ';w:' + window.innerWidth + ';data_age_h:' + age + visitContext_() +
-    ';fit:' + ((document.getElementById('panel-home') || {}).getAttribute ? (document.getElementById('panel-home').getAttribute('data-fit') || '-') : '-') + ';vh:' + window.innerHeight;
+    ';fit:' + ((document.getElementById('panel-home') || {}).getAttribute ? (document.getElementById('panel-home').getAttribute('data-fit') || '-') : '-') + ';vh:' + window.innerHeight + awayContext_();
+}
+// Set just before an away-reload: how long the app sat in the background and which tab it was on.
+function awayContext_() {
+  var a = '';
+  try { a = sessionStorage.getItem('tt_away') || ''; sessionStorage.removeItem('tt_away'); } catch (e) {}
+  var p = a.split(';');
+  return a ? ';away_m:' + p[0] + ';away_tab:' + (p[1] || '') : '';
 }
 // Retention without sheet formulas: loads and distinct days on this device, days since the last one,
 // and where the link came from (?src=whatsapp, or utm_source). Counted once per load.
@@ -5268,12 +5275,16 @@ function sessStart() {
   SESS.on = Date.now(); SESS.tabAt = SESS.on; SESS.t = {}; SESS.views = 0; SESS.sent = false;
   SESS.tab = document.body.getAttribute('data-tab') || 'home';
 }
-// Coming back to an app that stayed open in the background is an "open" too, but not a pageview.
+// Coming back after 5+ minutes in the background reloads the page, so the app opens fresh (new data,
+// today's cards, the deployed code). The reload's pageview carries away_m (AGENTS.md §9).
 var SESS_HID = 0;
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) { SESS_HID = Date.now(); sessEnd(); return; }
   var away = SESS_HID ? Math.round((Date.now() - SESS_HID) / 60000) : 0;
-  if (away >= 5) trackAnalytics('', '', 'away_m:' + away + ';tab:' + (document.body.getAttribute('data-tab') || ''), 'resume');
+  if (away >= 5) {
+    try { sessionStorage.setItem('tt_away', away + ';' + (document.body.getAttribute('data-tab') || '')); } catch (e) {}
+    location.reload(); return;
+  }
   sessStart();
 });
 window.addEventListener('pagehide', sessEnd);
