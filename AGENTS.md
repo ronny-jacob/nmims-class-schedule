@@ -481,6 +481,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `celebrate_share` | The placed student tapped Share on their own card | `company:<company>` |
 | `cheer` | Congratulate tapped (one per device per placement; also the counter) | `<name@date>\|…` |
 | `celebrate_dismiss` | Congrats card dismissed (hidden for this visit; back on the next app open) | — |
+| `desk_seen` | SPC only: the Placement desk at the bottom of People has been at least 60% on screen for 1 s; once per People visit (a fling past doesn't count) | `secs:<seconds since People opened>;scrolled:0\|1` (`0` = already on screen when People opened) |
 | `install_prompt_shown` | Install button actually shown, once per session | — (with `install`/`installed`, gives the install rate) |
 | `view` | Switching destination, People tab or Classes view | `tab:home\|tt\|food\|faculty\|students`, `people:<tab>` or `classes:tt\|free` |
 | `select` | Student picks their name | `from:search\|recent\|free` |
@@ -512,6 +513,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 - **Return rate without joins:** `pageview` rows with `gap_d` 1–7 vs. above 7; `day_n` shows how many days each device has used the app.
 - **Review drive funnel:** `love_open` (`auto`, `auto_follow`) → `love_rating` → `review`; `love_dismiss` by `step` and `round` shows where people drop.
 - **Today as a launcher:** `card_tap` per `pageview`. **Food planning:** share of `food_range` that isn't `today`.
+- **Do SPC find the Placement desk?** `desk_seen` ÷ SPC `view tab:students`; `secs` and the share with `scrolled:1` show how far down it is. Low reach or long `secs` → move it up or link it from Today.
 - **Shared links:** `pageview` with `src:`. **Install rate:** `installed` ÷ `install_prompt_shown`.
 - **Does Today fit?** share of phone `pageview`s with `fit:1`, by `vh`. With it: portal taps from Today per Today visit, before vs. after Dec 2026.
 - **Speed:** median and 90th percentile `lcp` from `perf`, split by `sw` (cached vs. network). Budget in §8.
@@ -678,3 +680,4 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | Ankush P. Karwa (H058) is no longer on the SPC (owner, Dec 2026). Removed from `SPC_ROLLS`, so the seal no longer shows beside his name anywhere and he isn't on the Placement desk. 9 members now. |
 | Placement: Aniket Patwari, final placement at Royal Enfield (MT – Finance), announced 14 Dec 2026 (owner, Dec 2026). Added to `sources/placements.json`; role not stored (owner: not needed). 99 placements now. On 14–15 Dec the Congrats card shows 12 people: "HCLTech · 11" and "Royal Enfield" chips. |
 | Coming back after 5+ minutes away reloads the app (owner, Dec 2026). Owner: every time someone is away for more than 5 minutes, the next open should refresh. When the page becomes visible again after 5+ minutes hidden, it calls `location.reload()`; the service worker is network-first for the page, so it opens with the latest data and code (offline, the cached copy). The tab comes back from the hash, so Classes reopens on Classes; anything temporary (an open sheet, a friend's timetable, scroll position) resets, the same as any refresh. Under 5 minutes nothing changes. Tracking: `resume` is retired; the reload's `pageview` carries `away_m` and `away_tab`, so away-reloads also count as visits. |
+| SPC Placement desk reach is tracked (owner, Dec 2026). Owner: SPC reach the desk by scrolling People, so how do we know they get there. New `desk_seen`: an IntersectionObserver on `#placedMetric` fires once per People visit, for SPC only, after the card has been at least 60% on screen for 1 s (`secs` since People opened, `scrolled:0|1`). No scroll positions are sent. The 1 s dwell timer is a deliberate exception to §9.4's "user actions only" rule: it only starts because the person opened People or scrolled. Scorecard line added. Checked at 412×915: on screen at open → `scrolled:0`; a 300 ms fling past → nothing; stopping on it → `secs:7;scrolled:1`; a second pass in the same visit → nothing; non-SPC → nothing. |

@@ -4717,6 +4717,7 @@ function showMainTab(id, btn) {
   // would replace the element under the finger, and a touch that started on it (the next quick
   // swipe) would then go to a detached node and never reach the pager.
   if (window.__pgBuilt === id) window.__pgBuilt = null; else renderTabContent(id);
+  if (id === 'students' && prevTab !== 'students') deskOpen_();
   var mainEl = document.querySelector('main');
   if (mainEl && mainEl.getBoundingClientRect().top < 0) {
     mainEl.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -5304,6 +5305,33 @@ window.addEventListener('pagehide', sessEnd);
   }
   window.addEventListener('load', function () { setTimeout(send, 4000); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) send(); });
+})();
+
+/* ── desk_seen: did an SPC member get down to the Placement desk on People? (AGENTS.md §9.2)
+   Once per People visit, after the card has been at least 60% on screen for 1s (a fling past
+   doesn't count). scrolled:0 = it was already on screen when People opened. ── */
+var DESK = { at: 0, done: false, t: 0, vis0: false };
+function deskVis_(m) {
+  var r = m.getBoundingClientRect(); if (!r.height) return false;
+  return Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= 0.6 * r.height;
+}
+function deskOpen_() {
+  DESK.at = Date.now(); DESK.done = false; DESK.vis0 = false; clearTimeout(DESK.t);
+  requestAnimationFrame(function () { var m = document.getElementById('placedMetric'); DESK.vis0 = !!m && deskVis_(m); });
+}
+(function () {
+  var m = document.getElementById('placedMetric');
+  if (!m || !('IntersectionObserver' in window)) return;
+  var onPeople = function () { return document.body.getAttribute('data-tab') === 'students'; };
+  new IntersectionObserver(function (es) {
+    var e = es[es.length - 1]; clearTimeout(DESK.t);
+    if (!e.isIntersecting || e.intersectionRatio < 0.6 || DESK.done || !DESK.at || !onPeople() || !isSPC()) return;
+    DESK.t = setTimeout(function () {
+      if (DESK.done || !onPeople() || !isSPC() || !deskVis_(m)) return;
+      DESK.done = true;
+      trackAnalytics('', '', 'secs:' + Math.round((Date.now() - DESK.at) / 1000) + ';scrolled:' + (DESK.vis0 ? 0 : 1), 'desk_seen');
+    }, 1000);
+  }, { threshold: [0, 0.6] }).observe(m);
 })();
 
 /* ── Small taps worth counting (AGENTS.md §9.2) ── */
