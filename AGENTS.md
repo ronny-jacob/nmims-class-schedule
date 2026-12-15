@@ -492,7 +492,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `free_from_view` | "Compare free time with X" | `friend:<roll> <name>` |
 | `free` / `free_remove` | Free together friend added or removed | `friend:<roll> <name>;group:<size>` (the friendship chart) |
 | `person` / `person_mail` | Person sheet opened / "Send email" tapped | `person:<roll> <name>` |
-| `copy` | Copy emails | `copy_emails:<scope>:<count>` |
+| `copy` | Copy emails; copy a name and roll number from the person sheet | `copy_emails:<scope>:<count>`; `copy_id:self\|person` (`self` = your own sheet) |
 | `tt_view` | Cards/Grid switched | `mode:cards\|grid;range:day\|week` |
 | `theme` / `palette` | Theme mode or colour changed | `mode:<m>` / `palette:<p>` |
 | `exam_tab`, `exam_open` | Exams (`exam_open` = the Exams view was opened; with `view` `classes:exams`) | `tab:<tab>` |
@@ -688,3 +688,4 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | Founder icon is a wrench (owner, Dec 2026). Owner: give Ronny a wrench, Material Design icons only. `--i-fd` is now Material Icons `build` (the wrench), replacing the hand-drawn four-point sparkle, everywhere the founder mark shows: name mark, profile chip, Placement desk header. Colours unchanged (primary). |
 | Founder badge renamed Maker (owner, Dec 2026). Owner chose "Maker" over Founder, Creator, Developer and Product Manager: it says what he did without sounding like a company title, stays short as a phone pill, and can't be mistaken for a placement role next to "Placed at …" pills (Product Manager could, and "PM" reads as a time). Header pill "Maker", profile chip "Maker · Built this app", tooltips and labels "Maker of this app". Code names (`isFounder`, `.fd`, `FOUNDER_ROLL`) and the `founder_note` tracking value stay, so the data series doesn't split. |
 | SPC seal is Material's `stars` icon (owner, Dec 2026). Owner: badges use Material Design icons only. `--i-spc-seal` is now Material Icons `stars` (a filled circle with a star cut out), replacing the hand-drawn disc-and-star; same look and colours, one mask so it changes everywhere (avatar, profile chip, desk header, beside names, person sheet). With the Maker wrench (`build`), both badges are now Material icons. |
+| Copy name and roll number (owner, Dec 2026). The person sheet has a new first row, above the email: Material `badge` icon, "Ronny Jacob (H096)", and a Copy button (same tonal button as the email's). It copies `Name (Roll)`, the shape forms and group sign-up sheets ask for; the snackbar says "Name and roll number copied". Works for anyone's sheet, including your own (open yourself from People). Tracking: `copy` with `copy_id:self|person`. |

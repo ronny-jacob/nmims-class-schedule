@@ -1120,6 +1120,7 @@ button.tb:active,button.rn:active{box-shadow:inset 0 0 0 100px color-mix(in srgb
 .person-email{flex:1;min-width:0;font:var(--md-sys-typescale-body-large);color:var(--md-sys-color-on-surface);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .person-copy{width:auto;height:40px;padding:0 16px 0 12px;flex:none}
 .person-copy .msi{width:18px;height:18px}
+.person-row+.person-row{margin-top:8px}
 .person-none{font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
 .person-subs{display:flex;flex-wrap:wrap;gap:8px}
 .person-subs .id-chip.subj{box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface)}
@@ -1637,6 +1638,10 @@ button.tb,button.rn{height:32px}
   <div class="inst-modal person-modal">
     <div class="inst-hd"><span class="person-av" id="personAv" aria-hidden="true"></span><div class="person-hd"><b id="personName"></b><span id="personSub"></span></div><button type="button" class="sf-x" onclick="closePerson()" aria-label="Close">&#215;</button></div>
     <div class="inst-bd">
+      <div class="person-row" id="personIdRow">
+        <svg class="msi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></svg><span class="person-email" id="personIdTxt"></span>
+        <button type="button" class="love-btn ghost person-copy" onclick="copyPersonId()" aria-label="Copy name and roll number"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg>Copy</button>
+      </div>
       <div class="person-row" id="personEmailRow">
         <svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm680-525L496-473q-4 2-7.5 3.5T480-468q-5 0-8.5-1.5T464-473L140-685v465h680v-465ZM480-522l336-218H145l335 218ZM140-685v7-39.32.73V-740v23-.91V-678v-7 465-465Z"/></svg><span class="person-email" id="personEmail"></span>
         <button type="button" class="love-btn ghost person-copy" onclick="copyPersonEmail()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg>Copy</button>
@@ -6387,6 +6392,7 @@ function openPerson(name) {
   document.getElementById('personAv').textContent = initialsOf(st.name);
   document.getElementById('personName').innerHTML = he(st.name) + spcMark(st.name);
   document.getElementById('personSub').textContent = [st.roll, st.major, minor ? minor + ' minor' : ''].filter(Boolean).join(' · ');
+  document.getElementById('personIdTxt').textContent = personIdText_(st);
   var e = collegeEmail(st);
   document.getElementById('personEmail').textContent = e;
   document.getElementById('personEmailRow').hidden = !e;
@@ -6414,6 +6420,13 @@ function closePerson() {
   document.body.classList.remove('modal-open');
   PERSON_OPEN = null;
   layerDone('person');
+}
+// "Ronny Jacob (H096)": what forms and group sign-up sheets ask for.
+function personIdText_(st) { return st.name + (st.roll ? ' (' + st.roll + ')' : ''); }
+function copyPersonId() {
+  if (!PERSON_OPEN) return;
+  copyText(personIdText_(PERSON_OPEN), 'Name and roll number copied');
+  trackAnalytics('', '', 'copy_id:' + (selectedStudent && selectedStudent.roll === PERSON_OPEN.roll ? 'self' : 'person'), 'copy');
 }
 function copyPersonEmail() { if (PERSON_OPEN) copyEmails([PERSON_OPEN], 'person'); }
 function copyCardEmails(btn) {
