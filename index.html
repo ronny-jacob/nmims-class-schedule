@@ -2326,6 +2326,9 @@ function studentSummaryHtml(s, placed) {
 }
 /* Senior Placement Committee. Rolls, not names, so a renamed roster row can't drop anyone. */
 var SPC_ROLLS = { H007:1, H002:1, H101:1, H144:1, H011:1, H146:1, H060:1, H160:1, H170:1 };
+// Students who opted out of placements: left out of the placement pool (total, %, "to go"). By roll.
+var PLACE_OPTED_OUT = { H118:1 };
+function placePool() { return (DATA.students || []).filter(function (s) { return !PLACE_OPTED_OUT[s.roll]; }).length; }
 function isSPC(s) { s = s || selectedStudent; return !!(s && SPC_ROLLS[s.roll]); }
 // The seal next to an SPC member's name, wherever names show, for everyone.
 var SPC_NAMES = null;
@@ -5068,7 +5071,7 @@ return null;
     var m = document.getElementById('placedMetric');
     if (!m) return;
     var pl = DATA.placements || [];
-    var total = (DATA.students || []).length;
+    var total = placePool();
     if (!pl.length || !total) return;
     var names = {}, cos = {}, finals = 0, week = {}, latest = '', latestCos = {};
     var weekAgo = isoForOffset(-7);
@@ -6106,7 +6109,7 @@ function jarvisBrief() {
   if (t.unknown) return jvLine('unknown');
   // On a free stretch, SPC members get the placement count half the visits (decided once per visit).
   if (!('spcRoll' in JV_PICK)) JV_PICK.spcRoll = Math.random() < 0.5;
-  if (isSPC() && JV_PICK.spcRoll) return jvLine('spc', { p: placedCount(), t: DATA.students.length });
+  if (isSPC() && JV_PICK.spcRoll) return jvLine('spc', { p: placedCount(), t: placePool() });
   return jvLine(t.items.length ? 'done' : 'free');
 }
 function titleHtmlWide() {
