@@ -690,8 +690,8 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 @keyframes spc-stamp{0%{transform:scale(2.2) rotate(-35deg);opacity:0}55%{transform:scale(.88) rotate(6deg);opacity:1}100%{transform:none}}
 .spc-note{flex-basis:100%;margin:0;padding:0 4px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant);animation:m3-fade var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
 .spc-note[hidden]{display:none}
-/* Founder (the app's maker): same shapes as SPC, primary colour and a sparkle so it never reads as SPC */
-:root{--i-fd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6-2.6 7.9-2.6-7.9-7.9-2.6 7.9-2.6z'/%3E%3C/svg%3E")}
+/* Founder (the app's maker): same shapes as SPC, primary colour and Material's wrench (build) icon so it never reads as SPC */
+:root{--i-fd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/%3E%3C/svg%3E")}
 .spc-seal.fd{background:var(--md-sys-color-primary);-webkit-mask-image:var(--i-fd);mask-image:var(--i-fd)}
 .fd-chip{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
 .fd-chip .spc-seal.fd{background:currentColor}
