@@ -140,7 +140,7 @@ The owner decides. You recommend, plainly, with the trade-off. If a request conf
 2. Send feedback, Install app (hidden when already installed), Support this app
 3. Don't tap this (easter egg)
 
-**Avatar.** Shows the student's initials, or a person icon when no name is chosen. It opens the **profile sheet**: a bottom sheet on phones, a dialog on wider screens. The sheet holds the name search, roll/major/minor, any badge (SPC, Maker) and the enrolled subjects. The portal links live only on Today.
+**Avatar.** Shows the student's initials, or a person icon when no name is chosen. It opens the **profile sheet**: a bottom sheet on phones, a dialog on wider screens. The sheet holds the name search, roll/major/minor, any badge (SPC, Maker), a copy row for "Name (Roll)" and the enrolled subjects. The portal links live only on Today.
 
 **Razorpay on the support sheet:** `LOVE_RZP` in `index.html` holds a Razorpay payment page URL (the student enters the amount). When set, the pay step shows one filled "Buy a chai" button with the line "You choose the amount. Any UPI app works."; empty leaves the step blank. It is a plain link opening a new tab: no checkout script, no backend and no secret key in the repo.
 
@@ -492,7 +492,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `free_from_view` | "Compare free time with X" | `friend:<roll> <name>` |
 | `free` / `free_remove` | Free together friend added or removed | `friend:<roll> <name>;group:<size>` (the friendship chart) |
 | `person` / `person_mail` | Person sheet opened / "Send email" tapped | `person:<roll> <name>` |
-| `copy` | Copy emails; copy a name and roll number from the person sheet | `copy_emails:<scope>:<count>`; `copy_id:self\|person` (`self` = your own sheet) |
+| `copy` | Copy emails; copy a name and roll number from the person sheet | `copy_emails:<scope>:<count>`; `copy_id:you\|self\|person` (`you` = the You sheet, `self` = your own person sheet) |
 | `tt_view` | Cards/Grid switched | `mode:cards\|grid;range:day\|week` |
 | `theme` / `palette` | Theme mode or colour changed | `mode:<m>` / `palette:<p>` |
 | `exam_tab`, `exam_open` | Exams (`exam_open` = the Exams view was opened; with `view` `classes:exams`) | `tab:<tab>` |
@@ -690,3 +690,4 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | SPC seal is Material's `stars` icon (owner, Dec 2026). Owner: badges use Material Design icons only. `--i-spc-seal` is now Material Icons `stars` (a filled circle with a star cut out), replacing the hand-drawn disc-and-star; same look and colours, one mask so it changes everywhere (avatar, profile chip, desk header, beside names, person sheet). With the Maker wrench (`build`), both badges are now Material icons. |
 | Copy name and roll number (owner, Dec 2026). The person sheet has a new first row, above the email: Material `badge` icon, "Ronny Jacob (H096)", and a Copy button (same tonal button as the email's). It copies `Name (Roll)`, the shape forms and group sign-up sheets ask for; the snackbar says "Name and roll number copied". Works for anyone's sheet, including your own (open yourself from People). Tracking: `copy` with `copy_id:self|person`. |
 | Portal links removed from the profile (You) sheet (owner, Dec 2026). Owner: they're not needed there. Attendance, FMS Portal and Student Portal stay as the chip row on Today (1 tap, §3.2 #3), so the sheet is now name, roll/major/minor, badge and subjects. The `.id-actions` / `.id-att-btn` markup and styles are gone. Tracking: portal clicks now only come from `today`. |
+| Copy name and roll in the You sheet (owner, Dec 2026). The person sheet's copy row now also sits in the You sheet, under roll/major/minor and any badge, full width: badge icon, "Name (Roll)", Copy. Same markup and icons (built from the person sheet's row, so the two can't drift). Tracking: `copy` `copy_id:you`. |

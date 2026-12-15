@@ -179,6 +179,7 @@ html{touch-action:pan-y pinch-zoom}
 .id-clear.show{display:inline-flex}
 .id-info{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;padding:0 4px}
 .id-info:empty{display:none}
+.id-info .id-copy-row{flex-basis:100%;margin:4px -4px 0}
 .id-sum{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant)}
 .id-sum-roll{font:var(--md-sys-typescale-label-large);letter-spacing:.1px;color:var(--md-sys-color-on-surface);font-variant-numeric:tabular-nums}
 .id-sum-dot{color:var(--md-sys-color-outline)}
@@ -2310,9 +2311,20 @@ function buildStudentResults(val) {
   return { recents: recOut, rest: rest };
 }
 
+// The person sheet's "Name (Roll)" copy row, reused in the You sheet (same icons, same button).
+function idCopyRowHtml_(s) {
+  var r = document.getElementById('personIdRow'); if (!r) return '';
+  return '<div class="person-row id-copy-row">' + r.querySelector('svg').outerHTML + '<span class="person-email">' + he(personIdText_(s)) + '</span>'
+    + '<button type="button" class="love-btn ghost person-copy" onclick="copyMyId()" aria-label="Copy name and roll number">' + r.querySelector('.person-copy svg').outerHTML + 'Copy</button></div>';
+}
+function copyMyId() {
+  if (!selectedStudent) return;
+  copyText(personIdText_(selectedStudent), 'Name and roll number copied');
+  trackAnalytics('', '', 'copy_id:you', 'copy');
+}
 function studentSummaryHtml(s, placed) {
   var minorTxt = s.minor ? s.minor.replace(/;+\s*$/,'').replace(/;/g,', ') : '';
-  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'')+(isSPC(s)?spcChipHtml():'')+(isFounder(s)?fdChipHtml():'');
+  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'')+(isSPC(s)?spcChipHtml():'')+(isFounder(s)?fdChipHtml():'')+idCopyRowHtml_(s);
 }
 /* Senior Placement Committee. Rolls, not names, so a renamed roster row can't drop anyone. */
 var SPC_ROLLS = { H007:1, H002:1, H101:1, H144:1, H011:1, H146:1, H060:1, H160:1, H170:1 };
