@@ -690,9 +690,17 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 @keyframes spc-stamp{0%{transform:scale(2.2) rotate(-35deg);opacity:0}55%{transform:scale(.88) rotate(6deg);opacity:1}100%{transform:none}}
 .spc-note{flex-basis:100%;margin:0;padding:0 4px;font:var(--md-sys-typescale-body-medium);color:var(--md-sys-color-on-surface-variant);animation:m3-fade var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
 .spc-note[hidden]{display:none}
+/* Founder (the app's maker): same shapes as SPC, primary colour and a sparkle so it never reads as SPC */
+:root{--i-fd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6-2.6 7.9-2.6-7.9-7.9-2.6 7.9-2.6z'/%3E%3C/svg%3E")}
+.spc-seal.fd{background:var(--md-sys-color-primary);-webkit-mask-image:var(--i-fd);mask-image:var(--i-fd)}
+.fd-chip{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.fd-chip .spc-seal.fd{background:currentColor}
+.hd-fd{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+.spc-mark.fd{background:currentColor}
 /* seal beside an SPC member's name, for everyone */
 .spc-mark{width:14px;height:14px;margin-left:4px;vertical-align:-2px;background:currentColor}
 .sd-name .spc-mark,.si2 .spc-mark,.dir-name .spc-mark,#personName .spc-mark,.rn.ru .spc-mark,.tb[style*="accent-bg"] .spc-mark{background:var(--md-sys-color-tertiary)}
+.sd-name .spc-mark.fd,.si2 .spc-mark.fd,.dir-name .spc-mark.fd,#personName .spc-mark.fd,.rn.ru .spc-mark.fd,.tb[style*="accent-bg"] .spc-mark.fd{background:var(--md-sys-color-primary)}
 #personName .spc-mark{width:20px;height:20px;margin-left:6px;vertical-align:-3px}
 /* everyone else: present, but quiet */
 .id-metric.dim .im-row{opacity:.42;font:var(--md-sys-typescale-label-small);letter-spacing:.5px}
@@ -2322,7 +2330,7 @@ function buildStudentResults(val) {
 
 function studentSummaryHtml(s, placed) {
   var minorTxt = s.minor ? s.minor.replace(/;+\s*$/,'').replace(/;/g,', ') : '';
-  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'')+(isSPC(s)?spcChipHtml():'');
+  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'')+(isSPC(s)?spcChipHtml():'')+(isFounder(s)?fdChipHtml():'');
 }
 /* Senior Placement Committee. Rolls, not names, so a renamed roster row can't drop anyone. */
 var SPC_ROLLS = { H007:1, H002:1, H101:1, H144:1, H011:1, H146:1, H060:1, H160:1, H170:1 };
@@ -2330,6 +2338,14 @@ var SPC_ROLLS = { H007:1, H002:1, H101:1, H144:1, H011:1, H146:1, H060:1, H160:1
 var PLACE_OPTED_OUT = { H118:1 };
 function placePool() { return (DATA.students || []).filter(function (s) { return !PLACE_OPTED_OUT[s.roll]; }).length; }
 function isSPC(s) { s = s || selectedStudent; return !!(s && SPC_ROLLS[s.roll]); }
+// The app's founder (Ronny Jacob, by roll). Not SPC: his own badge, and the Placement desk.
+var FOUNDER_ROLL = 'H096';
+function isFounder(s) { s = s || selectedStudent; return !!(s && s.roll === FOUNDER_ROLL); }
+function hasDesk() { return isSPC() || isFounder(); }
+function isFounderName(n) {
+  var f = (DATA.students || []).filter(function (st) { return st.roll === FOUNDER_ROLL; })[0];
+  return !!f && f.name.toLowerCase().trim() === String(n || '').toLowerCase().trim();
+}
 // The seal next to an SPC member's name, wherever names show, for everyone.
 var SPC_NAMES = null;
 function isSPCName(n) {
@@ -2341,7 +2357,8 @@ function isSPCName(n) {
   return !!SPC_NAMES[String(n || '').toLowerCase().trim()];
 }
 var SPC_MARK = '<i class="spc-seal spc-mark" role="img" aria-label="Senior Placement Committee" title="Senior Placement Committee"></i>';
-function spcMark(n) { return isSPCName(n) ? SPC_MARK : ''; }
+var FD_MARK = '<i class="spc-seal spc-mark fd" role="img" aria-label="Founder of this app" title="Founder of this app"></i>';
+function spcMark(n) { return isSPCName(n) ? SPC_MARK : (isFounderName(n) ? FD_MARK : ''); }
 function spcChipHtml() {
   var first = false;
   try { first = !localStorage.getItem('spc_seen'); localStorage.setItem('spc_seen', '1'); } catch (e) {}
@@ -2349,12 +2366,17 @@ function spcChipHtml() {
     + '<p class="spc-note" id="spcNote" hidden>' + he(SPC_NOTE) + '</p>';
 }
 var SPC_NOTE = 'Every name in a Congrats banner here had you somewhere behind it. Thank you. The placement desk on People is yours.';
+function fdChipHtml() {
+  return '<button type="button" class="id-chip spc-chip fd-chip" aria-expanded="false" aria-controls="fdNote" onclick="spcToggleNote(this)"><i class="spc-seal fd" aria-hidden="true"></i><b>Founder</b><span>Made this app</span></button>'
+    + '<p class="spc-note" id="fdNote" hidden>' + he(FD_NOTE) + '</p>';
+}
+var FD_NOTE = 'You built this for the batch. Every class found in a hurry, every meal checked and every Congratulate runs on it. The placement desk on People is yours too.';
 function spcToggleNote(b) {
-  var n = document.getElementById('spcNote');
+  var id = b.getAttribute('aria-controls'), n = document.getElementById(id);
   if (!n) return;
   n.hidden = !n.hidden;
   b.setAttribute('aria-expanded', String(!n.hidden));
-  if (!n.hidden) trackAnalytics(selectedStudent ? selectedStudent.name : '', '', 'spc_note', 'easter_egg');
+  if (!n.hidden) trackAnalytics(selectedStudent ? selectedStudent.name : '', '', id === 'fdNote' ? 'founder_note' : 'spc_note', 'easter_egg');
 }
 function applySelectedStudent(s, autoSwitchTab) {
   if (!s) return;
@@ -5092,7 +5114,7 @@ return null;
     var lu_html = (lu && lu.received_at) ? '<div class="im-lu">Timetable updated ' + he(lu.received_at) + '</div>' : '';
     m.title = placed + ' of ' + total + ' students placed \u2014 ' + finals + ' final placements, ' + ppo + ' via PPO';
     m.style.display = 'block';
-    var spc = isSPC();
+    var spc = hasDesk();
     m.classList.toggle('desk', spc);
     m.classList.toggle('dim', !spc);
     if (!spc) {
@@ -5104,7 +5126,7 @@ return null;
     var lat = Object.keys(latestCos), latTxt = lat.slice(0, 2).join(', ') + (lat.length > 2 ? ' +' + (lat.length - 2) : '');
     var latDate = latest ? new Date(latest + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
     var first = (selectedStudent && selectedStudent.name || '').split(/\s+/)[0];
-    m.innerHTML = '<div class="desk-hd"><i class="spc-seal" aria-hidden="true"></i><span>Placement desk</span>' + (latDate ? '<span class="desk-up">Latest ' + he(latDate) + '</span>' : '') + '</div>'
+    m.innerHTML = '<div class="desk-hd"><i class="spc-seal' + (isSPC() ? '' : ' fd') + '" aria-hidden="true"></i><span>Placement desk</span>' + (latDate ? '<span class="desk-up">Latest ' + he(latDate) + '</span>' : '') + '</div>'
       + '<div class="desk-big"><span class="im-n" data-count="' + placed + '">' + placed + '</span><span>/' + total + ' placed</span><span class="desk-pct"><span data-count="' + pct + '">' + pct + '</span>%</span></div>'
       + '<div class="desk-bar" role="img" aria-label="' + pct + ' percent placed"><i style="width:' + (placed / total * 100).toFixed(1) + '%;--ppo:' + (placed ? (ppo / placed).toFixed(3) : 0) + '"><b></b></i></div>'
       + '<div class="desk-split"><span><i class="desk-k" aria-hidden="true"></i>Final <strong>' + finals + '</strong></span><span><i class="desk-k ppo" aria-hidden="true"></i>PPO <strong>' + ppo + '</strong></span><span>Companies <strong>' + nCos + '</strong></span></div>'
@@ -5328,9 +5350,9 @@ function deskOpen_() {
   var onPeople = function () { return document.body.getAttribute('data-tab') === 'students'; };
   new IntersectionObserver(function (es) {
     var e = es[es.length - 1]; clearTimeout(DESK.t);
-    if (!e.isIntersecting || e.intersectionRatio < 0.6 || DESK.done || !DESK.at || !onPeople() || !isSPC()) return;
+    if (!e.isIntersecting || e.intersectionRatio < 0.6 || DESK.done || !DESK.at || !onPeople() || !hasDesk()) return;
     DESK.t = setTimeout(function () {
-      if (DESK.done || !onPeople() || !isSPC() || !deskVis_(m)) return;
+      if (DESK.done || !onPeople() || !hasDesk() || !deskVis_(m)) return;
       DESK.done = true;
       trackAnalytics('', '', 'secs:' + Math.round((Date.now() - DESK.at) / 1000) + ';scrolled:' + (DESK.vis0 ? 0 : 1), 'desk_seen');
     }, 1000);
@@ -6057,6 +6079,7 @@ function titleHtml(id) {
   var s = selectedStudent, first = String(s.name).trim().split(/\s+/)[0], pl = placedMatch(s.name);
   var h = '<span class="hd-name">' + he(first) + '</span>';
   if (isSPC(s)) h += '<span class="hd-pill hd-spc" title="Senior Placement Committee">SPC</span>';
+  if (isFounder(s)) h += '<span class="hd-pill hd-fd" title="Founder of this app">Founder</span>';
   if (pl) h += '<span class="hd-pill hd-placed" title="' + he((pl.type === 'final' ? 'Placed at ' : 'PPO at ') + pl.company) + '"><span aria-hidden="true">&#127881;</span><span class="hd-pill-t">' + (pl.type === 'final' ? '' : 'PPO &#183; ') + he(pl.company) + '</span></span>';
   return h;
 }
@@ -6119,6 +6142,7 @@ function titleHtmlWide() {
     var first = String(s.name).trim().split(/\s+/)[0], pl = placedMatch(s.name);
     h = '<span class="hd-name">' + he(jarvisGreeting(first)) + '</span>';
     if (isSPC(s)) h += '<span class="hd-pill hd-spc" title="Senior Placement Committee">SPC</span>';
+    if (isFounder(s)) h += '<span class="hd-pill hd-fd" title="Founder of this app">Founder</span>';
     if (pl) h += '<span class="hd-pill hd-placed" title="' + he((pl.type === 'final' ? 'Placed at ' : 'PPO at ') + pl.company) + '"><span aria-hidden="true">&#127881;</span><span class="hd-pill-t">' + (pl.type === 'final' ? '' : 'PPO &#183; ') + he(pl.company) + '</span></span>';
   }
   var b = he(jarvisBrief());
@@ -6161,6 +6185,7 @@ function syncIdentity() {
   var seal = btn && btn.querySelector('.spc-seal');
   if (seal) seal.hidden = !isSPC();
   if (btn && isSPC()) btn.setAttribute('aria-label', 'You: ' + selectedStudent.name + ', Senior Placement Committee. Open profile');
+  if (btn && isFounder()) btn.setAttribute('aria-label', 'You: ' + selectedStudent.name + ', founder of this app. Open profile');
   document.body.classList.toggle('spc', isSPC());
   syncHeaderTitle();
   try { renderPlacedMetric(); initCountUp(); } catch (e) {}

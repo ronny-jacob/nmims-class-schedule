@@ -308,6 +308,7 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
 | Dialogs | `.sf-modal`, `.inst-modal` | Basic dialog, `surface-container-high`, radius 28, headline-small title |
 | Snackbars | `.dntc-toast`, `.inst-btn` | `inverse-surface`; the action uses `inverse-primary` |
 | Congrats card (Today) | `.congrats` | `tertiary-container` |
+| Founder badge (pill, profile chip, name mark) | `.hd-fd`, `.fd-chip`, `.spc-seal.fd` | `primary` / `primary-container` (SPC is tertiary) |
 | Tables | `.st`, `.mt`, `.exam-table`, `.tt-grid` | Data table: label-large headers, 56dp rows, `outline-variant` dividers |
 | Progress | `.un-progress`, `.bb`/`.bf` | Linear progress: `primary` on a primary-tinted track |
 | Badge | `.exam-badge` | Large badge, `error` |
@@ -473,7 +474,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `free_cell` | A slot tapped in the Free together grid | `slot:<index>;group:<friends in the group>` |
 | `profile_open` / `unselect` | The You sheet opened (tap or the app asking for a name) / name cleared | `named:1\|0` / — |
 | `menu_open` | ⋮ menu opened | `tab:<where>` |
-| `bored` / `easter_egg` | "I'm bored" streak ended before the game / reached the game on tap 10 | `taps:<n>;lang:<code>` / `bored:10;lang:<code>` |
+| `bored` / `easter_egg` | "I'm bored" streak ended before the game / reached the game on tap 10; `easter_egg` also when the SPC or Founder profile chip's note is opened | `taps:<n>;lang:<code>` / `bored:10;lang:<code>`, `spc_note`, `founder_note` |
 | `wall_next` | Student tapped the Wall of love for another review (not the 8s auto-rotate) | — |
 | `celebrate_shown` | Congrats card shown on Today (once per load) | `n:<placements>[,me]` (`me` = the placed student's own card) |
 | `celebrate_expand` | "Show all" on the Congrats card | — |
@@ -481,7 +482,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `celebrate_share` | The placed student tapped Share on their own card | `company:<company>` |
 | `cheer` | Congratulate tapped (one per device per placement; also the counter) | `<name@date>\|…` |
 | `celebrate_dismiss` | Congrats card dismissed (hidden for this visit; back on the next app open) | — |
-| `desk_seen` | SPC only: the Placement desk at the bottom of People has been at least 60% on screen for 1 s; once per People visit (a fling past doesn't count) | `secs:<seconds since People opened>;scrolled:0\|1` (`0` = already on screen when People opened) |
+| `desk_seen` | SPC and the founder only: the Placement desk at the bottom of People has been at least 60% on screen for 1 s; once per People visit (a fling past doesn't count) | `secs:<seconds since People opened>;scrolled:0\|1` (`0` = already on screen when People opened) |
 | `install_prompt_shown` | Install button actually shown, once per session | — (with `install`/`installed`, gives the install rate) |
 | `view` | Switching destination, People tab or Classes view | `tab:home\|tt\|food\|faculty\|students`, `people:<tab>` or `classes:tt\|free` |
 | `select` | Student picks their name | `from:search\|recent\|free` |
@@ -683,3 +684,4 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | SPC Placement desk reach is tracked (owner, Dec 2026). Owner: SPC reach the desk by scrolling People, so how do we know they get there. New `desk_seen`: an IntersectionObserver on `#placedMetric` fires once per People visit, for SPC only, after the card has been at least 60% on screen for 1 s (`secs` since People opened, `scrolled:0|1`). No scroll positions are sent. The 1 s dwell timer is a deliberate exception to §9.4's "user actions only" rule: it only starts because the person opened People or scrolled. Scorecard line added. Checked at 412×915: on screen at open → `scrolled:0`; a 300 ms fling past → nothing; stopping on it → `secs:7;scrolled:1`; a second pass in the same visit → nothing; non-SPC → nothing. |
 | Placements: Axis Bank and Royal Enfield, 15 Dec 2026 (owner, Dec 2026). Final placements at Axis Bank (CBG): Avantika Sain, Samhita Banerjee. At Royal Enfield (MT – Sales & After Sales): Dristi Mittal, Nidhi Shaw. The announcement spelled her "Drishti Mittal"; the roster has Dristi Mittal (H169), and roster spelling wins (Shrishti Mittal, H112, is a different student). Roles not stored. 103 placements now. |
 | Opting out of placements (owner, Dec 2026). Mudit Mittal (H118) has opted out. New `PLACE_OPTED_OUT` (by roll, like `SPC_ROLLS`) and `placePool()`: the placement pool is the roster minus opted-out students, and every placement total uses it (Placement desk "/N placed", %, "N to go", the dim line on People, the SPC laptop greeting). He stays in the roster, timetables and People as usual; nothing on his profile says he opted out. Pool now 144: 103/144 placed, 72%, 41 to go. No tracking: no new action. |
+| Founder badge and Placement desk for Ronny Jacob (owner, Dec 2026). Owner: give Ronny, the app's founder, the Placement desk, and something of his own the way SPC have a badge. `FOUNDER_ROLL = 'H096'` with `isFounder()` and `hasDesk()` (SPC or founder): the desk and `desk_seen` now use `hasDesk()`; the desk header shows his sparkle instead of the SPC seal. Badge (option A of three; B, a founder usage view with totals from Apps Script, and C, a "Made by" credit line, were set aside): a "Founder" header pill (phone and laptop), a "Founder · Made this app" profile chip that opens a short thank-you note (like the SPC chip, no stamp animation), and a four-point sparkle beside his name everywhere the SPC seal appears (lists, directory, search, person sheet), visible to everyone. All in primary / primary-container with a different shape, so it never reads as SPC (tertiary seal). He gets no SPC seal, pill or SPC laptop line. Same client-side gate as SPC (anyone choosing his name sees it). Tracking: opening the note sends `easter_egg` `founder_note` (alongside the existing `spc_note`); his desk visits count in `desk_seen`. Checked at 412×915 and 1280×800, light and dark. |
