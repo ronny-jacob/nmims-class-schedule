@@ -190,25 +190,18 @@ html{touch-action:pan-y pinch-zoom}
 .id-chips .id-chip.subj{box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface);background:none}
 .id-chips .id-chip.subj::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:oklch(var(--sub-al) var(--sub-as) var(--h))}
 .id-chips .id-chip.subj .id-chip-n{color:var(--md-sys-color-on-surface-variant);font-weight:400;overflow:hidden;text-overflow:ellipsis}
-.id-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 /* assist chips */
-.id-att-btn{position:relative;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px 0 8px;border-radius:var(--md-sys-shape-corner-small);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
-.id-att-btn::after{content:'';position:absolute;inset:-8px 0}
-.id-att-btn .msi{width:18px;height:18px;color:var(--md-sys-color-primary)}
-@media(hover:hover){.id-att-btn:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}}
-.id-att-btn:active{background:color-mix(in srgb,var(--md-sys-color-on-surface) 10%,transparent)}
 @keyframes nameAttention{0%,100%{box-shadow:inset 0 0 0 2px var(--md-sys-color-error)}50%{box-shadow:inset 0 0 0 2px var(--md-sys-color-error),0 0 0 6px color-mix(in srgb,var(--md-sys-color-error) 24%,transparent)}}
 #studentSelect.attention{animation:nameAttention 1s var(--md-sys-motion-easing-standard) 2;box-shadow:inset 0 0 0 2px var(--md-sys-color-error)}
 .id-bar.attention .id-select{background:var(--md-sys-color-error-container);box-shadow:inset 0 0 0 2px var(--md-sys-color-error)}
 @media (max-width:599px){
-  .id-actions,.id-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}
-  .id-actions::-webkit-scrollbar,.id-chips::-webkit-scrollbar{display:none}
-  .id-actions>*,.id-chips>*{flex:none}
+  .id-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}
+  .id-chips::-webkit-scrollbar{display:none}
+  .id-chips>*{flex:none}
   .id-chips .id-chip{max-width:none}
 }
 @media (min-width:840px){
   .id-row>div[style*="position:relative"]{flex:1 1 360px!important;max-width:560px}
-  .id-actions{margin-left:auto}
 }
 
 /* ══ Menus (search suggestions) ══ */
@@ -992,7 +985,6 @@ body.profile-open .id-bar::before{content:'';display:block;width:32px;height:4px
 body.profile-open .id-bar .sheet-hd{display:flex;align-items:center;justify-content:space-between;min-height:40px}
 .sheet-title{font:var(--md-sys-typescale-title-large);color:var(--md-sys-color-on-surface)}
 body.profile-open .id-row>div[style*="position:relative"]{flex-basis:100%!important;max-width:none}
-body.profile-open .id-actions{margin:0!important;width:auto!important;padding:0!important;flex-wrap:wrap!important;overflow:visible!important}
 body.profile-open .id-chips{margin:0!important;width:auto!important;padding:0!important;flex-wrap:wrap!important;overflow:visible!important}
 @media (min-width:600px){
   body.profile-open .id-bar{left:50%;right:auto;bottom:auto;top:12vh;width:min(560px,calc(100vw - 128px));padding:16px 24px 24px;border-radius:var(--md-sys-shape-corner-extra-large);transform:translateX(-50%);background:var(--md-sys-color-surface-container-high);box-shadow:var(--md-sys-elevation-level3);animation:m3-dialog-c var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate)}
@@ -1209,7 +1201,6 @@ button.tb,button.rn{height:32px}
 .love-btn,.un-cta,.sf-submit,.love-more>summary{position:relative}
 .love-btn::after,.un-cta::after,.sf-submit::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
 .love-more>summary::before{content:'';position:absolute;left:0;right:0;top:50%;height:48px;transform:translateY(-50%)}
-.id-actions{gap:16px 8px}
 .celeb-x::after,.sf-x::after,.love-x::after,.dntc-x::after{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%)}
 #mainTabs.pill-group:not(#mainNav) .pill{height:48px;min-height:48px}
 @media(max-width:359px){.top-bar .tt-vt-btn{min-width:40px;padding:0 8px}.top-bar .tt-view-toggle{margin-right:0}.top-title{font:var(--md-sys-typescale-title-medium)}.pill-group:not(#mainNav) .pill{padding:0 8px}}
@@ -1251,7 +1242,7 @@ button.tb,button.rn{height:32px}
   body.profile-open.pf-search .id-row>div[style*="position:relative"]{flex:1 1 auto!important;min-height:0;display:flex;flex-direction:column}
   body.profile-open.pf-search .id-select{flex:none}
   body.profile-open.pf-search .sd{position:static;flex:0 1 auto;min-height:0;max-height:none;margin-top:8px;padding:0 0 8px;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-surface-container);box-shadow:none;animation:none}
-  body.profile-open.pf-search .id-greeting,body.profile-open.pf-search .id-info,body.profile-open.pf-search .id-actions,body.profile-open.pf-search .id-chips{display:none!important}
+  body.profile-open.pf-search .id-greeting,body.profile-open.pf-search .id-info,body.profile-open.pf-search .id-chips{display:none!important}
 }
 /* Chai card: a subtle retro-game touch (owner, Dec 2026). An 8-bit cup with stepped steam, an arcade
    press on the main button, a "+1" pop on Copy. Body type and layout stay M3. */
@@ -1333,20 +1324,6 @@ button.tb,button.rn{height:32px}
         <div id="studentDropdown" class="sd"></div>
       </div>
       <div id="studentInfo" class="id-info"></div>
-      <div class="id-actions">
-        <a href="https://sdc-sppap1.svkm.ac.in:50001/irj/portal" target="_blank" rel="noopener noreferrer" class="id-att-btn" onclick="trackPortalClick('attendance','id_bar')" title="Check attendance on the SVKM SAP portal">
-          <svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg>
-          <span>Attendance</span>
-        </a>
-        <a href="https://nmimshyd.in/nmims/login.php" target="_blank" rel="noopener noreferrer" class="id-att-btn" onclick="trackPortalClick('fms','id_bar')" title="Open FMS Portal">
-          <svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg>
-          <span>FMS Portal</span>
-        </a>
-        <a href="https://portal.svkm.ac.in/usermgmt/login" target="_blank" rel="noopener noreferrer" class="id-att-btn" onclick="trackPortalClick('student_portal','id_bar')" title="Open NMIMS Student Portal">
-          <svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg>
-          <span>Student Portal</span>
-        </a>
-      </div>
     </div>
     <div id="enrolledSubjects" class="id-chips"></div>
   </div>
