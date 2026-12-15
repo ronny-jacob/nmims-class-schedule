@@ -2357,7 +2357,7 @@ function isSPCName(n) {
   return !!SPC_NAMES[String(n || '').toLowerCase().trim()];
 }
 var SPC_MARK = '<i class="spc-seal spc-mark" role="img" aria-label="Senior Placement Committee" title="Senior Placement Committee"></i>';
-var FD_MARK = '<i class="spc-seal spc-mark fd" role="img" aria-label="Founder of this app" title="Founder of this app"></i>';
+var FD_MARK = '<i class="spc-seal spc-mark fd" role="img" aria-label="Maker of this app" title="Maker of this app"></i>';
 function spcMark(n) { return isSPCName(n) ? SPC_MARK : (isFounderName(n) ? FD_MARK : ''); }
 function spcChipHtml() {
   var first = false;
@@ -2367,7 +2367,7 @@ function spcChipHtml() {
 }
 var SPC_NOTE = 'Every name in a Congrats banner here had you somewhere behind it. Thank you. The placement desk on People is yours.';
 function fdChipHtml() {
-  return '<button type="button" class="id-chip spc-chip fd-chip" aria-expanded="false" aria-controls="fdNote" onclick="spcToggleNote(this)"><i class="spc-seal fd" aria-hidden="true"></i><b>Founder</b><span>Made this app</span></button>'
+  return '<button type="button" class="id-chip spc-chip fd-chip" aria-expanded="false" aria-controls="fdNote" onclick="spcToggleNote(this)"><i class="spc-seal fd" aria-hidden="true"></i><b>Maker</b><span>Built this app</span></button>'
     + '<p class="spc-note" id="fdNote" hidden>' + he(FD_NOTE) + '</p>';
 }
 var FD_NOTE = 'You built this for the batch. Every class found in a hurry, every meal checked and every Congratulate runs on it. The placement desk on People is yours too.';
@@ -6079,7 +6079,7 @@ function titleHtml(id) {
   var s = selectedStudent, first = String(s.name).trim().split(/\s+/)[0], pl = placedMatch(s.name);
   var h = '<span class="hd-name">' + he(first) + '</span>';
   if (isSPC(s)) h += '<span class="hd-pill hd-spc" title="Senior Placement Committee">SPC</span>';
-  if (isFounder(s)) h += '<span class="hd-pill hd-fd" title="Founder of this app">Founder</span>';
+  if (isFounder(s)) h += '<span class="hd-pill hd-fd" title="Maker of this app">Maker</span>';
   if (pl) h += '<span class="hd-pill hd-placed" title="' + he((pl.type === 'final' ? 'Placed at ' : 'PPO at ') + pl.company) + '"><span aria-hidden="true">&#127881;</span><span class="hd-pill-t">' + (pl.type === 'final' ? '' : 'PPO &#183; ') + he(pl.company) + '</span></span>';
   return h;
 }
@@ -6142,7 +6142,7 @@ function titleHtmlWide() {
     var first = String(s.name).trim().split(/\s+/)[0], pl = placedMatch(s.name);
     h = '<span class="hd-name">' + he(jarvisGreeting(first)) + '</span>';
     if (isSPC(s)) h += '<span class="hd-pill hd-spc" title="Senior Placement Committee">SPC</span>';
-    if (isFounder(s)) h += '<span class="hd-pill hd-fd" title="Founder of this app">Founder</span>';
+    if (isFounder(s)) h += '<span class="hd-pill hd-fd" title="Maker of this app">Maker</span>';
     if (pl) h += '<span class="hd-pill hd-placed" title="' + he((pl.type === 'final' ? 'Placed at ' : 'PPO at ') + pl.company) + '"><span aria-hidden="true">&#127881;</span><span class="hd-pill-t">' + (pl.type === 'final' ? '' : 'PPO &#183; ') + he(pl.company) + '</span></span>';
   }
   var b = he(jarvisBrief());
@@ -6185,7 +6185,7 @@ function syncIdentity() {
   var seal = btn && btn.querySelector('.spc-seal');
   if (seal) seal.hidden = !isSPC();
   if (btn && isSPC()) btn.setAttribute('aria-label', 'You: ' + selectedStudent.name + ', Senior Placement Committee. Open profile');
-  if (btn && isFounder()) btn.setAttribute('aria-label', 'You: ' + selectedStudent.name + ', founder of this app. Open profile');
+  if (btn && isFounder()) btn.setAttribute('aria-label', 'You: ' + selectedStudent.name + ', maker of this app. Open profile');
   document.body.classList.toggle('spc', isSPC());
   syncHeaderTitle();
   try { renderPlacedMetric(); initCountUp(); } catch (e) {}
