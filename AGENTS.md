@@ -148,6 +148,8 @@ The owner decides. You recommend, plainly, with the trade-off. If a request conf
 
 **You vs. viewing.** `selectedStudent` is *you*: set once in the profile sheet and saved (`tt_saved_roll`). It drives Today, Free together's "You" and analytics attribution. `viewStudent` is whose timetable Classes shows. It is **never saved**: a refresh, choosing your name again, or "Back to my timetable" returns to yours. Classes and its exam card read `ttWho()` (`viewStudent || selectedStudent`). Nothing else may read `viewStudent`.
 
+**Everyone's classes.** `ttAll` (the **Everyone's** chip beside the person chip, Timetable view only, hidden while viewing someone else) shows every class with yours highlighted. Like `viewStudent` it is **never saved**: a refresh, opening Classes from Today, or changing whose timetable you see returns to your own classes.
+
 ### 3.1 Where things go: placement rules
 1. **Five destinations maximum** (M3 limit for navigation bars). A new feature goes *inside* an existing destination, usually as a tab, segment or card. It doesn't get a new destination.
 2. **Only the current tab's content goes under the top bar.** Nothing personal (identity, Up next, links) repeats across tabs.
@@ -175,6 +177,7 @@ Every change is checked against these. "Taps" counts from opening the app with a
 | 10 | First run: find my name | Once | Today search → pick | **1 search** and works without instructions |
 | 11 | Theme, feedback, install, support | Rare | ⋮ | **2 taps** |
 | 12 | What does my friend have today / this week? | Often | Today → "Search a friend's timetable" (or Classes → person chip) → type → pick; or a person sheet → View timetable | **2 taps** + typing; one tap back to mine; never changes who I am |
+| 13 | What's on for the whole batch today / this week? | Occasional | Classes → **Everyone's** chip | **1 tap** from Classes; one tap back; never changes who I am |
 
 Any change must keep CUJs 1–3 at their success bar. A change that worsens any bar needs the owner's approval and a decision-log entry.
 
@@ -303,6 +306,7 @@ Nothing smaller than 11px, and only badges and dense grid details go that small.
 | Cards | `.card`, `.fm-single`, `.tt-ag-day`, `.exam-card`, `.free-card` | Filled card on `surface-container-low`, radius 16 |
 | Lists | `.fac-item`, `.tt-ag-card`, `.fm-meal`, `.si2`, `.sd-item` | M3 lists; grouped rows 4dp with 16dp ends |
 | Chips | `.assist-chip`, `.id-att-btn` (assist), `.bdg` / `.free-chip` (input), `.id-chip.subj` (label with colour dot) | 32dp, radius 8 |
+| Everyone's classes (Classes) | `.all-chip`, `#ttAllChip`, `toggleTtAll()` | Filter chip, 32dp, radius 8; selected = `secondary-container` with a leading check, `aria-pressed`. In this view your classes keep their subject colour plus "You" (cards) or a 2px ring (grid), `.own`; the rest are neutral `surface-container-high`, `.rest`. Never dim them with opacity (contrast) |
 | Buttons | `.un-cta`, `.sf-submit`, `.love-btn` (filled); `.love-btn.ghost` (tonal); `.text-btn`, `.sf-btn-pill`, `.love-link` (text); `.pill`, `.love-app-btn` (outlined) | 40dp, full radius |
 | Icon buttons | `.icon-btn`, `.sf-x`, `.rt-btn`… | 40dp visual, 48dp target |
 | Dialogs | `.sf-modal`, `.inst-modal` | Basic dialog, `surface-container-high`, radius 28, headline-small title |
@@ -369,6 +373,7 @@ All five pass WCAG AA on the §4.6 pairs, with a minimum of 5.2:1 in light mode 
 | Use | Not | Notes |
 |---|---|---|
 | **Choose your name** | Find / search / pick / select your name, select a student, select yourself | The one phrase for identifying yourself, in prompts, buttons and empty states |
+| **Everyone's** (classes), **My timetable** | All classes | "All classes" could mean either |
 | **class / classes** | session(s), lecture(s) | Counts: "1 class", "8 classes", "No classes" |
 | **classmates** | people, students | Use "students" only in placement stats ("81 of 145 students placed") |
 | **Send feedback** | Suggestion Box, Send | Menu item, dialog title and button |
@@ -430,7 +435,7 @@ Design for a mid-range Android phone on patchy 4G, with data that costs money.
 
 | Budget | Target | Now |
 |---|---|---|
-| `index.html` transferred (gzip) | ≤ 128 KB (raised from 120 KB by the owner, Dec 2026) | about 120.4 KB |
+| `index.html` transferred (gzip) | ≤ 128 KB (raised from 120 KB by the owner, Dec 2026) | about 123.6 KB |
 | Fonts | 1 file, ≤ 60 KB | 51 KB (Google Sans Flex, weight axis only) |
 | Third-party scripts / CSS / fonts | 0 | 0 |
 | Largest Contentful Paint (slow 4G, mid-range phone) | < 2.5 s | — measure in Chrome DevTools before big changes |
@@ -495,6 +500,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 | `person` / `person_mail` | Person sheet opened / "Send email" tapped | `person:<roll> <name>` |
 | `copy` | Copy emails; copy a name and roll number from the person sheet | `copy_emails:<scope>:<count>`; `copy_id:you\|self\|person` (`you` = the You sheet, `self` = your own person sheet) |
 | `tt_view` | Cards/Grid switched | `mode:cards\|grid;range:day\|week` |
+| `tt_all` | "Everyone's" chip on Classes turned on or off | `on:1\|0;range:today\|tomorrow\|week\|next;mode:cards\|grid` |
 | `theme` / `palette` | Theme mode or colour changed | `mode:<m>` / `palette:<p>` |
 | `exam_tab`, `exam_open` | Exams (`exam_open` = the Exams view was opened; with `view` `classes:exams`) | `tab:<tab>` |
 | `fac_week` | Faculty week range changed | `fac:<name>;week:<range>` |
@@ -511,6 +517,7 @@ Events go through `trackAnalytics(name, roll, extra, evt)` and reach the owner's
 - **Friendship chart:** filter `evt = free`, take `roll` and the roll after `friend:` in `extra` as an edge, and count each pair. Paste the pair list into any network-graph tool, or a pivot table for a matrix.
 - **Adoption:** distinct `roll` (or `d`) per week compared with the roster size. **Retention:** share of last week's rolls seen again this week.
 - **What's used:** `view` rows by `extra`. **Search failures:** `search_none` rows. **Stale data:** `data_age_h` on `pageview` above ~168. **Errors:** `error` rows per day.
+- **Do students look beyond their own classes?** distinct `roll` with `tt_all` `on:1` per week ÷ distinct `roll` with `view` `tab:tt`. Almost none over a term → remove the chip (§9.3).
 - **Time spent:** sum `secs` from `session_end` per `roll` per week; median per visit. Split `tabs:` to see which destination holds attention.
 - **Return rate without joins:** `pageview` rows with `gap_d` 1–7 vs. above 7; `day_n` shows how many days each device has used the app.
 - **Review drive funnel:** `love_open` (`auto`, `auto_follow`) → `love_rating` → `review`; `love_dismiss` by `step` and `round` shows where people drop.
@@ -693,3 +700,4 @@ Known problems and pending ideas. Each needs an owner decision before work start
 | Portal links removed from the profile (You) sheet (owner, Dec 2026). Owner: they're not needed there. Attendance, FMS Portal and Student Portal stay as the chip row on Today (1 tap, §3.2 #3), so the sheet is now name, roll/major/minor, badge and subjects. The `.id-actions` / `.id-att-btn` markup and styles are gone. Tracking: portal clicks now only come from `today`. |
 | Copy name and roll in the You sheet (owner, Dec 2026). The person sheet's copy row now also sits in the You sheet, under roll/major/minor and any badge, full width: badge icon, "Name (Roll)", Copy. Same markup and icons (built from the person sheet's row, so the two can't drift). Tracking: `copy` `copy_id:you`. |
 | Office-bearer tags (owner, Dec 2026). President Vedant Swarnkar (H134), Vice President Avantika Sain (H040), General Secretary Isha Jain (H032), Treasurer Dibyendu Das (H015), in `ROLE_ROLLS` by roll ("Isha" is Isha Jain, not Ishan Sanghavi). One icon for all four, owner's pick: Material `workspace_premium` (a rosette); the words say which role. Shown as: a header pill with short labels (President, VP, Gen Sec, Treasurer) so it fits beside a placed pill on phones, full title on hover; a full-title chip in the You sheet; a pill under the name in the person sheet; and the rosette beside their names in lists, like the SPC star and Maker wrench. Secondary colours so it never reads as SPC (tertiary) or Maker (primary). Options set aside: a ballot (`how_to_vote`) for all, and one icon per role (President and VP medals looked alike). Previewed and approved before pushing. No tracking: nothing new to tap. || Congrats card shows only the newest announcement day (owner, Dec 2026). The owner asked that the 17 Dec RHI Magnesita placements (Sanidhya Mishra, Nihal Bibikar, Riya Malik) replace the 15 Dec Axis Bank and Royal Enfield ones still inside the 2-day window. Rather than shrinking the window, `recentPlacements()` now keeps only the latest date within it, so each new batch replaces the previous one and a quiet day still shows the last batch for up to 2 days. Tracking: none added; `celebrate_shown` `n:` already counts what the card shows. |
+| Everyone's classes while your name is chosen (owner, Dec 2026). The owner wanted the whole day's timetable, not only their own electives, without losing their name. A filter chip, **Everyone's**, sits beside the person chip: one tap on, one tap off, in every range and in cards and grid. Your classes keep their colour plus "You" or a ring; everyone else's are neutral, full detail (faculty, room), at full contrast. The count shows all classes; week cards also say "5 classes · 1 yours". Not saved, and opening Classes from Today always starts on your own, so CUJ 1 and 4 keep their bars. Options set aside: an entry inside the person menu (hidden, two taps, and reads as switching who you are) and a third segmented row (48dp more on phones). Wording: first built as "All classes", which the owner found could mean "all my classes"; "Everyone's" beside your name answers "whose timetable?" and matches "Showing everyone's classes". The Today class card's "All classes" link, which opens your own timetable, is now **My timetable**. Tracking: new `tt_all`. |

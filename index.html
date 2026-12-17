@@ -347,7 +347,7 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .un-love{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:48px;padding:0 12px;border:none;border-top:none;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium);text-align:left;cursor:pointer;z-index:1}
 .un-signoff{pointer-events:none}
 @media (min-width:840px){.un-stack .un-signoff{display:none}}
-/* Done-for-today tile: the sign-off and "All classes" share the bottom row instead of stacking */
+/* Done-for-today tile: the sign-off and "My timetable" share the bottom row instead of stacking */
 .un-stack .un-go{position:absolute;right:24px;bottom:20px;margin:0;align-self:auto;z-index:1}
 .un-stack .un-signoff{right:132px}
 @media (min-width:600px){.un-stack .un-go{right:28px}.un-stack .un-signoff{right:140px}}
@@ -410,6 +410,10 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .tt-ag-card:last-child{border-bottom-left-radius:var(--md-sys-shape-corner-large);border-bottom-right-radius:var(--md-sys-shape-corner-large)}
 .tt-ag-list>:nth-child(2){animation-delay:40ms}.tt-ag-list>:nth-child(3){animation-delay:80ms}.tt-ag-list>:nth-child(n+4){animation-delay:120ms}
 .tt-ag-card.preview{opacity:.72}
+.tt-ag-card.rest{background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface)}
+.tt-ag-card.rest .tt-ag-meta{color:var(--md-sys-color-on-surface-variant)}
+.tt-ag-card.rest .tt-ag-code{background:none;box-shadow:inset 0 0 0 1px var(--md-sys-color-outline);color:var(--md-sys-color-on-surface-variant)}
+.tt-ag-you{margin-left:auto;font:var(--md-sys-typescale-label-large);letter-spacing:.1px}
 .tt-ag-time{flex-shrink:0;min-width:88px;font:var(--md-sys-typescale-title-small);letter-spacing:.1px;font-variant-numeric:tabular-nums;padding-top:4px}
 .tt-ag-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .tt-ag-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -423,7 +427,7 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .tt-ag-notice{padding:12px 16px;border-radius:var(--md-sys-shape-corner-medium);background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-body-medium);text-align:center}
 .tt-ag-notice{display:flex;flex-direction:column;align-items:center;gap:4px}
 .tt-ag-act{min-height:40px}
-@media (max-width:599px){.tt-ag-card{flex-direction:column;gap:4px}.tt-ag-time{min-width:0;padding-top:0}}
+@media (max-width:599px){.tt-ag-card{flex-direction:column;gap:4px}.tt-ag-main{align-self:stretch}.tt-ag-time{min-width:0;padding-top:0}}
 /* grid (data table) */
 .tt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--md-sys-shape-corner-large)}
 .tt-grid{display:grid;min-width:600px;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-surface-container-low);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);overflow:hidden}
@@ -442,6 +446,8 @@ body[data-nav="fwd"] .panel.active{animation-name:m3-enter-fwd}
 .slot .det{font:var(--md-sys-typescale-label-small);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .slot.other{flex:0 0 auto;padding:2px 0;min-height:0;background:transparent;color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-label-small)}
 .slot.preview{opacity:.55;filter:saturate(.5)}
+.slot.rest{background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant)}
+.slot.own{box-shadow:inset 0 0 0 2px currentColor}
 .tt-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .tt-legend-item{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--md-sys-shape-corner-small);font:var(--md-sys-typescale-label-medium);letter-spacing:.5px}
 .tt-legend-item.other{color:var(--md-sys-color-on-surface-variant)}
@@ -1162,6 +1168,15 @@ button.tb:active,button.rn:active{box-shadow:inset 0 0 0 100px color-mix(in srgb
 .who-av{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);font:var(--md-sys-typescale-label-medium)}
 .who-chip.viewing .who-av{background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)}
 .who-back{min-height:40px}
+.who-row .who-chip{min-width:0}
+/* Filter chip (M3): everyone's classes, with yours highlighted */
+.all-chip{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border:none;border-radius:var(--md-sys-shape-corner-small);background:none;box-shadow:inset 0 0 0 1px var(--md-sys-color-outline);color:var(--md-sys-color-on-surface-variant);font:var(--md-sys-typescale-label-large);letter-spacing:.1px;white-space:nowrap;cursor:pointer}
+.all-chip[hidden]{display:none}
+.all-chip::after{content:'';position:absolute;inset:-8px 0}
+.all-chip[aria-pressed="true"]{padding-left:8px;background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);box-shadow:none}
+.all-chip[aria-pressed="true"]::before{content:'';width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+@media(hover:hover){.all-chip:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}.all-chip[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--md-sys-color-on-secondary-container) 8%,var(--md-sys-color-secondary-container))}}
+@media(max-width:599px){.who-row:has(.all-chip:not([hidden])){flex-wrap:nowrap}}
 .who-search{margin-top:8px;position:relative}
 .who-list{margin-top:4px;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-surface-container);overflow:hidden}
 .who-list:empty{display:none}
@@ -1382,6 +1397,7 @@ button.tb,button.rn{height:32px}
       <div class="who-row">
         <button type="button" class="who-chip" id="whoChip" onclick="toggleWhoSearch()" aria-expanded="false" aria-controls="whoSearch"><span class="who-av" id="whoAv" aria-hidden="true"></span><span class="who-name" id="whoName">Everyone&rsquo;s classes</span><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-371.92q-5.62 0-10.77-1.81-5.15-1.81-9.15-5.81l-180-180q-8.31-8.31-8.5-20.88-.19-12.58 8.5-21.27 8.69-8.69 21.08-8.69 12.38 0 21.07 8.69L480-442.15l157.77-157.77q8.31-8.31 20.88-8.5 12.58-.19 21.27 8.5 8.69 8.69 8.69 21.07 0 12.39-8.69 21.08l-180 180q-4 4-9.15 5.81-5.15 1.81-10.77 1.81Z"/></svg></button>
         <button type="button" class="text-btn who-back" id="whoBack" onclick="viewMine()" hidden>Back to my timetable</button>
+        <button type="button" class="all-chip" id="ttAllChip" onclick="toggleTtAll()" aria-pressed="false" aria-label="Everyone&rsquo;s classes" hidden>Everyone&rsquo;s</button>
       </div>
       <div class="who-search" id="whoSearch" hidden>
         <input id="whoInput" class="si" type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search any name or roll&hellip;" aria-label="See anyone&rsquo;s timetable" aria-controls="whoList" aria-autocomplete="list" oninput="renderWhoList()" onkeydown="onWhoKey(event)">
@@ -1822,6 +1838,14 @@ document.addEventListener('click', function (e) {
 // to the student's own timetable (selectedStudent, saved as tt_saved_roll).
 var viewStudent = null;
 var classesMode = 'tt';
+// ttAll: everyone's classes with yours highlighted. Never saved, like viewStudent.
+var ttAll = false;
+function toggleTtAll() {
+  ttAll = !ttAll;
+  trackAnalytics('', '', 'on:' + (ttAll ? 1 : 0) + ';range:' + ttRange + ';mode:' + getTtViewMode(), 'tt_all');
+  closeWhoSearch();
+  renderTimetable();
+}
 function ttWho() { return viewStudent || selectedStudent; }
 function initialsOf2_(n) { var p = String(n || '').trim().split(/\s+/); return ((p[0] || '')[0] || '') + (p.length > 1 ? (p[p.length - 1][0] || '') : ''); }
 function syncWho() {
@@ -1836,6 +1860,9 @@ function syncWho() {
   chip.classList.toggle('prompt', !who);
   var noun = classesMode === 'exams' ? 'exams' : 'timetable';
   chip.setAttribute('aria-label', who ? (viewing ? 'Showing ' + who.name + '\u2019s ' + noun : 'Showing your ' + noun) + '. Change whose ' + noun : 'Choose your name to see your ' + noun);
+  var all = document.getElementById('ttAllChip');
+  all.hidden = !who || viewing || classesMode !== 'tt';
+  all.setAttribute('aria-pressed', ttAll ? 'true' : 'false');
   var back = document.getElementById('whoBack');
   back.hidden = !viewing;
   back.textContent = selectedStudent ? (classesMode === 'exams' ? 'Back to my exams' : 'Back to my timetable') : 'Show everyone\u2019s classes';
@@ -1846,6 +1873,7 @@ function setViewStudent(s, from) {
   if (s && selectedStudent && s.roll === selectedStudent.roll) s = null;
   var changed = (s ? s.roll : null) !== (viewStudent ? viewStudent.roll : null);
   viewStudent = s || null;
+  if (changed) ttAll = false;
   if (changed && s) trackAnalytics('', '', 'person:' + s.roll + ' ' + s.name + ';from:' + (from || 'picker'), 'view_tt');
   closeWhoSearch();
   syncWho();
@@ -2084,6 +2112,7 @@ function clearStudent() {
   var input = document.getElementById('studentSelect');
   input.value = '';
   selectedStudent = null;
+  ttAll = false;
   try { localStorage.removeItem('tt_saved_roll'); } catch(e){}
   var dd = document.getElementById('studentDropdown');
   dd.classList.remove('open');
@@ -2393,6 +2422,7 @@ function applySelectedStudent(s, autoSwitchTab) {
   if (!s) return;
   selectedStudent = s;
   viewStudent = null;
+  ttAll = false;
   try {
     localStorage.setItem('tt_saved_roll', s.roll);
   } catch(e) {}
@@ -2706,7 +2736,11 @@ function extractEntryExtraNotes(entry) {
   return notes;
 }
 
-function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, subjectSet, bsDiv, isPreview) {
+function ttCountText_(n, yours) {
+  return n + ' class' + (n !== 1 ? 'es' : '') + (n && yours >= 0 ? ' \u00b7 ' + yours + ' yours' : '');
+}
+
+function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, subjectSet, bsDiv, isPreview, showAll) {
   var agendaEl = document.getElementById('ttAgenda');
   if (!agendaEl) return;
   var html = '';
@@ -2731,9 +2765,9 @@ function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, su
           myItems.push({ time: effP.label, startMin: effP.startMin, seq: seq++, entry: en });
         } else {
           var mine = subjectSet[en.subject] && (en.subject !== 'BS' || en.div === bsDiv);
-          if (mine) {
+          if (mine || showAll) {
             var effM = getEffectiveEntryTime(en, time);
-            myItems.push({ time: effM.label, startMin: effM.startMin, seq: seq++, entry: en });
+            myItems.push({ time: effM.label, startMin: effM.startMin, seq: seq++, entry: en, rest: !mine });
           } else {
             otherCodes[en.subject] = true;
           }
@@ -2741,10 +2775,10 @@ function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, su
       }
     }
     myItems.sort(function(a, b) {
-      return (a.startMin - b.startMin) || (a.seq - b.seq);
+      return (a.startMin - b.startMin) || (!!a.rest - !!b.rest) || (a.seq - b.seq);
     });
     html += '<div class="tt-ag-day"><div class="tt-ag-hdr"><span class="tt-ag-day-title">' + he(dayLabel) + '</span>' +
-            '<span class="tt-ag-day-count">' + myItems.length + ' class' + (myItems.length !== 1 ? 'es' : '') + '</span></div>';
+            '<span class="tt-ag-day-count">' + ttCountText_(myItems.length, showAll ? myItems.filter(function(x) { return !x.rest; }).length : -1) + '</span></div>';
     if (!myItems.length) {
       html += '<div class="tt-ag-empty">No classes</div>';
     } else {
@@ -2759,12 +2793,13 @@ function renderTimetableAgenda(days, dayNums, timeOrder, gridMap, holidayMap, su
         if (en2.room) metaParts.push(en2.room);
         var extraNotes = extractEntryExtraNotes(en2);
         for (var ni = 0; ni < extraNotes.length; ni++) metaParts.push(extraNotes[ni]);
-        html += '<div class="tt-ag-card' + (isPreview ? ' preview' : '') + '" style="--h:' + h + '">' +
+        html += '<div class="tt-ag-card' + (isPreview ? ' preview' : '') + (it.rest ? ' rest' : '') + '" style="--h:' + h + '">' +
                 '<div class="tt-ag-time">' + he(normTimes(it.time)) + '</div>' +
                 '<div class="tt-ag-main">' +
                   '<div class="tt-ag-top">' +
                     '<span class="tt-ag-code">' + he(dispCode(en2.subject)) + '</span>' +
                     '<span class="tt-ag-subj">' + he(fullName) + '</span>' +
+                    (showAll && !it.rest ? '<span class="tt-ag-you">You</span>' : '') +
                   '</div>' +
                   (metaParts.length ? '<div class="tt-ag-meta">' + he(normTimes(metaParts.join(' \u00b7 '))) + '</div>' : '') +
                 '</div></div>';
@@ -2934,15 +2969,17 @@ function renderTimetable() {
   }
   var numDays = daysWithData.length;
   var numTimes = TIME_ORDER.length;
-  var myCount = 0;
+  var myCount = 0, allCount = 0;
   for (var e = 0; e < ttData.length; e++) {
-    if (subjectSet[ttData[e].subject] && (ttData[e].subject !== 'BS' || ttData[e].div === bsDiv)) {
-      for (var d = 0; d < numDays; d++) {
-        if (ttData[e].day === daysWithData[d] && !holidayName[daysWithData[d]]) { myCount++; break; }
+    for (var d = 0; d < numDays; d++) {
+      if (ttData[e].day === daysWithData[d] && !holidayName[daysWithData[d]]) {
+        allCount++;
+        if (subjectSet[ttData[e].subject] && (ttData[e].subject !== 'BS' || ttData[e].div === bsDiv)) myCount++;
+        break;
       }
     }
   }
-  countEl.innerHTML = ((ttRange === 'today' || ttRange === 'tomorrow') ? formatDayHeader(ttRange === 'tomorrow' ? 1 : 0) : formatCalHeader(wkStart)) + '<span class="cal-sessions">' + myCount + ' class' + (myCount !== 1 ? 'es' : '') + '</span>';
+  countEl.innerHTML = ((ttRange === 'today' || ttRange === 'tomorrow') ? formatDayHeader(ttRange === 'tomorrow' ? 1 : 0) : formatCalHeader(wkStart)) + '<span class="cal-sessions">' + ttCountText_(ttAll ? allCount : myCount, -1) + '</span>';
   var mailNote = document.getElementById('ttMailNote');
   mailNote.innerHTML = updatedNoteHtml();
   var grid = {};
@@ -2961,7 +2998,7 @@ function renderTimetable() {
   if (getTtViewMode() === 'cards' && agendaEl) {
     if (gridWrap) gridWrap.style.display = 'none';
     agendaEl.classList.add('show');
-    renderTimetableAgenda(daysWithData, dayNums, TIME_ORDER, grid, holidayName, subjectSet, bsDiv, false);
+    renderTimetableAgenda(daysWithData, dayNums, TIME_ORDER, grid, holidayName, subjectSet, bsDiv, false, ttAll);
     return;
   }
   if (agendaEl) { agendaEl.classList.remove('show'); agendaEl.innerHTML = ''; }
@@ -2999,13 +3036,14 @@ function renderTimetable() {
             var entry = entries[e];
             var mine = subjectSet[entry.subject] && (entry.subject !== 'BS' || entry.div === bsDiv);
             if ((pass === 0 && !mine) || (pass === 1 && mine)) continue;
-            if (mine) {
+            if (mine || ttAll) {
               var h = subjectHue(entry.subject);
               var rawLines = entry.raw_text ? entry.raw_text.split('\n') : [entry.subject];
-              html += '<div class="slot" style="--h:' + h + '" title="' + (DATA.subjects[entry.subject] ? DATA.subjects[entry.subject].name : entry.subject) + '">';
+              html += '<div class="slot' + (ttAll ? (mine ? ' own' : ' rest') : '') + '"' + (mine ? ' style="--h:' + h + '"' : '') + ' title="' + (DATA.subjects[entry.subject] ? DATA.subjects[entry.subject].name : entry.subject) + '">';
               for (var ri = 0; ri < rawLines.length; ri++) {
                 html += '<span class="' + (ri === 0 ? 'subj' : 'det') + '">' + he(ri === 0 ? dispCode(entry.subject) : gridLine(entry, normTimes(rawLines[ri]))) + '</span>';
               }
+              if (ttAll && mine) html += '<span class="sr-only">You</span>';
               html += '</div>';
             } else {
               html += '<div class="slot other">' + he(dispCode(entry.subject)) + '</div>';
@@ -4407,7 +4445,7 @@ function upNextClassHtml() {
     var tile = '<button type="button" class="un-tile un-class un-free" onclick="cardTap(\'class_free\');goMainTab(\'tt\',true)">' +
       '<span class="un-eyebrow">' + (today && today.holiday ? 'Holiday' : 'Your classes') + '</span>' +
       '<span class="un-title">' + head + '</span>' +
-      '<span class="un-meta">' + sub + '</span>' + unGo('All classes') + '</button>';
+      '<span class="un-meta">' + sub + '</span>' + unGo('My timetable') + '</button>';
     var doneDay = today && !today.holiday && today.items.length;
     if (!doneDay) return tile;
     return '<div class="un-stack">' + tile + '<div class="un-love un-signoff">' + he(doneLoveLine()) + '</div></div>';
@@ -4432,7 +4470,7 @@ function upNextClassHtml() {
     '<span class="un-eyebrow">' + eyebrow + status + '</span>' +
     '<span class="un-title"><span class="un-code">' + he(dispCode(en.subject)) + '</span>' + he(subjectName(en.subject)) + '</span>' +
     '<span class="un-meta">' + meta.join('<span class="un-sep" aria-hidden="true">&middot;</span>') + fac + '</span>' +
-    dayNote + laterHtml + unGo('All classes') + '</button>';
+    dayNote + laterHtml + unGo('My timetable') + '</button>';
 }
 /* Exam days (AGENTS.md §3): with no class left today, from the day before your first exam to your
    last one, Up next shows your exam instead: today's (before / during), else the next one. */
@@ -4637,6 +4675,7 @@ function goMainTab(id, forward) {
   }
   var nav = document.getElementById('mainNav');
   var btn = nav ? nav.querySelector('[onclick*="\'' + id + '\'"]') : null;
+  if (id === 'tt') ttAll = false;   // opened from Today: start on your own classes
   if (btn) showMainTab(id, btn);
   if (id === 'tt' && ttRange !== 'today') {
     var t = document.querySelector('#ttRangeNav [data-range="today"]');
