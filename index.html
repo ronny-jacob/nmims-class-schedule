@@ -5000,7 +5000,7 @@ function shortPlaceName(name, all){
   return lb;
 }
 /* Class notices: a reschedule for one subject, shown to students who take it, until it ends.
-   Shown as a popup once per device; X, Close, the scrim or Escape dismisses it for good (no history entry:
+   Shown as a popup on every app open until it ends; X, Close, the scrim or Escape closes it for this visit (no history entry:
    Chrome skips entries pushed before a user gesture, so Back can't be relied on). Remove it once it's past.
    all: true shows it to everyone (named or not), not just the subject's students. */
 var NOTICES = [
@@ -5008,15 +5008,14 @@ var NOTICES = [
     title: 'Digital Marketing moved to Friday', lead: 'DM sessions are now on', body: 'Fri 18 Dec, 2:00&ndash;3:30 and 3:40&ndash;5:10' }
 ];
 var NTC_ON = null;
-function ntcGone_() { try { return JSON.parse(localStorage.getItem('ntcPop') || '[]'); } catch (e) { return []; } }
 function ntcFind_(id) { for (var i = 0; i < NOTICES.length; i++) if (NOTICES[i].id === id) return NOTICES[i]; return null; }
-// Popup once per notice per device, on app open (or when a name is chosen that the notice is for).
+// Popup once per app open (a reload after 5+ min away counts), or when a name is chosen that the notice is for.
 function renderNotice() {
   var o = document.getElementById('ntcOverlay'); if (!o || NTC_ON) return;
-  var s = typeof selectedStudent !== 'undefined' ? selectedStudent : null, gone = ntcGone_(), now = Date.now(), n = null;
+  var s = typeof selectedStudent !== 'undefined' ? selectedStudent : null, now = Date.now(), n = null;
   for (var i = 0; i < NOTICES.length; i++) {
     var q = NOTICES[i];
-    if ((q.all || (s && (s.subjects || []).indexOf(q.subject) >= 0)) && now < Date.parse(q.until) && gone.indexOf(q.id) < 0) { n = q; break; }
+    if ((q.all || (s && (s.subjects || []).indexOf(q.subject) >= 0)) && now < Date.parse(q.until)) { n = q; break; }
   }
   if (!n || document.body.classList.contains('modal-open')) return;
   NTC_ON = n.id;
@@ -5031,8 +5030,7 @@ function renderNotice() {
 function ntcClose_(how) {
   var o = document.getElementById('ntcOverlay');
   if (!o || o.style.display === 'none' || !NTC_ON) return;
-  var g = ntcGone_(); g.push(NTC_ON);
-  try { localStorage.setItem('ntcPop', JSON.stringify(g.slice(-50))); } catch (e) {}
+  try { localStorage.removeItem('ntcPop'); } catch (e) {}
   if (how) trackAnalytics('', '', 'id:' + NTC_ON + ';by:' + how, 'notice_dismiss');
   o.style.display = 'none';
   document.body.classList.remove('modal-open');
