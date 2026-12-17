@@ -228,9 +228,9 @@ html{touch-action:pan-y pinch-zoom}
 .sd-empty b{color:var(--md-sys-color-on-surface);font-weight:500}
 
 /* ══ Icon buttons (close / clear / dismiss) ══ */
-.id-clear,.sd-x,.celeb-x,.ntc-x,.love-x,.sf-x,.dntc-x,.free-chip-x,.rm,.rt-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;border:none;background:none;cursor:pointer;color:var(--md-sys-color-on-surface-variant);font-size:0;line-height:0;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
-.id-clear::before,.sd-x::before,.celeb-x::before,.ntc-x::before,.love-x::before,.sf-x::before,.dntc-x::before,.free-chip-x::before,.rm::before{content:'';width:24px;height:24px;background:currentColor;-webkit-mask:var(--i-close) center/contain no-repeat;mask:var(--i-close) center/contain no-repeat}
-.sd-x,.celeb-x,.ntc-x,.love-x,.sf-x,.dntc-x,.rt-btn{width:40px;height:40px;border-radius:var(--md-sys-shape-corner-full)}
+.id-clear,.sd-x,.celeb-x,.love-x,.sf-x,.dntc-x,.free-chip-x,.rm,.rt-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;border:none;background:none;cursor:pointer;color:var(--md-sys-color-on-surface-variant);font-size:0;line-height:0;transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)}
+.id-clear::before,.sd-x::before,.celeb-x::before,.love-x::before,.sf-x::before,.dntc-x::before,.free-chip-x::before,.rm::before{content:'';width:24px;height:24px;background:currentColor;-webkit-mask:var(--i-close) center/contain no-repeat;mask:var(--i-close) center/contain no-repeat}
+.sd-x,.celeb-x,.love-x,.sf-x,.dntc-x,.rt-btn{width:40px;height:40px;border-radius:var(--md-sys-shape-corner-full)}
 .sd-x{margin:-8px -4px -8px 0}
 .sd-x::before{width:20px;height:20px}
 .sd .sd-x::after{inset:-8px 0}
@@ -782,15 +782,13 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .cg-me .cg-hero p{margin:4px 0 0;font:var(--md-sys-typescale-body-large)}
 .cg-me .cg-hero p b{font-weight:500}
 .cg-also{padding-right:12px;font:var(--md-sys-typescale-body-medium);letter-spacing:.25px;opacity:.9}
-#panel-home[data-fit="1"] .congrats,#panel-home[data-fit="1"] .ntc{flex:none}
-/* Class notice (Today): a reschedule for one subject, shown only to its students until it's over. M3 filled card, secondary. */
-.ntc{display:flex;gap:12px;align-items:flex-start;padding:12px 4px 12px 16px;border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
-.ntc-ic{flex:none;width:24px;height:24px;margin-top:2px;fill:currentColor}
-.ntc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.ntc-t{font:var(--md-sys-typescale-title-small)}
-.ntc-b{font:var(--md-sys-typescale-body-medium)}
-.ntc .text-btn{align-self:flex-start;margin:4px 0 0 -12px;color:inherit}
-.ntc .ntc-x{margin-top:-4px;color:inherit}
+#panel-home[data-fit="1"] .congrats{flex:none}
+/* Class notice popup: M3 basic dialog with a hero icon, shown once per notice on open; X or Close and it is gone. */
+.ntc-modal .inst-hd{position:relative;flex-direction:column;align-items:center;gap:16px;padding:24px 24px 0;text-align:center}
+.ntc-modal .sf-x{position:absolute;top:8px;right:8px}
+.ntc-ic{width:24px;height:24px;fill:var(--md-sys-color-secondary)}
+.ntc-modal .inst-bd{text-align:center}
+.ntc-modal .ntc-when{display:block;margin-top:8px;font:var(--md-sys-typescale-title-medium);color:var(--md-sys-color-on-surface)}
 .celeb-burst{position:absolute;border-radius:50%;animation:celebBurst .95s var(--md-sys-motion-easing-emphasized-decelerate) forwards}
 @keyframes celebBurst{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--bx,0px),var(--by,0px)) scale(.2);opacity:0}}
 /* snackbar */
@@ -1372,7 +1370,6 @@ button.tb,button.rn{height:32px}
     <h2 class="sr-only">Today</h2>
     <div class="today-fit" id="todayFit">
     <section id="congrats" class="congrats" aria-label="Placement news" hidden></section>
-    <section id="ntc" class="ntc" aria-label="Class notice" hidden></section>
     <section id="upNext" class="upnext" aria-label="Up next" aria-live="polite"></section>
     <button type="button" class="today-search" onclick="openFriendTimetable()"><svg class="msi" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z"/></svg><span>Search a friend&rsquo;s timetable</span></button>
     <div class="today-actions" role="group" aria-label="Portals">
@@ -1643,6 +1640,13 @@ button.tb,button.rn{height:32px}
       <div class="th-swatches" role="radiogroup" aria-labelledby="thColLbl"><button type="button" class="sw-btn" role="radio" aria-checked="false" data-p="amber" onclick="setPalette('amber')"><span class="sw" data-p="amber" aria-hidden="true"></span><span class="sw-name">Amber</span></button><button type="button" class="sw-btn" role="radio" aria-checked="false" data-p="teal" onclick="setPalette('teal')"><span class="sw" data-p="teal" aria-hidden="true"></span><span class="sw-name">Teal</span></button><button type="button" class="sw-btn" role="radio" aria-checked="false" data-p="rose" onclick="setPalette('rose')"><span class="sw" data-p="rose" aria-hidden="true"></span><span class="sw-name">Rose</span></button><button type="button" class="sw-btn" role="radio" aria-checked="false" data-p="slate" onclick="setPalette('slate')"><span class="sw" data-p="slate" aria-hidden="true"></span><span class="sw-name">Slate</span></button><button type="button" class="sw-btn" role="radio" aria-checked="false" data-p="moss" onclick="setPalette('moss')"><span class="sw" data-p="moss" aria-hidden="true"></span><span class="sw-name">Moss</span></button></div>
     </div>
     <div class="inst-foot"><button type="button" class="sf-btn-pill" onclick="closeThemeDialog()">Done</button></div>
+  </div>
+</div>
+<div class="inst-overlay" id="ntcOverlay" role="dialog" aria-modal="true" aria-labelledby="ntcTitle" aria-describedby="ntcBody" style="display:none" onclick="if(event.target===this)ntcClose_('scrim')">
+  <div class="inst-modal ntc-modal">
+    <div class="inst-hd"><svg class="ntc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg><b id="ntcTitle"></b><button type="button" class="sf-x" onclick="ntcClose_('x')" aria-label="Close">&#215;</button></div>
+    <div class="inst-bd" id="ntcBody"></div>
+    <div class="inst-foot"><button type="button" class="sf-btn-pill" onclick="ntcOpen_()">See in timetable</button><button type="button" class="sf-btn-pill" onclick="ntcClose_('close')">Close</button></div>
   </div>
 </div>
 <div class="inst-overlay" id="personOverlay" role="dialog" aria-modal="true" aria-labelledby="personName" style="display:none" onclick="if(event.target===this)closePerson()">
@@ -4994,47 +4998,54 @@ function shortPlaceName(name, all){
   }
   return lb;
 }
-/* Class notices: a reschedule for one subject, shown on Today only to students who take it, until it ends.
-   Add one per notice; remove it once it's past. Dismiss hides it on this device.
+/* Class notices: a reschedule for one subject, shown to students who take it, until it ends.
+   Shown as a popup once per device; X, Close, the scrim or Escape dismisses it for good (no history entry:
+   Chrome skips entries pushed before a user gesture, so Back can't be relied on). Remove it once it's past.
    all: true shows it to everyone (named or not), not just the subject's students. */
 var NOTICES = [
   { id: 'dm-1812', subject: 'DM', all: true, day: '2026-12-18', until: '2026-12-18T17:10:00+05:30',
-    title: 'Digital Marketing moved to Friday', body: 'Fri 18 Dec, 2:00&ndash;3:30 and 3:40&ndash;5:10' }
+    title: 'Digital Marketing moved to Friday', lead: 'DM sessions are now on', body: 'Fri 18 Dec, 2:00&ndash;3:30 and 3:40&ndash;5:10' }
 ];
-var NTC_IC = '<svg class="ntc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>';
 var NTC_ON = null;
-function ntcGone_() { try { return JSON.parse(localStorage.getItem('ntcGone') || '[]'); } catch (e) { return []; } }
+function ntcGone_() { try { return JSON.parse(localStorage.getItem('ntcPop') || '[]'); } catch (e) { return []; } }
+function ntcFind_(id) { for (var i = 0; i < NOTICES.length; i++) if (NOTICES[i].id === id) return NOTICES[i]; return null; }
+// Popup once per notice per device, on app open (or when a name is chosen that the notice is for).
 function renderNotice() {
-  var el = document.getElementById('ntc'); if (!el) return;
+  var o = document.getElementById('ntcOverlay'); if (!o || NTC_ON) return;
   var s = typeof selectedStudent !== 'undefined' ? selectedStudent : null, gone = ntcGone_(), now = Date.now(), n = null;
   for (var i = 0; i < NOTICES.length; i++) {
     var q = NOTICES[i];
     if ((q.all || (s && (s.subjects || []).indexOf(q.subject) >= 0)) && now < Date.parse(q.until) && gone.indexOf(q.id) < 0) { n = q; break; }
   }
-  var was = NTC_ON; NTC_ON = n ? n.id : null;
-  if (!n) { if (!el.hidden) { el.hidden = true; el.innerHTML = ''; layoutToday(); } return; }
-  el.innerHTML = NTC_IC + '<div class="ntc-tx"><span class="ntc-t">' + he(n.title) + '</span><span class="ntc-b">' + n.body + '</span>' +
-    '<button type="button" class="text-btn" onclick="ntcOpen_()">See in timetable</button></div>' +
-    '<button type="button" class="ntc-x" onclick="ntcDismiss_()" aria-label="Dismiss notice"></button>';
-  el.hidden = false; layoutToday();
-  if (was !== n.id) trackAnalytics('', '', 'id:' + n.id, 'notice_shown');
+  if (!n || document.body.classList.contains('modal-open')) return;
+  NTC_ON = n.id;
+  document.getElementById('ntcTitle').textContent = n.title;
+  document.getElementById('ntcBody').innerHTML = (n.lead ? he(n.lead) : '') + '<span class="ntc-when">' + n.body + '</span>';
+  o.style.display = 'flex';
+  document.body.classList.add('modal-open');
+  trackAnalytics('', '', 'id:' + n.id, 'notice_shown');
+}
+function ntcClose_(how) {
+  var o = document.getElementById('ntcOverlay');
+  if (!o || o.style.display === 'none' || !NTC_ON) return;
+  var g = ntcGone_(); g.push(NTC_ON);
+  try { localStorage.setItem('ntcPop', JSON.stringify(g.slice(-50))); } catch (e) {}
+  if (how) trackAnalytics('', '', 'id:' + NTC_ON + ';by:' + how, 'notice_dismiss');
+  o.style.display = 'none';
+  document.body.classList.remove('modal-open');
 }
 function ntcOpen_() {
-  var n = null; for (var i = 0; i < NOTICES.length; i++) if (NOTICES[i].id === NTC_ON) n = NOTICES[i];
-  if (!n) return;
+  var n = ntcFind_(NTC_ON); if (!n) return;
   trackAnalytics('', '', 'id:' + n.id, 'notice_open');
-  var ist = function (o) { return new Date(Date.now() + o * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); };
+  ntcClose_('');
+  var ist = function (d) { return new Date(Date.now() + d * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); };
   var r = n.day === ist(0) ? 'today' : n.day === ist(1) ? 'tomorrow' : 'week';
-  goMainTab('tt', true);
-  setTimeRange(r, document.querySelector('#ttRangeNav [data-range="' + r + '"]'));
+  setTimeout(function () { goMainTab('tt', true); setTimeRange(r, document.querySelector('#ttRangeNav [data-range="' + r + '"]')); }, 50);
 }
-function ntcDismiss_() {
-  if (!NTC_ON) return;
-  var g = ntcGone_(); g.push(NTC_ON);
-  try { localStorage.setItem('ntcGone', JSON.stringify(g.slice(-50))); } catch (e) {}
-  trackAnalytics('', '', 'id:' + NTC_ON, 'notice_dismiss');
-  renderNotice();
-}
+document.addEventListener('keydown', function (e) {
+  var o = document.getElementById('ntcOverlay');
+  if (e.key === 'Escape' && o && o.style.display !== 'none') ntcClose_('esc');
+});
 /* Congrats card: recent placements (DATA.placements_window_days) at the top of Today, people first.
    Shows on every app open; Dismiss hides it for this visit only. The placed student sees a hero version
    with Share. Classmates tap Congratulate (one per device per placement, counted by Apps Script). */
