@@ -2464,6 +2464,24 @@
       "professor": "Dr Dileep Kumar",
       "room": "L06,2nd floor",
       "div": "Div B"
+    },
+    {
+      "day": "Fri",
+      "time": "2:00-3:30",
+      "subject": "DM",
+      "raw_text": "DM\nRescheduled class\nProf Venugopal",
+      "professor": "Prof Venugopal",
+      "room": "",
+      "div": ""
+    },
+    {
+      "day": "Fri",
+      "time": "3:40-5:10",
+      "subject": "DM",
+      "raw_text": "DM\nRescheduled class\nProf Venugopal",
+      "professor": "Prof Venugopal",
+      "room": "",
+      "div": ""
     }
   ],
   "timetable_next": [],

@@ -16,5 +16,13 @@
       {"day": "Fri", "time": "3:40-5:10", "subject": "SBM_B", "div": "Div B", "professor": "Prof Murtuza", "room": ""},
       {"day": "Fri", "time": "6:00-7:30", "subject": "SM", "div": "", "professor": "Prof Murtuza", "room": ""}
     ]
+  },
+  {
+    "week_start": "2026-12-14",
+    "note": "Notice to students: DM sessions on Friday 18.12.2026, 2:00-3:30 and 3:40-5:10. Room not stated in the notice. Faculty assumed to be the same as the regular class.",
+    "entries": [
+      {"day": "Fri", "time": "2:00-3:30", "subject": "DM", "div": "", "professor": "Prof Venugopal", "room": ""},
+      {"day": "Fri", "time": "3:40-5:10", "subject": "DM", "div": "", "professor": "Prof Venugopal", "room": ""}
+    ]
   }
 ]
