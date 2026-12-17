@@ -4995,9 +4995,10 @@ function shortPlaceName(name, all){
   return lb;
 }
 /* Class notices: a reschedule for one subject, shown on Today only to students who take it, until it ends.
-   Add one per notice; remove it once it's past. Dismiss hides it on this device. */
+   Add one per notice; remove it once it's past. Dismiss hides it on this device.
+   all: true shows it to everyone (named or not), not just the subject's students. */
 var NOTICES = [
-  { id: 'dm-1812', subject: 'DM', day: '2026-12-18', until: '2026-12-18T17:10:00+05:30',
+  { id: 'dm-1812', subject: 'DM', all: true, day: '2026-12-18', until: '2026-12-18T17:10:00+05:30',
     title: 'Digital Marketing moved to Friday', body: 'Fri 18 Dec, 2:00&ndash;3:30 and 3:40&ndash;5:10' }
 ];
 var NTC_IC = '<svg class="ntc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>';
@@ -5006,9 +5007,9 @@ function ntcGone_() { try { return JSON.parse(localStorage.getItem('ntcGone') ||
 function renderNotice() {
   var el = document.getElementById('ntc'); if (!el) return;
   var s = typeof selectedStudent !== 'undefined' ? selectedStudent : null, gone = ntcGone_(), now = Date.now(), n = null;
-  for (var i = 0; s && i < NOTICES.length; i++) {
+  for (var i = 0; i < NOTICES.length; i++) {
     var q = NOTICES[i];
-    if ((s.subjects || []).indexOf(q.subject) >= 0 && now < Date.parse(q.until) && gone.indexOf(q.id) < 0) { n = q; break; }
+    if ((q.all || (s && (s.subjects || []).indexOf(q.subject) >= 0)) && now < Date.parse(q.until) && gone.indexOf(q.id) < 0) { n = q; break; }
   }
   var was = NTC_ON; NTC_ON = n ? n.id : null;
   if (!n) { if (!el.hidden) { el.hidden = true; el.innerHTML = ''; layoutToday(); } return; }
