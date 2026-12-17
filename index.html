@@ -689,6 +689,14 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 .spc-seal.fd{background:var(--md-sys-color-primary);-webkit-mask-image:var(--i-fd);mask-image:var(--i-fd)}
 .fd-chip{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
 .fd-chip .spc-seal.fd{background:currentColor}
+:root{--i-role:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.68 13.69L12 11.93l2.31 1.76-.88-2.85L15.75 9h-2.84L12 6.19 11.09 9H8.25l2.31 1.84-.88 2.85zM20 10c0-4.42-3.58-8-8-8s-8 3.58-8 8c0 2.03.76 3.87 2 5.28V23l6-2 6 2v-7.72c1.24-1.41 2-3.25 2-5.28zm-8-6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6zm0 14l-4 1.02v-3.1c1.18.68 2.54 1.08 4 1.08s2.82-.4 4-1.08v3.1L12 18z'/%3E%3C/svg%3E")}
+.role-ic{display:inline-block;flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:var(--i-role) center/contain no-repeat;mask:var(--i-role) center/contain no-repeat}
+.id-chip .role-ic{width:18px;height:18px}
+.role-mark{margin-left:4px;vertical-align:-2px}
+.sd-name .role-mark,.si2 .role-mark,.dir-name .role-mark,.rn.ru .role-mark,.tb[style*="accent-bg"] .role-mark{background:var(--md-sys-color-secondary)}
+.hd-role{gap:4px}
+.hd-role,.role-chip{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.person-hd .hd-pill{margin-left:8px;vertical-align:4px}
 .hd-fd{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
 .spc-mark.fd{background:currentColor}
 /* seal beside an SPC member's name, for everyone */
@@ -2324,7 +2332,7 @@ function copyMyId() {
 }
 function studentSummaryHtml(s, placed) {
   var minorTxt = s.minor ? s.minor.replace(/;+\s*$/,'').replace(/;/g,', ') : '';
-  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'')+(isSPC(s)?spcChipHtml():'')+(isFounder(s)?fdChipHtml():'')+idCopyRowHtml_(s);
+  return '<div class="id-sum"><span class="id-sum-roll">'+he(s.roll)+'</span><span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Major">'+he(s.major)+'</span>'+(minorTxt?'<span class="id-sum-dot" aria-hidden="true">&middot;</span><span title="Minor">'+he(minorTxt)+' <span class="id-sum-l">minor</span></span>':'')+'</div>'+(placed?'<span class="id-chip '+(placed.type==='final'?'id-chip-final':'id-chip-ppo')+'">&#127881; '+(placed.type==='final'?'Placed at ':'PPO at ')+he(placed.company)+'</span>':'')+(isSPC(s)?spcChipHtml():'')+(isFounder(s)?fdChipHtml():'')+(roleOf(s)?'<span class="id-chip role-chip">'+roleIc()+roleOf(s)[0]+'</span>':'')+idCopyRowHtml_(s);
 }
 /* Senior Placement Committee. Rolls, not names, so a renamed roster row can't drop anyone. */
 var SPC_ROLLS = { H007:1, H002:1, H101:1, H144:1, H011:1, H146:1, H060:1, H160:1, H170:1 };
@@ -2332,6 +2340,15 @@ var SPC_ROLLS = { H007:1, H002:1, H101:1, H144:1, H011:1, H146:1, H060:1, H160:1
 var PLACE_OPTED_OUT = { H118:1 };
 function placePool() { return (DATA.students || []).filter(function (s) { return !PLACE_OPTED_OUT[s.roll]; }).length; }
 function isSPC(s) { s = s || selectedStudent; return !!(s && SPC_ROLLS[s.roll]); }
+// Batch office bearers, by roll: full title for chips and tooltips, short for the header pill.
+var ROLE_ROLLS = { H134: ['President', 'President'], H040: ['Vice President', 'VP'], H032: ['General Secretary', 'Gen Sec'], H015: ['Treasurer', 'Treasurer'] };
+// One icon for every office bearer: Material workspace_premium (a rosette). The words say which role.
+function roleIc() { return '<i class="role-ic" aria-hidden="true"></i>'; }
+function roleMark(n) {
+  var st = (DATA.students || []).filter(function (x) { return x.name.toLowerCase().trim() === String(n || '').toLowerCase().trim(); })[0], rl = roleOf(st);
+  return rl ? '<i class="role-ic role-mark" role="img" aria-label="' + rl[0] + '" title="' + rl[0] + '"></i>' : '';
+}
+function roleOf(s) { s = s || selectedStudent; return (s && ROLE_ROLLS[s.roll]) || null; }
 // The app's founder (Ronny Jacob, by roll). Not SPC: his own badge, and the Placement desk.
 var FOUNDER_ROLL = 'H096';
 function isFounder(s) { s = s || selectedStudent; return !!(s && s.roll === FOUNDER_ROLL); }
@@ -2352,7 +2369,7 @@ function isSPCName(n) {
 }
 var SPC_MARK = '<i class="spc-seal spc-mark" role="img" aria-label="Senior Placement Committee" title="Senior Placement Committee"></i>';
 var FD_MARK = '<i class="spc-seal spc-mark fd" role="img" aria-label="Maker of this app" title="Maker of this app"></i>';
-function spcMark(n) { return isSPCName(n) ? SPC_MARK : (isFounderName(n) ? FD_MARK : ''); }
+function spcMark(n) { return (isSPCName(n) ? SPC_MARK : (isFounderName(n) ? FD_MARK : '')) + roleMark(n); }
 function spcChipHtml() {
   var first = false;
   try { first = !localStorage.getItem('spc_seen'); localStorage.setItem('spc_seen', '1'); } catch (e) {}
@@ -6073,6 +6090,7 @@ function titleHtml(id) {
   var s = selectedStudent, first = String(s.name).trim().split(/\s+/)[0], pl = placedMatch(s.name);
   var h = '<span class="hd-name">' + he(first) + '</span>';
   if (isSPC(s)) h += '<span class="hd-pill hd-spc" title="Senior Placement Committee">SPC</span>';
+  var rl = roleOf(s); if (rl) h += '<span class="hd-pill hd-role" title="' + rl[0] + '">' + roleIc() + rl[1] + '</span>';
   if (isFounder(s)) h += '<span class="hd-pill hd-fd" title="Maker of this app">Maker</span>';
   if (pl) h += '<span class="hd-pill hd-placed" title="' + he((pl.type === 'final' ? 'Placed at ' : 'PPO at ') + pl.company) + '"><span aria-hidden="true">&#127881;</span><span class="hd-pill-t">' + (pl.type === 'final' ? '' : 'PPO &#183; ') + he(pl.company) + '</span></span>';
   return h;
@@ -6136,6 +6154,7 @@ function titleHtmlWide() {
     var first = String(s.name).trim().split(/\s+/)[0], pl = placedMatch(s.name);
     h = '<span class="hd-name">' + he(jarvisGreeting(first)) + '</span>';
     if (isSPC(s)) h += '<span class="hd-pill hd-spc" title="Senior Placement Committee">SPC</span>';
+    var rl = roleOf(s); if (rl) h += '<span class="hd-pill hd-role" title="' + rl[0] + '">' + roleIc() + rl[1] + '</span>';
     if (isFounder(s)) h += '<span class="hd-pill hd-fd" title="Maker of this app">Maker</span>';
     if (pl) h += '<span class="hd-pill hd-placed" title="' + he((pl.type === 'final' ? 'Placed at ' : 'PPO at ') + pl.company) + '"><span aria-hidden="true">&#127881;</span><span class="hd-pill-t">' + (pl.type === 'final' ? '' : 'PPO &#183; ') + he(pl.company) + '</span></span>';
   }
@@ -6379,7 +6398,8 @@ function openPerson(name) {
   PERSON_OPEN = st;
   var minor = st.minor ? st.minor.replace(/;+\s*$/, '').replace(/;/g, ', ') : '';
   document.getElementById('personAv').textContent = initialsOf(st.name);
-  document.getElementById('personName').innerHTML = he(st.name) + spcMark(st.name);
+  var rl = roleOf(st);
+  document.getElementById('personName').innerHTML = he(st.name) + (isSPCName(st.name) ? SPC_MARK : (isFounderName(st.name) ? FD_MARK : '')) + (rl ? '<span class="hd-pill hd-role">' + roleIc() + rl[0] + '</span>' : '');
   document.getElementById('personSub').textContent = [st.roll, st.major, minor ? minor + ' minor' : ''].filter(Boolean).join(' · ');
   document.getElementById('personIdTxt').textContent = personIdText_(st);
   var e = collegeEmail(st);
