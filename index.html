@@ -786,6 +786,7 @@ body:has(#panel-tt.active) .id-metric .im-lu,body:has(#panel-faculty.active) .id
 /* Class notice popup: M3 basic dialog with a hero icon, shown once per notice on open; X or Close and it is gone. */
 .ntc-modal .inst-hd{position:relative;flex-direction:column;align-items:center;gap:16px;padding:24px 24px 0;text-align:center}
 .ntc-modal .sf-x{position:absolute;top:8px;right:8px}
+.ntc-modal:focus{outline:none}
 .ntc-ic{width:24px;height:24px;fill:var(--md-sys-color-secondary)}
 .ntc-modal .inst-bd{text-align:center}
 .ntc-modal .ntc-when{display:block;margin-top:8px;font:var(--md-sys-typescale-title-medium);color:var(--md-sys-color-on-surface)}
@@ -1643,7 +1644,7 @@ button.tb,button.rn{height:32px}
   </div>
 </div>
 <div class="inst-overlay" id="ntcOverlay" role="dialog" aria-modal="true" aria-labelledby="ntcTitle" aria-describedby="ntcBody" style="display:none" onclick="if(event.target===this)ntcClose_('scrim')">
-  <div class="inst-modal ntc-modal">
+  <div class="inst-modal ntc-modal" tabindex="-1">
     <div class="inst-hd"><svg class="ntc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg><b id="ntcTitle"></b><button type="button" class="sf-x" onclick="ntcClose_('x')" aria-label="Close">&#215;</button></div>
     <div class="inst-bd" id="ntcBody"></div>
     <div class="inst-foot"><button type="button" class="sf-btn-pill" onclick="ntcOpen_()">See in timetable</button><button type="button" class="sf-btn-pill" onclick="ntcClose_('close')">Close</button></div>
@@ -5023,6 +5024,8 @@ function renderNotice() {
   document.getElementById('ntcBody').innerHTML = (n.lead ? he(n.lead) : '') + '<span class="ntc-when">' + n.body + '</span>';
   o.style.display = 'flex';
   document.body.classList.add('modal-open');
+  // Focus the dialog itself, not the X: a focused X on open draws a ring nobody asked for.
+  o.querySelector('.ntc-modal').focus({ preventScroll: true });
   trackAnalytics('', '', 'id:' + n.id, 'notice_shown');
 }
 function ntcClose_(how) {
