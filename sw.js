@@ -36,7 +36,8 @@ self.addEventListener('fetch', function(e) {
     e.request.mode === 'navigate' ||
     url.pathname === '/' ||
     url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/data.json')
+    url.pathname.endsWith('/data.json') ||
+    url.pathname.indexOf('/m/') !== -1   // on-demand modules (Maker stats): never a stale copy
   ) {
     e.respondWith(
       fetch(e.request).then(function(res) {

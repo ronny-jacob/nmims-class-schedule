@@ -2421,10 +2421,25 @@ function spcChipHtml() {
 }
 var SPC_NOTE = 'Every name in a Congrats banner here had you somewhere behind it. Thank you. The placement desk on People is yours.';
 function fdChipHtml() {
-  return '<button type="button" class="id-chip spc-chip fd-chip" aria-expanded="false" aria-controls="fdNote" onclick="spcToggleNote(this)"><i class="spc-seal fd" aria-hidden="true"></i><b>Maker</b><span>Built this app</span></button>'
+  return '<button type="button" class="id-chip spc-chip fd-chip" aria-expanded="false" aria-controls="fdNote" onclick="spcToggleNote(this);fdTap_()"><i class="spc-seal fd" aria-hidden="true"></i><b>Maker</b><span>Built this app</span></button>'
     + '<p class="spc-note" id="fdNote" hidden>' + he(FD_NOTE) + '</p>';
 }
 var FD_NOTE = 'You built this for the batch. Every class found in a hurry, every meal checked and every Congratulate runs on it. The placement desk on People is yours too.';
+// Maker only: 7 quick taps on the Maker chip open the hidden placement stats (m/ps.js, loaded on demand).
+// No hint, no counter, not remembered. Hidden, not secured: the repo is public (owner's call).
+var FDT = { n: 0, t: 0 };
+function fdTap_() {
+  if (!isFounder()) return;
+  var t = Date.now(); FDT.n = t - FDT.t < 1500 ? FDT.n + 1 : 1; FDT.t = t;
+  if (FDT.n < 7) return;
+  FDT.n = 0;
+  if (window.openPlacementStats) { openPlacementStats(); return; }
+  var s = document.createElement('script');
+  s.src = 'm/ps.js';
+  s.onload = function () { if (window.openPlacementStats) openPlacementStats(); };
+  s.onerror = function () { s.remove(); showSnack('Couldn\u2019t load'); };
+  document.head.appendChild(s);
+}
 function spcToggleNote(b) {
   var id = b.getAttribute('aria-controls'), n = document.getElementById(id);
   if (!n) return;
